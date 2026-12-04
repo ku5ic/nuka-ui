@@ -4,7 +4,6 @@ import { cn } from "@nuka/utils/cn";
 import { Slot } from "@nuka/utils/Slot";
 import { DismissButton } from "@nuka/utils/DismissButton";
 import { useControllableState } from "@nuka/hooks/useControllableState";
-import { useEscapeKey } from "@nuka/hooks/useEscapeKey";
 import { Heading } from "@nuka/components/Heading";
 import { Text } from "@nuka/components/Text";
 
@@ -205,4 +204,4 @@ function createModalPrimitive(
   return { Root, Trigger, Title, Description, Close };
 }
 
-export { createModalPrimitive, useEscapeKey };
+export { createModalPrimitive };

@@ -6,7 +6,8 @@ import { Portal } from "@nuka/utils/Portal";
 import { DismissButton } from "@nuka/utils/DismissButton";
 import { useFocusTrap } from "@nuka/hooks/useFocusTrap";
 import { useScrollLock } from "@nuka/hooks/useScrollLock";
-import { createModalPrimitive, useEscapeKey } from "@nuka/utils/modalPrimitive";
+import { createModalPrimitive } from "@nuka/utils/modalPrimitive";
+import { useEscapeKey } from "@nuka/hooks/useEscapeKey";
 import { useModalTitleWarning } from "@nuka/hooks/useModalTitleWarning";
 import type {
   ModalRootProps,

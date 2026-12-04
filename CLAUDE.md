@@ -142,7 +142,7 @@ from `@nuka/utils/Portal`.
 
 ### src/ directory conventions
 
-- `src/utils/` - pure, framework-agnostic helper functions with no React dependency
+- `src/utils/` - helper functions, plus the shared React primitives components build on (`Portal`, `Slot`, `DismissButton`, `createModalPrimitive`); never a hook or a context
 - `src/hooks/` - standalone custom hooks; no provider components; hooks that read a shared context live here only if that context is defined in `src/context/`
 - `src/context/` - shared infrastructure contexts consumed across unrelated components; each context owns its provider and consumer hook in the same file
 - `src/components/<n>/Name.context.tsx` - component-local context; always co-located with the component that owns it
