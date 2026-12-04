@@ -1,3 +1,5 @@
+// Exceeds 200 lines: 20 compound variants (5 variants x 4 intents), each class
+// written out so Tailwind's scanner finds it.
 import { cva, type VariantProps } from "@nuka/utils/variants";
 
 export const buttonVariants = cva(

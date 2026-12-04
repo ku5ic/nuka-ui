@@ -7,7 +7,7 @@ import {
   CardDescription,
   CardBody,
   CardFooter,
-} from "./Card";
+} from "@nuka/components/Card";
 
 describe("Card", () => {
   describe("rendering", () => {

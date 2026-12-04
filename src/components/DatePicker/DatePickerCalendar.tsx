@@ -1,7 +1,6 @@
 "use client";
-// Exceeds 200 lines: calendar grid JSX is inseparable from the hooks that feed it.
-// Hook calls, Intl formatters, memos, and selectDay/navigateToDate callbacks all
-// close over the same display state and cannot be moved to a sibling file.
+// Exceeds 200 lines: the Intl formatters, memos, and selectDay/navigateToDate
+// callbacks close over one display state; the day cell is in DatePickerCalendarDay.
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { composeRefs } from "@nuka/utils/Slot";
@@ -11,10 +10,10 @@ import { Icon } from "@nuka/components/Icon";
 import { Text } from "@nuka/components/Text";
 import { useDatePickerContext } from "@nuka/components/DatePicker/DatePicker.context";
 import {
-  isSameDay,
   isDateDisabled,
   buildMonthGrid,
 } from "@nuka/components/DatePicker/DatePicker.utils";
+import { DatePickerCalendarDay } from "@nuka/components/DatePicker/DatePickerCalendarDay";
 import {
   useCalendarNavigation,
   useCalendarFocus,
@@ -258,48 +257,15 @@ function DatePickerCalendar({
                 }
 
                 const date = new Date(displayedYear, displayedMonth, day);
-                const disabled = isDateDisabled(date, ctx.min, ctx.max);
-                const isSelected =
-                  ctx.selectedDate !== undefined &&
-                  isSameDay(date, ctx.selectedDate);
-                const isFocused = isSameDay(date, ctx.focusedDate);
-                const isToday = isSameDay(date, today);
-                const dayLabel = labelFormatter.format(date);
-
                 return (
-                  <div
-                    role="gridcell"
+                  <DatePickerCalendarDay
                     key={day}
-                    aria-selected={isSelected}
-                    data-slot="day-cell"
-                  >
-                    <button
-                      ref={isFocused ? focusedDayRef : undefined}
-                      type="button"
-                      tabIndex={isFocused ? 0 : -1}
-                      aria-label={dayLabel}
-                      aria-disabled={disabled || undefined}
-                      disabled={disabled}
-                      onClick={() => selectDay(date)}
-                      data-slot="day-button"
-                      className={cn(
-                        "flex items-center justify-center size-9 rounded-(--radius-md) text-sm",
-                        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--nuka-border-focus)",
-                        "cursor-pointer",
-                        isSelected &&
-                          "bg-(--nuka-accent-bg) text-(--nuka-accent-fg)",
-                        !isSelected &&
-                          !disabled &&
-                          "hover:bg-(--nuka-bg-muted)",
-                        isToday &&
-                          !isSelected &&
-                          "ring-1 ring-(--nuka-border-strong)",
-                        disabled && "opacity-50 cursor-default",
-                      )}
-                    >
-                      {day}
-                    </button>
-                  </div>
+                    date={date}
+                    today={today}
+                    label={labelFormatter.format(date)}
+                    focusedDayRef={focusedDayRef}
+                    onSelect={selectDay}
+                  />
                 );
               })}
             </div>

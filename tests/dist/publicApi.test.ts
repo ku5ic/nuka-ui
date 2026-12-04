@@ -41,6 +41,18 @@ function parseValueExports(source: string): Set<string> {
   return names;
 }
 
+// Follows `export * from "@nuka/<path>"` into the barrel it names, so the
+// expected names cover src/index.ts and every family barrel it re-exports.
+function collectValueExports(file: string): Set<string> {
+  const source = readFileSync(file, "utf8");
+  const names = parseValueExports(source);
+  for (const star of source.matchAll(/^export \* from "@nuka\/([^"]+)";/gm)) {
+    const target = join(repoRoot, "src", `${star[1] ?? ""}.ts`);
+    for (const name of collectValueExports(target)) names.add(name);
+  }
+  return names;
+}
+
 function ownKeys(obj: object): Set<string> {
   const out = new Set<string>();
   for (const key of Object.keys(obj)) {
@@ -68,7 +80,7 @@ describe("dist public API", () => {
         `dist/ does not exist. Run \`pnpm run build\` before \`pnpm run test:dist\`.`,
       );
     }
-    expectedNames = parseValueExports(readFileSync(srcIndex, "utf8"));
+    expectedNames = collectValueExports(srcIndex);
     esmNamespace = (await import(
       pathToFileURL(join(distDir, "index.js")).href
     )) as Record<string, unknown>;

@@ -1,4 +1,6 @@
 "use client";
+// Exceeds 200 lines: one component whose step buttons, text editing and
+// clamping all read the same controlled value.
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Icon } from "@nuka/components/Icon";
@@ -8,6 +10,7 @@ import {
   inputVariants,
   type InputVariantProps,
 } from "@nuka/components/Input/Input.variants";
+import { clamp } from "@nuka/components/NumberInput/NumberInput.utils";
 
 export interface NumberInputProps
   extends
@@ -26,13 +29,6 @@ export interface NumberInputProps
   showControls?: boolean;
   incrementLabel?: string;
   decrementLabel?: string;
-}
-
-function clamp(value: number, min?: number, max?: number): number {
-  let clamped = value;
-  if (min !== undefined && clamped < min) clamped = min;
-  if (max !== undefined && clamped > max) clamped = max;
-  return clamped;
 }
 
 function NumberInput({

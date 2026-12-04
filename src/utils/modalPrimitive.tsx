@@ -1,4 +1,6 @@
 "use client";
+// Exceeds 200 lines: createModalPrimitive returns five parts (Root, Trigger,
+// Title, Description, Close) that share one closure-scoped context.
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Slot } from "@nuka/utils/Slot";

@@ -79,6 +79,17 @@ export default defineConfig(
     },
   },
   {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: [
+      "**/*.test.{ts,tsx}",
+      "**/*.stories.tsx",
+      "src/utils/tailwindSafelist.ts",
+    ],
+    rules: {
+      "nuka/file-size": "error",
+    },
+  },
+  {
     ignores: [
       "dist/**",
       "coverage/**",
