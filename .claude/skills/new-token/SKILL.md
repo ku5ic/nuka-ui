@@ -41,7 +41,7 @@ Use this skill when adding any new design token to `src/styles/tokens.css`.
 
 7. Add a comment if the token has a non-obvious constraint or tradeoff.
 
-8. Run `npm run dev` and visually verify the token resolves correctly in Storybook devtools.
+8. Run `pnpm run dev` and visually verify the token resolves correctly in Storybook devtools.
 
 9. Update `docs/DECISIONS.md` if the new token represents a meaningful architectural decision.
 

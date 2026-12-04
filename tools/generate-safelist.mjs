@@ -97,7 +97,7 @@ function buildSafelist(allBaseMaps, breakpointPrefixes) {
 function renderFile(classes) {
   const lines = [
     "// Generated file. Do not edit by hand.",
-    "// Regenerate with: npm run build:safelist",
+    "// Regenerate with: pnpm run build:safelist",
     "// Source of truth: src/utils/responsive-maps.ts",
     "// See ADR-049 in docs/DECISIONS.md.",
     "",
@@ -179,7 +179,7 @@ async function main() {
     if (current !== formatted) {
       console.error(
         "[generate-safelist] src/utils/_tailwind-safelist.ts is out of date.\n" +
-          "Run: npm run build:safelist",
+          "Run: pnpm run build:safelist",
       );
       process.exit(1);
     }

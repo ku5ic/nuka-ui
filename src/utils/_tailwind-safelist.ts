@@ -1,5 +1,5 @@
 // Generated file. Do not edit by hand.
-// Regenerate with: npm run build:safelist
+// Regenerate with: pnpm run build:safelist
 // Source of truth: src/utils/responsive-maps.ts
 // See ADR-049 in docs/DECISIONS.md.
 

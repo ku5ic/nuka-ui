@@ -52,7 +52,7 @@ Use this skill when adding or completing tests for a component in `src/component
 
 12. Run `npm test`: all tests must pass.
 
-13. Run `npm run lint`: must be clean.
+13. Run `pnpm run lint`: must be clean.
 
 ## Output
 

@@ -40,6 +40,6 @@
 
 ## Quality
 
-- [ ] `npx tsc -p tsconfig.json --noEmit` clean
-- [ ] `npm run lint` clean
+- [ ] `pnpm exec tsc -p tsconfig.json --noEmit` clean
+- [ ] `pnpm run lint` clean
 - [ ] `npm test` all passing

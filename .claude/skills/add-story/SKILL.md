@@ -51,7 +51,7 @@ Use this skill when adding or completing stories for a component in `src/compone
 
 10. Write a `Disabled` story.
 
-11. Run `npm run dev` and verify all stories render correctly in Storybook.
+11. Run `pnpm run dev` and verify all stories render correctly in Storybook.
 
 12. Check the Accessibility panel for each story: no violations.
 

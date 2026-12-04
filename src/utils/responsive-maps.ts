@@ -7,7 +7,7 @@
  * (to emit `_tailwind-safelist.ts` so Tailwind v4's scanner sees every
  * prefixed variant as a literal string).
  *
- * When editing a base map: run `npm run build:safelist` and commit both this
+ * When editing a base map: run `pnpm run build:safelist` and commit both this
  * file and the regenerated `_tailwind-safelist.ts`.
  */
 

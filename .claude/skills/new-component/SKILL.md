@@ -50,11 +50,11 @@ Use this skill when adding any new component to `src/components/`.
    - Include: one story per variant, one per intent, AllVariants, AllSizes, at least one real-world pattern story
    - Set `asChild` to `control: false` if present
 
-10. Run `npx tsc -p tsconfig.json --noEmit`: must be clean before proceeding.
+10. Run `pnpm exec tsc -p tsconfig.json --noEmit`: must be clean before proceeding.
 
 11. Run `npm test`: all tests must pass before proceeding.
 
-12. Run `npm run lint`: must be clean before proceeding.
+12. Run `pnpm run lint`: must be clean before proceeding.
 
 13. Verify against `reference/checklist.md`: check off every item.
 

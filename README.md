@@ -497,25 +497,25 @@ Short version:
 
 ```bash
 # Install dependencies
-npm install
+pnpm install
 
 # Start Storybook
-npm run dev
+pnpm run dev
 
 # Run tests
-npm run test:watch
+pnpm run test:watch
 
 # Type check
-npm run typecheck
+pnpm run typecheck
 
 # Lint
-npm run lint
+pnpm run lint
 
 # Format
-npm run format
+pnpm run format
 
 # Build
-npm run build
+pnpm run build
 ```
 
 ---

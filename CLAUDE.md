@@ -13,12 +13,12 @@ nuka-ui is a React component library built on Tailwind v4. It abstracts Tailwind
 ## Commands
 
 ```bash
-npm run dev           # Storybook at localhost:6006
-npm run test:watch    # Vitest in watch mode
-npm run lint          # ESLint
-npm run format:check  # Prettier
-npm run typecheck     # tsc --noEmit
-npm run build         # Vite build + tsc declaration emit
+pnpm run dev           # Storybook at localhost:6006
+pnpm run test:watch    # Vitest in watch mode
+pnpm run lint          # ESLint
+pnpm run format:check  # Prettier
+pnpm run typecheck     # tsc --noEmit
+pnpm run build         # Vite build + tsc declaration emit
 ```
 
 ## Architecture
