@@ -29,7 +29,7 @@ function TooltipContent({ ref, className, ...props }: TooltipContentProps) {
         className={cn(
           "z-(--nuka-z-dropdown) max-w-xs rounded-(--radius-md) px-(--space-2) py-(--space-1)",
           "text-xs bg-(--nuka-bg-emphasis) text-(--nuka-text-inverse)",
-          "shadow-md pointer-events-none",
+          "shadow-md",
           className,
         )}
       />

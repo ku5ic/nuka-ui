@@ -1,5 +1,10 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import {
+  render,
+  screen,
+  waitFor,
+  waitForElementToBeRemoved,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type * as FloatingUI from "@floating-ui/react";
 import { Tooltip } from "@nuka/components/Tooltip/Tooltip";
@@ -55,7 +60,7 @@ describe("Tooltip", () => {
     expect(screen.getByRole("tooltip")).toBeInTheDocument();
 
     await user.unhover(trigger);
-    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    await waitForElementToBeRemoved(() => screen.queryByRole("tooltip"));
   });
 
   it("shows tooltip on focus and hides on blur", async () => {
@@ -108,7 +113,9 @@ describe("Tooltip", () => {
     expect(handleOpenChange).toHaveBeenCalledWith(true);
 
     await user.unhover(trigger);
-    expect(handleOpenChange).toHaveBeenCalledWith(false);
+    await waitFor(() => {
+      expect(handleOpenChange).toHaveBeenCalledWith(false);
+    });
   });
 
   it("respects controlled open prop", () => {
@@ -213,7 +220,7 @@ describe("Tooltip", () => {
     expect(trigger).toHaveAttribute("aria-describedby");
   });
 
-  it("renders content with pointer-events-none", async () => {
+  it("stays open while the pointer moves from the trigger onto the content (WCAG 1.4.13)", async () => {
     const user = userEvent.setup();
     render(
       <Tooltip delay={0}>
@@ -223,7 +230,12 @@ describe("Tooltip", () => {
     );
 
     await user.hover(screen.getByRole("button", { name: "Hover me" }));
-    expect(screen.getByRole("tooltip")).toHaveClass("pointer-events-none");
+    await user.hover(screen.getByRole("tooltip"));
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+
+    await user.unhover(screen.getByRole("tooltip"));
+    await waitForElementToBeRemoved(() => screen.queryByRole("tooltip"));
   });
 
   describe("data-slot attributes (ADR 5)", () => {

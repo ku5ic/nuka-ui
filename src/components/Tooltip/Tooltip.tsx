@@ -11,10 +11,13 @@ import {
   flip,
   shift,
   autoUpdate,
+  safePolygon,
 } from "@floating-ui/react";
 import { useControllableState } from "@nuka/hooks/useControllableState";
 import { TooltipContext } from "@nuka/components/Tooltip/Tooltip.context";
 import type { TooltipContextValue } from "@nuka/components/Tooltip/Tooltip.context";
+
+const CLOSE_DELAY_MS = 100;
 
 export interface TooltipProps {
   children: React.ReactNode;
@@ -47,7 +50,11 @@ function Tooltip({
     whileElementsMounted: autoUpdate,
   });
 
-  const hover = useHover(context, { delay: { open: delay, close: 0 } });
+  // WCAG 1.4.13: the pointer can move onto the content without it closing.
+  const hover = useHover(context, {
+    delay: { open: delay, close: CLOSE_DELAY_MS },
+    handleClose: safePolygon(),
+  });
   const focus = useFocus(context);
   const dismiss = useDismiss(context);
   const role = useRole(context, { role: "tooltip" });
