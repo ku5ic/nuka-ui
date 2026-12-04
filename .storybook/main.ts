@@ -5,6 +5,7 @@ import type { StorybookConfig } from "@storybook/react-vite";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
+const LIB_BUILD_PLUGINS = new Set(["unplugin-dts", "copy-styles"]);
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
@@ -21,6 +22,13 @@ const config: StorybookConfig = {
       ...config.resolve.alias,
       "@nuka": resolve(__dirname, "../src"),
     };
+    // These write the library's dist/; under Storybook's resolution the .d.ts imports become pnpm store paths.
+    config.plugins = config.plugins
+      ?.flat(Infinity)
+      .filter(
+        (plugin) =>
+          !(plugin && "name" in plugin && LIB_BUILD_PLUGINS.has(plugin.name)),
+      );
     return config;
   },
 };
