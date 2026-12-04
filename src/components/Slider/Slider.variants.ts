@@ -20,7 +20,7 @@ export const sliderWrapperVariants = cva(
 // (min-h-[24px]) plus the overlay input provide the touch target. The track
 // itself is a thin decorative sub-element.
 export const sliderTrackVariants = cva(
-  ["relative w-full rounded-full", "bg-(--nuka-border-base)"],
+  ["relative w-full rounded-full", "bg-(--nuka-border-strong)"],
   {
     variants: {
       size: {
