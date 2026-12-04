@@ -1,0 +1,51 @@
+"use client";
+import {
+  useFloating,
+  offset as offsetMiddleware,
+  flip,
+  shift,
+  autoUpdate,
+} from "@floating-ui/react";
+import type {
+  Middleware,
+  Placement,
+  Strategy,
+  UseFloatingReturn,
+} from "@floating-ui/react";
+
+export interface UseFloatingPopoverOptions {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  placement: Placement;
+  offset: number;
+  strategy?: Strategy;
+  /** Runs after offset, flip and shift, e.g. Combobox's size() to match the trigger width. */
+  middleware?: Middleware[];
+}
+
+// The positioning every nuka-ui overlay shares: offset, flip, shift with an
+// 8px viewport padding, and autoUpdate while mounted.
+function useFloatingPopover({
+  open,
+  onOpenChange,
+  placement,
+  offset,
+  strategy,
+  middleware = [],
+}: UseFloatingPopoverOptions): UseFloatingReturn {
+  return useFloating({
+    open,
+    onOpenChange,
+    placement,
+    ...(strategy ? { strategy } : {}),
+    middleware: [
+      offsetMiddleware(offset),
+      flip(),
+      shift({ padding: 8 }),
+      ...middleware,
+    ],
+    whileElementsMounted: autoUpdate,
+  });
+}
+
+export { useFloatingPopover };

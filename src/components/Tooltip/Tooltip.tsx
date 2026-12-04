@@ -1,18 +1,14 @@
 "use client";
 import * as React from "react";
 import {
-  useFloating,
   useHover,
   useFocus,
   useDismiss,
   useRole,
   useInteractions,
-  offset,
-  flip,
-  shift,
-  autoUpdate,
   safePolygon,
 } from "@floating-ui/react";
+import { useFloatingPopover } from "@nuka/hooks/useFloatingPopover";
 import { useControllableState } from "@nuka/hooks/useControllableState";
 import { TooltipContext } from "@nuka/components/Tooltip/Tooltip.context";
 import type { TooltipContextValue } from "@nuka/components/Tooltip/Tooltip.context";
@@ -42,12 +38,11 @@ function Tooltip({
     onOpenChange,
   );
 
-  const { refs, floatingStyles, context } = useFloating({
+  const { refs, floatingStyles, context } = useFloatingPopover({
     open: currentOpen,
     onOpenChange: handleOpenChange,
     placement: side,
-    middleware: [offset(8), flip(), shift({ padding: 8 })],
-    whileElementsMounted: autoUpdate,
+    offset: 8,
   });
 
   // WCAG 1.4.13: the pointer can move onto the content without it closing.

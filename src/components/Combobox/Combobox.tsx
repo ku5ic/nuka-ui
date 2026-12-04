@@ -3,16 +3,12 @@
 // value assembly; splitting further would scatter tightly coupled state.
 import * as React from "react";
 import {
-  useFloating,
   useClick,
   useDismiss,
   useInteractions,
-  offset,
-  flip,
-  shift,
   size,
-  autoUpdate,
 } from "@floating-ui/react";
+import { useFloatingPopover } from "@nuka/hooks/useFloatingPopover";
 import { useControllableState } from "@nuka/hooks/useControllableState";
 import { useOptionRegistry } from "@nuka/hooks/useOptionRegistry";
 import { getActiveElement } from "@nuka/utils/getActiveElement";
@@ -87,14 +83,12 @@ function Combobox({
   }, [currentOpen]);
 
   // Floating UI: no useRole to avoid ARIA injection conflicts
-  const { refs, floatingStyles, context } = useFloating({
+  const { refs, floatingStyles, context } = useFloatingPopover({
     open: currentOpen,
     onOpenChange: handleOpenChange,
     placement: "bottom-start",
+    offset: 4,
     middleware: [
-      offset(4),
-      flip(),
-      shift({ padding: 8 }),
       size({
         apply({ rects, elements }) {
           Object.assign(elements.floating.style, {
@@ -103,7 +97,6 @@ function Combobox({
         },
       }),
     ],
-    whileElementsMounted: autoUpdate,
   });
 
   const click = useClick(context);
