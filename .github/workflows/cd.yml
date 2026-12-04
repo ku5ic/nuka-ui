@@ -4,11 +4,8 @@ on:
   push:
     branches: [main]
 
-# Required for GitHub Pages deployment
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Only one deployment at a time; do not cancel in-progress runs
 concurrency:
@@ -52,6 +49,10 @@ jobs:
     name: Deploy to GitHub Pages
     runs-on: ubuntu-latest
     needs: build
+    # Required for GitHub Pages deployment; the build job runs install scripts without them.
+    permissions:
+      pages: write
+      id-token: write
 
     environment:
       name: github-pages
