@@ -52,7 +52,7 @@ function NavigationMenuContent({
         className={cn(
           "z-(--nuka-z-dropdown) min-w-48",
           "rounded-(--radius-md) border border-(--nuka-border-base)",
-          "bg-(--nuka-bg-base) shadow-md",
+          "bg-(--nuka-bg-base) shadow-(--nuka-shadow-overlay)",
           "p-(--space-4)",
           "focus-visible:outline-none",
           itemCtx.open

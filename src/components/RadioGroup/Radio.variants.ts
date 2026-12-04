@@ -11,7 +11,7 @@ export const radioIndicatorVariants = cva(
     "border",
     "bg-(--nuka-input-bg)",
     "text-(--nuka-text-inverse)",
-    "transition-colors duration-150",
+    "transition-colors duration-(--nuka-duration-quick)",
     "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2",
     "peer-focus-visible:outline-(--nuka-border-focus)",
     "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",

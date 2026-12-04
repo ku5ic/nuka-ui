@@ -56,7 +56,7 @@ function TabsTrigger({
         "inline-flex items-center justify-center whitespace-nowrap",
         "text-[length:var(--font-size-sm)]",
         "font-[number:var(--font-weight-medium)]",
-        "transition-colors duration-150",
+        "transition-colors duration-(--nuka-duration-quick)",
         "focus-visible:outline-2 focus-visible:outline-offset-2",
         "focus-visible:outline-(--nuka-border-focus)",
         "disabled:pointer-events-none disabled:opacity-50",
@@ -67,7 +67,7 @@ function TabsTrigger({
         "data-[state=active]:text-(--nuka-text-base)",
         "rounded-(--radius-md)",
         "data-[state=active]:bg-(--nuka-bg-base)",
-        "data-[state=active]:shadow-sm",
+        "data-[state=active]:shadow-(--nuka-shadow-card)",
         className,
       )}
       onFocus={handleFocus}

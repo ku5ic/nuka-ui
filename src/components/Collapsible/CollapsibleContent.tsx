@@ -25,7 +25,7 @@ function CollapsibleContent({
       data-slot="content"
       data-state={open ? "open" : "closed"}
       className={cn(
-        "grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-in-out",
+        "grid grid-rows-[0fr] transition-[grid-template-rows] duration-(--nuka-duration-base) ease-in-out",
         "data-[state=open]:grid-rows-[1fr]",
         "motion-reduce:transition-none",
         className,

@@ -98,9 +98,9 @@ function SheetContent({
         data-side={side}
         className={cn(
           "fixed z-(--nuka-z-modal)",
-          "bg-(--nuka-bg-base) border-(--nuka-border-base) shadow-md",
+          "bg-(--nuka-bg-base) border-(--nuka-border-base) shadow-(--nuka-shadow-modal)",
           "p-(--space-6)",
-          "transition-transform duration-300 ease-in-out",
+          "transition-transform duration-(--nuka-duration-slow) ease-in-out",
           "motion-reduce:transition-none",
           // Programmatic focus via useFocusTrap; :focus-visible does not activate, so this is inert
           "focus-visible:outline-none",

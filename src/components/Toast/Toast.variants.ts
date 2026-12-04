@@ -4,8 +4,8 @@ export const toastVariants = cva(
   [
     "relative flex items-start gap-(--space-3)",
     "w-80 rounded-(--radius-md) border p-(--space-4)",
-    "shadow-lg",
-    "transition-all duration-300",
+    "shadow-(--nuka-shadow-modal)",
+    "transition-all duration-(--nuka-duration-slow)",
     "data-[state=open]:animate-[nuka-toast-enter_200ms_ease-out]",
     "data-[state=closed]:animate-[nuka-toast-exit_300ms_ease-in_forwards]",
   ],

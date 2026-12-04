@@ -15,14 +15,14 @@ describe("resolveResponsiveClasses", () => {
 
   it("resolves scalar input to single base class", () => {
     expect(resolveResponsiveClasses<GapScale>("md", gapClasses)).toEqual([
-      "gap-4",
+      "gap-(--space-4)",
     ]);
   });
 
   it("resolves { base: value } identically to scalar", () => {
     expect(
       resolveResponsiveClasses<GapScale>({ base: "md" }, gapClasses),
-    ).toEqual(["gap-4"]);
+    ).toEqual(["gap-(--space-4)"]);
   });
 
   it("resolves partial breakpoint object for specified breakpoints only", () => {
@@ -38,11 +38,11 @@ describe("resolveResponsiveClasses", () => {
     );
     expect(result).toEqual([
       "gap-0",
-      "sm:gap-1",
-      "md:gap-2",
-      "lg:gap-4",
-      "xl:gap-6",
-      "2xl:gap-8",
+      "sm:gap-(--space-1)",
+      "md:gap-(--space-2)",
+      "lg:gap-(--space-4)",
+      "xl:gap-(--space-6)",
+      "2xl:gap-(--space-8)",
     ]);
   });
 
@@ -55,7 +55,7 @@ describe("resolveResponsiveClasses", () => {
   it("resolves lg breakpoint correctly", () => {
     expect(
       resolveResponsiveClasses<GapScale>({ lg: "xl" }, gapClasses),
-    ).toEqual(["lg:gap-8"]);
+    ).toEqual(["lg:gap-(--space-8)"]);
   });
 
   it("resolves multiple non-contiguous breakpoints", () => {

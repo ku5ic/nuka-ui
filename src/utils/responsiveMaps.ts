@@ -26,12 +26,12 @@ export type GapScale = "none" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 
 export const gapBaseMap: Record<GapScale, string> = {
   none: "gap-0",
-  xs: "gap-1",
-  sm: "gap-2",
-  md: "gap-4",
-  lg: "gap-6",
-  xl: "gap-8",
-  "2xl": "gap-12",
+  xs: "gap-(--space-1)",
+  sm: "gap-(--space-2)",
+  md: "gap-(--space-4)",
+  lg: "gap-(--space-6)",
+  xl: "gap-(--space-8)",
+  "2xl": "gap-(--space-12)",
 };
 
 export const colGapBaseMap: Record<GapScale, string> = {

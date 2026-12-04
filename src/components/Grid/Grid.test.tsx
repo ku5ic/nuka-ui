@@ -66,7 +66,7 @@ describe("Grid", () => {
           Content
         </Grid>,
       );
-      expect(screen.getByTestId("grid").className).toContain("gap-6");
+      expect(screen.getByTestId("grid").className).toContain("gap-(--space-6)");
     });
   });
 
@@ -96,7 +96,7 @@ describe("Grid", () => {
         </Grid>,
       );
       const cls = screen.getByTestId("grid").className;
-      expect(cls).toContain("gap-2");
+      expect(cls).toContain("gap-(--space-2)");
       expect(cls).toContain("gap-x-6");
     });
   });
@@ -149,7 +149,7 @@ describe("Grid", () => {
       const cls = screen.getByTestId("section").className;
       expect(cls).toContain("grid");
       expect(cls).toContain("grid-cols-3");
-      expect(cls).toContain("gap-4");
+      expect(cls).toContain("gap-(--space-4)");
     });
   });
 

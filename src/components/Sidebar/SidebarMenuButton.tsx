@@ -36,7 +36,7 @@ function SidebarMenuButton({
         "rounded-(--radius-md) px-(--space-3) py-(--space-2)",
         "text-sm text-(--nuka-text-base)",
         "hover:bg-(--nuka-bg-muted)",
-        "transition-colors duration-150",
+        "transition-colors duration-(--nuka-duration-quick)",
         "focus-visible:outline-2 focus-visible:outline-offset-2",
         "focus-visible:outline-(--nuka-border-focus)",
         !expanded && !isMobile && "justify-center px-(--space-2)",

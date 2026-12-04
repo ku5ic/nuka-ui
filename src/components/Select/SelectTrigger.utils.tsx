@@ -8,7 +8,10 @@ function ChevronIcon({ open }: { open: boolean }) {
     <Icon
       size="sm"
       color="muted"
-      className={cn("transition-transform duration-150", open && "rotate-180")}
+      className={cn(
+        "transition-transform duration-(--nuka-duration-quick)",
+        open && "rotate-180",
+      )}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

@@ -41,7 +41,7 @@ export const sliderTrackVariants = cva(
 export const sliderFillVariants = cva(
   [
     "absolute left-0 top-0 h-full rounded-full",
-    "transition-[width] duration-75",
+    "transition-[width] duration-(--nuka-duration-instant)",
   ],
   {
     variants: {
@@ -63,8 +63,8 @@ export const sliderThumbVariants = cva(
     "absolute top-1/2 -translate-y-1/2",
     "rounded-full",
     "border-2 border-(--nuka-bg-base)",
-    "shadow-sm",
-    "transition-[left] duration-75",
+    "shadow-(--nuka-shadow-card)",
+    "transition-[left] duration-(--nuka-duration-instant)",
     "pointer-events-none",
   ],
   {

@@ -23,7 +23,7 @@ function BreadcrumbLink({
       className={cn(
         "text-(--nuka-text-muted)",
         "hover:text-(--nuka-text-base)",
-        "transition-colors duration-150",
+        "transition-colors duration-(--nuka-duration-quick)",
         "focus-visible:outline-2 focus-visible:outline-offset-2",
         "focus-visible:outline-(--nuka-border-focus)",
         "rounded-(--radius-sm)",

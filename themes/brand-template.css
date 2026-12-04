@@ -46,6 +46,10 @@
   --nuka-input-border: ; /* REPLACE: input border */
   --nuka-input-border-hover: ; /* REPLACE: input border on hover */
 
+  /* Scrollbar */
+  --nuka-scroll-thumb: ; /* REPLACE: ScrollArea thumb */
+  --nuka-scroll-track: ; /* REPLACE: ScrollArea track */
+
   /* Feedback: success */
   --nuka-success-base: ; /* REPLACE: filled success surface (buttons, badges) */
   --nuka-success-bg: ; /* REPLACE: subtle success background (alerts) */
@@ -72,6 +76,7 @@
   --nuka-info-bg: ; /* REPLACE: subtle info background */
   --nuka-info-text: ; /* REPLACE: info text. Min 4.5:1 on --nuka-info-bg */
   --nuka-info-border: ; /* REPLACE: info border */
+  --nuka-info-fg: ; /* REPLACE: text on the filled info surface. Min 4.5:1 on --nuka-info-base */
 
   /* Shadows */
   --nuka-shadow-card: ; /* REPLACE: card elevation shadow */
@@ -79,6 +84,7 @@
   --nuka-shadow-modal: ; /* REPLACE: modal/dialog shadow */
 
   /* Z-index */
+  --nuka-z-header: ; /* REPLACE: sticky header z-index */
   --nuka-z-dropdown: ; /* REPLACE: dropdown z-index */
   --nuka-z-modal: ; /* REPLACE: modal z-index */
   --nuka-z-toast: ; /* REPLACE: toast z-index */
@@ -124,6 +130,10 @@
   --nuka-input-border: ; /* REPLACE: dark input border */
   --nuka-input-border-hover: ; /* REPLACE: dark input border hover */
 
+  /* Scrollbar */
+  --nuka-scroll-thumb: ; /* REPLACE: dark ScrollArea thumb */
+  --nuka-scroll-track: ; /* REPLACE: dark ScrollArea track */
+
   /* Feedback: success */
   --nuka-success-base: ; /* REPLACE: dark filled success surface */
   --nuka-success-bg: ; /* REPLACE: dark subtle success background */
@@ -150,6 +160,7 @@
   --nuka-info-bg: ; /* REPLACE: dark subtle info background */
   --nuka-info-text: ; /* REPLACE: dark info text. Min 4.5:1 on --nuka-info-bg */
   --nuka-info-border: ; /* REPLACE: dark info border */
+  --nuka-info-fg: ; /* REPLACE: dark text on the filled info surface. Min 4.5:1 on --nuka-info-base */
 
   /* Shadows */
   --nuka-shadow-card: ; /* REPLACE: dark card shadow (increase opacity for dark backgrounds) */
@@ -157,6 +168,7 @@
   --nuka-shadow-modal: ; /* REPLACE: dark modal shadow */
 
   /* Z-index */
+  --nuka-z-header: ; /* REPLACE: dark sticky header z-index */
   --nuka-z-dropdown: ; /* REPLACE: dark dropdown z-index */
   --nuka-z-modal: ; /* REPLACE: dark modal z-index */
   --nuka-z-toast: ; /* REPLACE: dark toast z-index */

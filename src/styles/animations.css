@@ -109,7 +109,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --nuka-duration-instant: 0ms;
     --nuka-duration-fast: 0ms;
+    --nuka-duration-quick: 0ms;
     --nuka-duration-base: 0ms;
     --nuka-duration-slow: 0ms;
     --nuka-duration-deliberate: 0ms;

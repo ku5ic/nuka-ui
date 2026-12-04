@@ -59,7 +59,7 @@ function PopoverContent({
         {...floatingProps}
         className={cn(
           "z-(--nuka-z-dropdown) rounded-(--radius-md) border border-(--nuka-border-base)",
-          "bg-(--nuka-bg-base) shadow-md p-(--space-4)",
+          "bg-(--nuka-bg-base) shadow-(--nuka-shadow-overlay) p-(--space-4)",
           "focus-visible:outline-none",
           className,
         )}

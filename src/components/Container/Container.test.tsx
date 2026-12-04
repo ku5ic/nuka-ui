@@ -92,9 +92,9 @@ describe("Container", () => {
     it("applies horizontal padding classes when padded is true (default)", () => {
       render(<Container data-testid="container">Content</Container>);
       const cls = screen.getByTestId("container").className;
-      expect(cls).toContain("px-4");
-      expect(cls).toContain("sm:px-6");
-      expect(cls).toContain("lg:px-8");
+      expect(cls).toContain("px-(--space-4)");
+      expect(cls).toContain("sm:px-(--space-6)");
+      expect(cls).toContain("lg:px-(--space-8)");
     });
 
     it("does not apply horizontal padding when padded is false", () => {
@@ -104,9 +104,9 @@ describe("Container", () => {
         </Container>,
       );
       const cls = screen.getByTestId("container").className;
-      expect(cls).not.toContain("px-4");
-      expect(cls).not.toContain("sm:px-6");
-      expect(cls).not.toContain("lg:px-8");
+      expect(cls).not.toContain("px-(--space-4)");
+      expect(cls).not.toContain("sm:px-(--space-6)");
+      expect(cls).not.toContain("lg:px-(--space-8)");
     });
   });
 
@@ -134,7 +134,7 @@ describe("Container", () => {
       const cls = screen.getByTestId("container").className;
       expect(cls).toContain("max-w-screen-xl");
       expect(cls).toContain("mx-auto");
-      expect(cls).toContain("px-4");
+      expect(cls).toContain("px-(--space-4)");
     });
   });
 

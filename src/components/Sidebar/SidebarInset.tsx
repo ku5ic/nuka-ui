@@ -15,7 +15,8 @@ function SidebarInset({ ref, className, ...props }: SidebarInsetProps) {
       ref={ref}
       className={cn(
         "flex-1 overflow-auto",
-        !isMobile && "transition-[margin-left] duration-200 ease-in-out",
+        !isMobile &&
+          "transition-[margin-left] duration-(--nuka-duration-base) ease-in-out",
         !isMobile && "motion-reduce:transition-none",
         className,
       )}

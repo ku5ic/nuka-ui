@@ -134,7 +134,7 @@ function ComboboxTrigger({
         size="sm"
         color="muted"
         className={cn(
-          "transition-transform duration-150",
+          "transition-transform duration-(--nuka-duration-quick)",
           ctx.open && "rotate-180",
         )}
       >

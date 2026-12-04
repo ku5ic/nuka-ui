@@ -27,7 +27,7 @@ function SelectContent({ ref, className, children }: SelectContentProps) {
         "bg-(--nuka-bg-base)",
         "border border-(--nuka-border-base)",
         "rounded-(--radius-md)",
-        "shadow-md",
+        "shadow-(--nuka-shadow-overlay)",
         "py-(--space-1)",
         "mt-(--space-1)",
         "max-h-60 overflow-y-auto",

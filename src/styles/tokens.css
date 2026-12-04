@@ -128,7 +128,9 @@
   --radius-full: 9999px;
 
   /* Duration primitives */
+  --duration-instant: 75ms;
   --duration-fast: 100ms;
+  --duration-quick: 150ms;
   --duration-base: 200ms;
   --duration-slow: 300ms;
   --duration-deliberate: 500ms;
@@ -227,7 +229,9 @@
   --nuka-bg-overlay: oklch(0% 0 0 / 0.5);
 
   /* Duration */
+  --nuka-duration-instant: var(--duration-instant);
   --nuka-duration-fast: var(--duration-fast);
+  --nuka-duration-quick: var(--duration-quick);
   --nuka-duration-base: var(--duration-base);
   --nuka-duration-slow: var(--duration-slow);
   --nuka-duration-deliberate: var(--duration-deliberate);

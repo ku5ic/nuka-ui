@@ -53,7 +53,7 @@ function Container({
         "w-full",
         sizeClasses[size],
         centered && "mx-auto",
-        padded && "px-4 sm:px-6 lg:px-8",
+        padded && "px-(--space-4) sm:px-(--space-6) lg:px-(--space-8)",
         className,
       )}
       {...props}

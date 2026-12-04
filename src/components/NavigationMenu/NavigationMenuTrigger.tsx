@@ -111,7 +111,7 @@ function NavigationMenuTrigger({
       <Icon
         size="sm"
         className={cn(
-          "transition-transform duration-200",
+          "transition-transform duration-(--nuka-duration-base)",
           itemCtx.open && "rotate-180",
         )}
       >

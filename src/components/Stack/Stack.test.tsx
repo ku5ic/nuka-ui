@@ -66,7 +66,9 @@ describe("Stack", () => {
           Content
         </Stack>,
       );
-      expect(screen.getByTestId("stack").className).toContain("gap-4");
+      expect(screen.getByTestId("stack").className).toContain(
+        "gap-(--space-4)",
+      );
     });
 
     it("applies responsive gap classes", () => {
@@ -76,8 +78,8 @@ describe("Stack", () => {
         </Stack>,
       );
       const cls = screen.getByTestId("stack").className;
-      expect(cls).toContain("gap-2");
-      expect(cls).toContain("lg:gap-8");
+      expect(cls).toContain("gap-(--space-2)");
+      expect(cls).toContain("lg:gap-(--space-8)");
     });
   });
 
@@ -203,7 +205,7 @@ describe("Stack", () => {
       const cls = screen.getByTestId("nav").className;
       expect(cls).toContain("flex");
       expect(cls).toContain("flex-row");
-      expect(cls).toContain("gap-4");
+      expect(cls).toContain("gap-(--space-4)");
     });
   });
 

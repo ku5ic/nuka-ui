@@ -139,7 +139,7 @@ describe("SplitLayout", () => {
           <div>Side</div>
         </SplitLayout>,
       );
-      expect(screen.getByTestId("sl").className).toContain("gap-4");
+      expect(screen.getByTestId("sl").className).toContain("gap-(--space-4)");
     });
   });
 

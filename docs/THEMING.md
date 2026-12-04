@@ -128,12 +128,14 @@ These semantic tokens have no contrast obligation but are part of the themeable 
 
 ### Duration
 
-| Token                        | Default                      | Purpose               |
-| ---------------------------- | ---------------------------- | --------------------- |
-| `--nuka-duration-fast`       | `var(--duration-fast)`       | Micro-interactions    |
-| `--nuka-duration-base`       | `var(--duration-base)`       | Standard transitions  |
-| `--nuka-duration-slow`       | `var(--duration-slow)`       | Panel animations      |
-| `--nuka-duration-deliberate` | `var(--duration-deliberate)` | Full-page transitions |
+| Token                        | Default                      | Purpose                                         |
+| ---------------------------- | ---------------------------- | ----------------------------------------------- |
+| `--nuka-duration-instant`    | `var(--duration-instant)`    | Slider fill and thumb tracking (75 ms)          |
+| `--nuka-duration-fast`       | `var(--duration-fast)`       | Micro-interactions                              |
+| `--nuka-duration-quick`      | `var(--duration-quick)`      | Color and icon transitions on controls (150 ms) |
+| `--nuka-duration-base`       | `var(--duration-base)`       | Standard transitions                            |
+| `--nuka-duration-slow`       | `var(--duration-slow)`       | Panel animations                                |
+| `--nuka-duration-deliberate` | `var(--duration-deliberate)` | Full-page transitions                           |
 
 ### Z-index
 

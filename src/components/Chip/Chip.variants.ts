@@ -6,7 +6,7 @@ export const chipVariants = cva(
     "font-[number:var(--font-weight-medium)] leading-none whitespace-nowrap",
     "rounded-full",
     "border",
-    "transition-colors duration-150",
+    "transition-colors duration-(--nuka-duration-quick)",
     "focus-visible:outline-2 focus-visible:outline-offset-2",
     "focus-visible:outline-(--nuka-border-focus)",
     "disabled:pointer-events-none disabled:opacity-50",

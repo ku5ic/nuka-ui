@@ -22,7 +22,7 @@ export const progressTrackVariants = cva(
 );
 
 export const progressFillVariants = cva(
-  ["h-full rounded-full transition-[width] duration-300"],
+  ["h-full rounded-full transition-[width] duration-(--nuka-duration-slow)"],
   {
     variants: {
       intent: {

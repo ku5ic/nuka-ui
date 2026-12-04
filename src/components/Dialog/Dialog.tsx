@@ -87,7 +87,7 @@ function DialogContent({
           "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2",
           "w-full max-w-lg",
           "rounded-(--radius-xl) border border-(--nuka-border-base)",
-          "bg-(--nuka-bg-base) shadow-md",
+          "bg-(--nuka-bg-base) shadow-(--nuka-shadow-modal)",
           "p-(--space-6)",
           "data-[state=open]:animate-[nuka-dialog-enter_150ms_ease-out]",
           // Programmatic focus via useFocusTrap; :focus-visible does not activate, so this is inert
