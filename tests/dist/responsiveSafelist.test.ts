@@ -125,7 +125,7 @@ describe("responsive safelist vs dist/styles.css", () => {
     }
     expect(
       missing,
-      "if this fails, run: npm run build:safelist",
+      "if this fails, run: pnpm run build:safelist",
     ).toEqual([]);
   });
 });

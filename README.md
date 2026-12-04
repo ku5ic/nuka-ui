@@ -35,12 +35,12 @@ nuka-ui takes a different position. It is opinionated about the things that shou
 | Concern       | Tool                     |
 | ------------- | ------------------------ |
 | Framework     | React 19                 |
-| Language      | TypeScript 6 (strict)    |
+| Language      | TypeScript 7 (strict)    |
 | Styling       | Tailwind v4              |
 | Positioning   | Floating UI              |
 | Variants      | class-variance-authority |
 | Testing       | Vitest + Testing Library |
-| Documentation | Storybook 10             |
+| Documentation | Storybook 11             |
 | Build         | Vite 8                   |
 
 ---

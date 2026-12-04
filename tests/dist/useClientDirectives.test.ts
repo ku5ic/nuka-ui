@@ -87,7 +87,7 @@ describe("dist 'use client' directives", () => {
   beforeAll(() => {
     if (!statSync(distDir, { throwIfNoEntry: false })?.isDirectory()) {
       throw new Error(
-        `dist/ does not exist. Run \`npm run build\` before \`npm run test:dist\`.`,
+        `dist/ does not exist. Run \`pnpm run build\` before \`pnpm run test:dist\`.`,
       );
     }
     expected = expectedFromSource();

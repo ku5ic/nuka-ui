@@ -65,7 +65,7 @@ describe("dist public API", () => {
   beforeAll(async () => {
     if (!statSync(distDir, { throwIfNoEntry: false })?.isDirectory()) {
       throw new Error(
-        `dist/ does not exist. Run \`npm run build\` before \`npm run test:dist\`.`,
+        `dist/ does not exist. Run \`pnpm run build\` before \`pnpm run test:dist\`.`,
       );
     }
     expectedNames = parseValueExports(readFileSync(srcIndex, "utf8"));

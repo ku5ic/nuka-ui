@@ -6,7 +6,7 @@ Context and instructions for Claude Code when working in this repository.
 
 nuka-ui is a React component library built on Tailwind v4. It abstracts Tailwind utility classes behind a composable component API, customizable via CSS variables and props.
 
-**Stack:** React 19, TypeScript 6 (strict), Tailwind v4, CVA, Storybook 10, Vitest 4, Testing Library  
+**Stack:** React 19, TypeScript 7 (strict; TS 6 is installed as `typescript` for tooling), Tailwind v4, CVA, Storybook 11, Vitest 5, Testing Library  
 **Package:** `@nuka-ui/core` on npm  
 **Repo:** github.com/ku5ic/nuka-ui
 
@@ -18,7 +18,7 @@ pnpm run test:watch    # Vitest in watch mode
 pnpm run lint          # ESLint
 pnpm run format:check  # Prettier
 pnpm run typecheck     # tsc --noEmit
-pnpm run build         # Vite build + tsc declaration emit
+pnpm run build         # Vite build, declarations via vite-plugin-dts
 ```
 
 ## Architecture
