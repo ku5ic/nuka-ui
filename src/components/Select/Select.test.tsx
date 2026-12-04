@@ -602,9 +602,16 @@ describe("Select", () => {
 
       await user.click(screen.getByRole("combobox"));
 
-      expect(container.querySelector('[data-slot="content"]')).not.toBeNull();
-      expect(container.querySelectorAll('[data-slot="item"]').length).toBe(2);
-      expect(container.querySelector('[data-slot="separator"]')).not.toBeNull();
+      // The listbox renders in a portal on document.body.
+      expect(
+        document.body.querySelector('[data-slot="content"]'),
+      ).not.toBeNull();
+      expect(document.body.querySelectorAll('[data-slot="item"]').length).toBe(
+        2,
+      );
+      expect(
+        document.body.querySelector('[data-slot="separator"]'),
+      ).not.toBeNull();
     });
   });
 });
@@ -620,5 +627,43 @@ describe("Select active option (WCAG 2.4.7)", () => {
     expect(document.getElementById(activeId ?? "")?.className).toContain(
       "outline-(--nuka-border-focus)",
     );
+  });
+});
+
+describe("Select content portal", () => {
+  it("renders the listbox outside an overflow-hidden parent", async () => {
+    const user = userEvent.setup();
+    render(
+      <div data-testid="clip" style={{ overflow: "hidden" }}>
+        <Select>
+          <SelectTrigger placeholder="Choose" />
+          <SelectContent>
+            <SelectItem value="a">Option A</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>,
+    );
+    await user.click(screen.getByRole("combobox"));
+    const listbox = screen.getByRole("listbox");
+    expect(screen.getByTestId("clip")).not.toContainElement(listbox);
+  });
+
+  it("closes when the user presses outside the select", async () => {
+    const user = userEvent.setup();
+    render(
+      <div>
+        <button type="button">Elsewhere</button>
+        <Select>
+          <SelectTrigger placeholder="Choose" />
+          <SelectContent>
+            <SelectItem value="a">Option A</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>,
+    );
+    await user.click(screen.getByRole("combobox"));
+    expect(screen.getByRole("listbox")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Elsewhere" }));
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
   });
 });

@@ -471,9 +471,10 @@ describe("data-slot contract (ADR 5)", () => {
       assertSlot(container, "root");
       assertSlot(container, "trigger");
       await user.click(screen.getByRole("combobox"));
-      assertSlot(container, "content");
-      assertSlotCount(container, "item", 2);
-      assertSlot(container, "separator");
+      // The listbox renders in a portal on document.body.
+      assertSlot(document.body, "content");
+      assertSlotCount(document.body, "item", 2);
+      assertSlot(document.body, "separator");
     });
   });
 

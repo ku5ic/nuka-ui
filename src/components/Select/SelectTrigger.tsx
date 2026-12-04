@@ -1,6 +1,9 @@
 "use client";
+// Exceeds 200 lines: one trigger whose ARIA, FormField wiring and key handling
+// all read the Select context; navigation is in SelectTrigger.hooks.ts.
 import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
+import { composeRefs } from "@nuka/utils/Slot";
 import { ChevronIcon } from "@nuka/components/Select/SelectTrigger.utils";
 import { useSelectNavigation } from "@nuka/components/Select/SelectTrigger.hooks";
 import { useSelect } from "@nuka/components/Select/Select.context";
@@ -162,7 +165,11 @@ function SelectTrigger({
   return (
     <button
       {...props}
-      ref={ref}
+      {...ctx.getReferenceProps({
+        onClick: handleClick,
+        onKeyDown: handleKeyDown,
+      })}
+      ref={composeRefs(ref, (node) => ctx.refs.setReference(node))}
       type="button"
       id={field.resolvedId}
       data-slot="trigger"
@@ -178,8 +185,6 @@ function SelectTrigger({
       aria-required={field.ariaRequired}
       disabled={resolvedDisabled}
       className={cn(selectTriggerVariants({ intent, size }), className)}
-      onClick={handleClick}
-      onKeyDown={handleKeyDown}
     >
       <span
         className={cn(

@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, waitFor } from "storybook/test";
+import { expect, screen, waitFor } from "storybook/test";
 import { Select } from "@nuka/components/Select/Select";
 import { SelectTrigger } from "@nuka/components/Select/SelectTrigger";
 import { SelectContent } from "@nuka/components/Select/SelectContent";
@@ -628,11 +628,11 @@ export const SelectOption: Story = {
     await userEvent.click(trigger);
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
 
-    // Listbox renders inline (not in a portal)
-    await canvas.findByRole("listbox");
+    // The listbox renders in a portal on document.body, outside the canvas.
+    await screen.findByRole("listbox");
 
     // Click an option; listbox closes after selection
-    await userEvent.click(canvas.getByRole("option", { name: "Option B" }));
+    await userEvent.click(screen.getByRole("option", { name: "Option B" }));
     await waitFor(async () => {
       await expect(trigger).toHaveAttribute("aria-expanded", "false");
     });
