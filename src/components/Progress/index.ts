@@ -1,9 +1,9 @@
-export { Progress } from "./Progress";
+export { Progress } from "@nuka/components/Progress/Progress";
 export {
   progressTrackVariants,
   progressFillVariants,
 } from "@nuka/components/Progress/Progress.variants";
-export type { ProgressProps } from "./Progress";
+export type { ProgressProps } from "@nuka/components/Progress/Progress";
 export type {
   ProgressVariantProps,
   ProgressTrackVariantProps,

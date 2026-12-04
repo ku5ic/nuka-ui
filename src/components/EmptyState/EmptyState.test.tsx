@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { EmptyState } from "./EmptyState";
+import { EmptyState } from "@nuka/components/EmptyState/EmptyState";
 
 describe("EmptyState", () => {
   describe("rendering", () => {

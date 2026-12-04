@@ -1,2 +1,5 @@
-export { ScrollArea } from "./ScrollArea";
-export type { ScrollAreaProps, ScrollAreaOrientation } from "./ScrollArea";
+export { ScrollArea } from "@nuka/components/ScrollArea/ScrollArea";
+export type {
+  ScrollAreaProps,
+  ScrollAreaOrientation,
+} from "@nuka/components/ScrollArea/ScrollArea";

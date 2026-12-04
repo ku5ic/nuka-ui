@@ -5,7 +5,7 @@ export {
   SheetTitle,
   SheetDescription,
   SheetClose,
-} from "./Sheet";
+} from "@nuka/components/Sheet/Sheet";
 export type {
   SheetProps,
   SheetSide,
@@ -14,6 +14,9 @@ export type {
   SheetTitleProps,
   SheetDescriptionProps,
   SheetCloseProps,
-} from "./Sheet";
-export { SheetContext, useSheetContext } from "./Sheet.context";
-export type { SheetContextValue } from "./Sheet.context";
+} from "@nuka/components/Sheet/Sheet";
+export {
+  SheetContext,
+  useSheetContext,
+} from "@nuka/components/Sheet/Sheet.context";
+export type { SheetContextValue } from "@nuka/components/Sheet/Sheet.context";

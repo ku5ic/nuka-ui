@@ -1,11 +1,11 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Select } from "./Select";
-import { SelectTrigger } from "./SelectTrigger";
-import { SelectContent } from "./SelectContent";
-import { SelectItem } from "./SelectItem";
-import { SelectSeparator } from "./SelectSeparator";
+import { Select } from "@nuka/components/Select/Select";
+import { SelectTrigger } from "@nuka/components/Select/SelectTrigger";
+import { SelectContent } from "@nuka/components/Select/SelectContent";
+import { SelectItem } from "@nuka/components/Select/SelectItem";
+import { SelectSeparator } from "@nuka/components/Select/SelectSeparator";
 import { FormField } from "@nuka/components/FormField";
 import { Label } from "@nuka/components/Label";
 

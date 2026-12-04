@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Chip } from "./Chip";
+import { Chip } from "@nuka/components/Chip/Chip";
 
 describe("Chip", () => {
   describe("rendering", () => {

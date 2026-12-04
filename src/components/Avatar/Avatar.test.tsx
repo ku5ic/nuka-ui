@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { Avatar, getInitials } from "./Avatar";
+import { Avatar, getInitials } from "@nuka/components/Avatar/Avatar";
 
 describe("getInitials", () => {
   it("two words: first letters uppercased", () => {

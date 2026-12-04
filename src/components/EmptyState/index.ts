@@ -1,2 +1,2 @@
-export { EmptyState } from "./EmptyState";
-export type { EmptyStateProps } from "./EmptyState";
+export { EmptyState } from "@nuka/components/EmptyState/EmptyState";
+export type { EmptyStateProps } from "@nuka/components/EmptyState/EmptyState";

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Code } from "./Code";
+import { Code } from "@nuka/components/Code/Code";
 
 describe("Code", () => {
   describe("rendering", () => {

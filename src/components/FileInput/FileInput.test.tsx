@@ -1,7 +1,7 @@
 import type * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { FileInput } from "./FileInput";
+import { FileInput } from "@nuka/components/FileInput/FileInput";
 import { FormField } from "@nuka/components/FormField";
 
 function createFile(name: string, size: number, type = "text/plain"): File {

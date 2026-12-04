@@ -2,8 +2,8 @@ import type * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { RadioGroup } from "./RadioGroup";
-import { Radio } from "./Radio";
+import { RadioGroup } from "@nuka/components/RadioGroup/RadioGroup";
+import { Radio } from "@nuka/components/RadioGroup/Radio";
 import { FormField } from "@nuka/components/FormField";
 
 function noop() {

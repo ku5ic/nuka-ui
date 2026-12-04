@@ -198,9 +198,7 @@ const BASIC_CASES: Case[] = [
   })),
   ...SIZES.map((size): Case => ({
     name: `Slider ${size}`,
-    render: () => (
-      <Slider size={size} aria-label="vol" defaultValue={50} />
-    ),
+    render: () => <Slider size={size} aria-label="vol" defaultValue={50} />,
     target: () => {
       const input = screen.getByRole("slider", { name: "vol" });
       return input.parentElement;

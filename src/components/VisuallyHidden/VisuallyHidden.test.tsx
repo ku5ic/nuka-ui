@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { VisuallyHidden } from "./VisuallyHidden";
+import { VisuallyHidden } from "@nuka/components/VisuallyHidden/VisuallyHidden";
 
 describe("VisuallyHidden", () => {
   describe("rendering", () => {

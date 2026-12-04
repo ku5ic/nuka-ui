@@ -10,7 +10,7 @@ import {
   DialogTitle,
   DialogDescription,
   DialogClose,
-} from "./Dialog";
+} from "@nuka/components/Dialog/Dialog";
 
 beforeEach(() => {
   __resetScrollLock();

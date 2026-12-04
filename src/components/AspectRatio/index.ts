@@ -1,2 +1,5 @@
-export { AspectRatio } from "./AspectRatio";
-export type { AspectRatioProps, AspectRatioValue } from "./AspectRatio";
+export { AspectRatio } from "@nuka/components/AspectRatio/AspectRatio";
+export type {
+  AspectRatioProps,
+  AspectRatioValue,
+} from "@nuka/components/AspectRatio/AspectRatio";

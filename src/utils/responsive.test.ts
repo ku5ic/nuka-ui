@@ -3,8 +3,8 @@ import {
   resolveResponsiveClasses,
   gapClasses,
   directionClasses,
-} from "./responsive";
-import type { GapScale, Direction } from "./responsive";
+} from "@nuka/utils/responsive";
+import type { GapScale, Direction } from "@nuka/utils/responsive";
 
 describe("resolveResponsiveClasses", () => {
   it("returns empty array for undefined input", () => {

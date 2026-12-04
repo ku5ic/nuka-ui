@@ -1,21 +1,21 @@
-export { ContextMenu } from "./ContextMenu";
-export type { ContextMenuProps } from "./ContextMenu";
-export { ContextMenuTrigger } from "./ContextMenuTrigger";
-export type { ContextMenuTriggerProps } from "./ContextMenuTrigger";
-export { ContextMenuContent } from "./ContextMenuContent";
-export type { ContextMenuContentProps } from "./ContextMenuContent";
-export { ContextMenuItem } from "./ContextMenuItem";
-export type { ContextMenuItemProps } from "./ContextMenuItem";
-export { ContextMenuCheckboxItem } from "./ContextMenuCheckboxItem";
-export type { ContextMenuCheckboxItemProps } from "./ContextMenuCheckboxItem";
-export { ContextMenuRadioGroup } from "./ContextMenuRadioGroup";
-export type { ContextMenuRadioGroupProps } from "./ContextMenuRadioGroup";
-export { ContextMenuRadioItem } from "./ContextMenuRadioItem";
-export type { ContextMenuRadioItemProps } from "./ContextMenuRadioItem";
-export { ContextMenuSeparator } from "./ContextMenuSeparator";
-export type { ContextMenuSeparatorProps } from "./ContextMenuSeparator";
-export { ContextMenuLabel } from "./ContextMenuLabel";
-export type { ContextMenuLabelProps } from "./ContextMenuLabel";
+export { ContextMenu } from "@nuka/components/ContextMenu/ContextMenu";
+export type { ContextMenuProps } from "@nuka/components/ContextMenu/ContextMenu";
+export { ContextMenuTrigger } from "@nuka/components/ContextMenu/ContextMenuTrigger";
+export type { ContextMenuTriggerProps } from "@nuka/components/ContextMenu/ContextMenuTrigger";
+export { ContextMenuContent } from "@nuka/components/ContextMenu/ContextMenuContent";
+export type { ContextMenuContentProps } from "@nuka/components/ContextMenu/ContextMenuContent";
+export { ContextMenuItem } from "@nuka/components/ContextMenu/ContextMenuItem";
+export type { ContextMenuItemProps } from "@nuka/components/ContextMenu/ContextMenuItem";
+export { ContextMenuCheckboxItem } from "@nuka/components/ContextMenu/ContextMenuCheckboxItem";
+export type { ContextMenuCheckboxItemProps } from "@nuka/components/ContextMenu/ContextMenuCheckboxItem";
+export { ContextMenuRadioGroup } from "@nuka/components/ContextMenu/ContextMenuRadioGroup";
+export type { ContextMenuRadioGroupProps } from "@nuka/components/ContextMenu/ContextMenuRadioGroup";
+export { ContextMenuRadioItem } from "@nuka/components/ContextMenu/ContextMenuRadioItem";
+export type { ContextMenuRadioItemProps } from "@nuka/components/ContextMenu/ContextMenuRadioItem";
+export { ContextMenuSeparator } from "@nuka/components/ContextMenu/ContextMenuSeparator";
+export type { ContextMenuSeparatorProps } from "@nuka/components/ContextMenu/ContextMenuSeparator";
+export { ContextMenuLabel } from "@nuka/components/ContextMenu/ContextMenuLabel";
+export type { ContextMenuLabelProps } from "@nuka/components/ContextMenu/ContextMenuLabel";
 export {
   ContextMenuContext,
   useContextMenuContext,

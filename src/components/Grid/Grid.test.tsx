@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Grid } from "./Grid";
+import { Grid } from "@nuka/components/Grid/Grid";
 
 describe("Grid", () => {
   describe("rendering", () => {

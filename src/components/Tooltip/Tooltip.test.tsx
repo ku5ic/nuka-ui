@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import {
+  act,
   render,
   screen,
   waitFor,
@@ -221,21 +222,32 @@ describe("Tooltip", () => {
   });
 
   it("stays open while the pointer moves from the trigger onto the content (WCAG 1.4.13)", async () => {
-    const user = userEvent.setup();
-    render(
-      <Tooltip delay={0}>
-        <TooltipTrigger>Hover me</TooltipTrigger>
-        <TooltipContent>Tooltip text</TooltipContent>
-      </Tooltip>,
-    );
+    // Fake timers make the close delay deterministic under a loaded test run.
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      render(
+        <Tooltip delay={0}>
+          <TooltipTrigger>Hover me</TooltipTrigger>
+          <TooltipContent>Tooltip text</TooltipContent>
+        </Tooltip>,
+      );
 
-    await user.hover(screen.getByRole("button", { name: "Hover me" }));
-    await user.hover(screen.getByRole("tooltip"));
-    await new Promise((resolve) => setTimeout(resolve, 400));
-    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+      await user.hover(screen.getByRole("button", { name: "Hover me" }));
+      await user.hover(screen.getByRole("tooltip"));
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      expect(screen.getByRole("tooltip")).toBeInTheDocument();
 
-    await user.unhover(screen.getByRole("tooltip"));
-    await waitForElementToBeRemoved(() => screen.queryByRole("tooltip"));
+      await user.unhover(screen.getByRole("tooltip"));
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   describe("data-slot attributes (ADR 5)", () => {

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Eyebrow } from "./Eyebrow";
+import { Eyebrow } from "@nuka/components/Eyebrow/Eyebrow";
 
 describe("Eyebrow", () => {
   describe("rendering", () => {

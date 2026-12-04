@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { ScrollArea } from "./ScrollArea";
+import { ScrollArea } from "@nuka/components/ScrollArea/ScrollArea";
 
 describe("ScrollArea", () => {
   describe("rendering", () => {

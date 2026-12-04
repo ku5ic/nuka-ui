@@ -5,7 +5,7 @@ export {
   DialogTitle,
   DialogDescription,
   DialogClose,
-} from "./Dialog";
+} from "@nuka/components/Dialog/Dialog";
 export type {
   DialogProps,
   DialogTriggerProps,
@@ -13,6 +13,9 @@ export type {
   DialogTitleProps,
   DialogDescriptionProps,
   DialogCloseProps,
-} from "./Dialog";
-export { DialogContext, useDialogContext } from "./Dialog.context";
-export type { DialogContextValue } from "./Dialog.context";
+} from "@nuka/components/Dialog/Dialog";
+export {
+  DialogContext,
+  useDialogContext,
+} from "@nuka/components/Dialog/Dialog.context";
+export type { DialogContextValue } from "@nuka/components/Dialog/Dialog.context";

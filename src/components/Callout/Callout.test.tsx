@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Callout } from "./Callout";
+import { Callout } from "@nuka/components/Callout/Callout";
 
 describe("Callout", () => {
   describe("rendering", () => {

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Textarea } from "./Textarea";
+import { Textarea } from "@nuka/components/Textarea/Textarea";
 import { FormField } from "@nuka/components/FormField";
 
 describe("Textarea", () => {

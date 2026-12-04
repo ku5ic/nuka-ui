@@ -1,4 +1,4 @@
-export { Slider } from "./Slider";
+export { Slider } from "@nuka/components/Slider/Slider";
 export {
   sliderWrapperVariants,
   sliderTrackVariants,
@@ -6,5 +6,5 @@ export {
   sliderThumbVariants,
   sliderValueVariants,
 } from "@nuka/components/Slider/Slider.variants";
-export type { SliderProps } from "./Slider";
+export type { SliderProps } from "@nuka/components/Slider/Slider";
 export type { SliderVariantProps } from "@nuka/components/Slider/Slider.variants";

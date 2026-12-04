@@ -1,7 +1,7 @@
 import type * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Icon } from "./Icon";
+import { Icon } from "@nuka/components/Icon/Icon";
 
 const MockSvg = (props: React.SVGProps<SVGSVGElement>) => (
   <svg

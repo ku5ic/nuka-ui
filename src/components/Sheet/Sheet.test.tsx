@@ -10,7 +10,7 @@ import {
   SheetTitle,
   SheetDescription,
   SheetClose,
-} from "./Sheet";
+} from "@nuka/components/Sheet/Sheet";
 
 beforeEach(() => {
   __resetScrollLock();
