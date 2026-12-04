@@ -40,14 +40,15 @@ function Toaster({ ref, position = "bottom-right", className }: ToasterProps) {
 
   const visibleToasts = toasts.filter((t) => t.visible);
 
-  if (visibleToasts.length === 0) return null;
-
+  // The region stays mounted while empty: screen readers announce text added
+  // to an existing live region, not a live region inserted with its text.
   return (
     <Portal>
       <div
         ref={ref}
         role="region"
         aria-label="Notifications"
+        aria-live="polite"
         data-slot="toaster"
         className={cn(
           "fixed z-(--nuka-z-toast) flex flex-col gap-(--space-2) p-(--space-4)",
@@ -56,7 +57,13 @@ function Toaster({ ref, position = "bottom-right", className }: ToasterProps) {
         )}
       >
         {visibleToasts.map((t) => (
-          <Toast key={t.id} toast={t} onDismiss={toast.dismiss} />
+          <Toast
+            key={t.id}
+            toast={t}
+            onDismiss={toast.dismiss}
+            onPause={toastStore.pause}
+            onResume={toastStore.resume}
+          />
         ))}
       </div>
     </Portal>

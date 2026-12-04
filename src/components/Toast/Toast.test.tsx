@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { toast, toastStore } from "@nuka/components/Toast/toastStore";
 import type { ToastItem } from "@nuka/components/Toast/toastStore";
@@ -197,7 +197,7 @@ describe("Toast", () => {
     expect(screen.getByRole("status")).toHaveAttribute("aria-live", "polite");
   });
 
-  it("has aria-live=assertive for danger intent", () => {
+  it("has role=alert for danger intent", () => {
     const onDismiss = vi.fn();
     render(
       <Toast
@@ -205,10 +205,8 @@ describe("Toast", () => {
         onDismiss={onDismiss}
       />,
     );
-    expect(screen.getByRole("status")).toHaveAttribute(
-      "aria-live",
-      "assertive",
-    );
+    expect(screen.getByRole("alert")).toHaveTextContent(baseToast.message);
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
   it("has data-state=open when not dismissing", () => {
@@ -267,7 +265,7 @@ describe("Toast", () => {
         onDismiss={onDismiss}
       />,
     );
-    const el = screen.getByRole("status");
+    const el = screen.getByRole("alert");
     expect(el.className).toContain("bg-(--nuka-danger-bg)");
   });
 
@@ -348,6 +346,46 @@ describe("Toaster", () => {
   it("renders nothing when no toasts", () => {
     const { container } = render(<Toaster />);
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it("keeps the polite live region mounted before any toast", () => {
+    render(<Toaster />);
+    expect(
+      screen.getByRole("region", { name: "Notifications" }),
+    ).toHaveAttribute("aria-live", "polite");
+  });
+
+  it("pauses auto-dismiss while the pointer is over a toast", () => {
+    toast("Hover me");
+    render(<Toaster />);
+    fireEvent.pointerEnter(screen.getByRole("status"));
+    act(() => {
+      vi.advanceTimersByTime(10000);
+    });
+    expect(screen.getByText("Hover me")).toBeInTheDocument();
+
+    fireEvent.pointerLeave(screen.getByRole("status"));
+    act(() => {
+      vi.advanceTimersByTime(4300);
+    });
+    expect(screen.queryByText("Hover me")).not.toBeInTheDocument();
+  });
+
+  it("pauses auto-dismiss while focus is inside a toast", () => {
+    toast("Focus me");
+    render(<Toaster />);
+    const close = screen.getByRole("button", { name: "Dismiss notification" });
+    act(() => close.focus());
+    act(() => {
+      vi.advanceTimersByTime(10000);
+    });
+    expect(screen.getByText("Focus me")).toBeInTheDocument();
+
+    act(() => close.blur());
+    act(() => {
+      vi.advanceTimersByTime(4300);
+    });
+    expect(screen.queryByText("Focus me")).not.toBeInTheDocument();
   });
 
   it("renders a toast when one is added", () => {

@@ -27,7 +27,13 @@ const EXIT_ANIMATION_DURATION = 300;
 
 let state: ToastItem[] = [];
 const listeners = new Set<() => void>();
-const timers = new Map<string, ReturnType<typeof setTimeout>>();
+interface DismissTimer {
+  handle: ReturnType<typeof setTimeout> | null;
+  startedAt: number;
+  remaining: number;
+}
+
+const timers = new Map<string, DismissTimer>();
 
 function notify(): void {
   for (const listener of listeners) {
@@ -52,11 +58,35 @@ function generateId(): string {
 
 function startTimer(id: string, duration: number): void {
   if (duration === Infinity) return;
-  const timer = setTimeout(() => {
+  const handle = setTimeout(() => {
     timers.delete(id);
     dismiss(id);
   }, duration);
-  timers.set(id, timer);
+  timers.set(id, { handle, startedAt: Date.now(), remaining: duration });
+}
+
+function clearTimer(id: string): void {
+  const timer = timers.get(id);
+  if (timer?.handle != null) clearTimeout(timer.handle);
+  timers.delete(id);
+}
+
+// WCAG 2.2.1: hover or focus holds a toast until the user leaves it.
+function pause(id: string): void {
+  const timer = timers.get(id);
+  if (timer?.handle == null) return;
+  clearTimeout(timer.handle);
+  timers.set(id, {
+    handle: null,
+    startedAt: timer.startedAt,
+    remaining: timer.remaining - (Date.now() - timer.startedAt),
+  });
+}
+
+function resume(id: string): void {
+  const timer = timers.get(id);
+  if (timer == null || timer.handle != null) return;
+  startTimer(id, Math.max(timer.remaining, 0));
 }
 
 function flush(): void {
@@ -97,11 +127,7 @@ function dismiss(id: string): void {
   const existing = state.find((t) => t.id === id);
   if (!existing || existing.dismissing) return;
 
-  const timer = timers.get(id);
-  if (timer != null) {
-    clearTimeout(timer);
-    timers.delete(id);
-  }
+  clearTimer(id);
 
   setState((prev) =>
     prev.map((t) => (t.id === id ? { ...t, dismissing: true } : t)),
@@ -130,10 +156,7 @@ function getSnapshot(): ToastItem[] {
 
 function __reset(): void {
   if (process.env.NODE_ENV !== "test") return;
-  for (const timer of timers.values()) {
-    clearTimeout(timer);
-  }
-  timers.clear();
+  for (const id of [...timers.keys()]) clearTimer(id);
   state = [];
   notify();
 }
@@ -161,6 +184,6 @@ toast.dismiss = (id: string): void => {
   dismiss(id);
 };
 
-const toastStore = { subscribe, getSnapshot, __reset };
+const toastStore = { subscribe, getSnapshot, pause, resume, __reset };
 
 export { toast, toastStore };

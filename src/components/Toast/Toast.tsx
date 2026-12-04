@@ -1,5 +1,5 @@
 "use client";
-import type * as React from "react";
+import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { DismissButton } from "@nuka/utils/DismissButton";
 import { Button } from "@nuka/components/Button";
@@ -11,15 +11,52 @@ export interface ToastProps {
   ref?: React.Ref<HTMLDivElement> | undefined;
   toast: ToastItem;
   onDismiss: (id: string) => void;
+  /** Called when the pointer or focus enters the toast; Toaster pauses its auto-dismiss. */
+  onPause?: ((id: string) => void) | undefined;
+  /** Called when both pointer and focus have left the toast. */
+  onResume?: ((id: string) => void) | undefined;
 }
 
-function Toast({ ref, toast: toastItem, onDismiss }: ToastProps) {
+function Toast({
+  ref,
+  toast: toastItem,
+  onDismiss,
+  onPause,
+  onResume,
+}: ToastProps) {
+  const hoveredRef = React.useRef(false);
+  const focusedRef = React.useRef(false);
+
+  const syncTimer = () => {
+    if (hoveredRef.current || focusedRef.current) onPause?.(toastItem.id);
+    else onResume?.(toastItem.id);
+  };
+
+  const isDanger = toastItem.intent === "danger";
+
   return (
     <div
       ref={ref}
-      role="status"
-      aria-live={toastItem.intent === "danger" ? "assertive" : "polite"}
+      role={isDanger ? "alert" : "status"}
+      aria-live={isDanger ? undefined : "polite"}
       aria-atomic="true"
+      onPointerEnter={() => {
+        hoveredRef.current = true;
+        syncTimer();
+      }}
+      onPointerLeave={() => {
+        hoveredRef.current = false;
+        syncTimer();
+      }}
+      onFocus={() => {
+        focusedRef.current = true;
+        syncTimer();
+      }}
+      onBlur={(event) => {
+        if (event.currentTarget.contains(event.relatedTarget)) return;
+        focusedRef.current = false;
+        syncTimer();
+      }}
       data-slot="toast"
       data-state={toastItem.dismissing ? "closed" : "open"}
       className={cn(toastVariants({ intent: toastItem.intent }))}
