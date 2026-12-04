@@ -4,7 +4,7 @@ import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Icon } from "@nuka/components/Icon";
 import { menuRadioItemVariants } from "@nuka/components/Menu/menuItemVariants";
-import { useMenuRadioGroup } from "@nuka/components/Menu/MenuRadioGroupBase";
+import { useMenuRadioGroup } from "@nuka/components/Menu/Menu.context";
 
 export interface MenuRadioItemBaseProps extends React.HTMLAttributes<HTMLDivElement> {
   ref?: React.Ref<HTMLDivElement> | undefined;

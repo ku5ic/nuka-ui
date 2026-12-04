@@ -2,7 +2,7 @@
 import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { useFormField } from "@nuka/context/formFieldContext";
-import type { TextVariantProps } from "@nuka/components/Text/Text.variants";
+import type { TextVariantProps } from "@nuka/components/Text";
 
 export type LabelWeight = NonNullable<TextVariantProps["weight"]>;
 

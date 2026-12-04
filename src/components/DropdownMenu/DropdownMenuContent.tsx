@@ -4,11 +4,8 @@ import { cn } from "@nuka/utils/cn";
 import { composeRefs } from "@nuka/utils/Slot";
 import { useMenuNavigation } from "@nuka/hooks/useMenuNavigation";
 import { Portal } from "@nuka/utils/Portal";
-import { menuContentVariants } from "@nuka/components/Menu/menuItemVariants";
-import {
-  MenuItemContext,
-  useAutoFocusFirstItem,
-} from "@nuka/components/Menu/MenuContentBase";
+import { menuContentVariants } from "@nuka/components/Menu";
+import { MenuItemContext, useAutoFocusFirstItem } from "@nuka/components/Menu";
 import { useDropdownMenuContext } from "@nuka/components/DropdownMenu/DropdownMenu.context";
 
 export interface DropdownMenuContentProps extends React.HTMLAttributes<HTMLDivElement> {

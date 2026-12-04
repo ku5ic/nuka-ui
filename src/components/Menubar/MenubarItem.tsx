@@ -1,6 +1,6 @@
 "use client";
-import { MenuItemWithNav } from "@nuka/components/Menu/MenuContentBase";
-import type { MenuItemWithNavProps } from "@nuka/components/Menu/MenuContentBase";
+import { MenuItemWithNav } from "@nuka/components/Menu";
+import type { MenuItemWithNavProps } from "@nuka/components/Menu";
 
 export type MenubarItemProps = MenuItemWithNavProps;
 

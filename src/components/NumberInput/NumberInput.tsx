@@ -6,10 +6,7 @@ import { cn } from "@nuka/utils/cn";
 import { Icon } from "@nuka/components/Icon";
 import { useFormFieldProps } from "@nuka/hooks/useFormFieldProps";
 import { useControllableState } from "@nuka/hooks/useControllableState";
-import {
-  inputVariants,
-  type InputVariantProps,
-} from "@nuka/components/Input/Input.variants";
+import { inputVariants, type InputVariantProps } from "@nuka/components/Input";
 import { clamp } from "@nuka/components/NumberInput/NumberInput.utils";
 
 export interface NumberInputProps

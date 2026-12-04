@@ -8,11 +8,8 @@ import {
   useMenubarContext,
   useMenubarMenuContext,
 } from "@nuka/components/Menubar/Menubar.context";
-import { menuContentVariants } from "@nuka/components/Menu/menuItemVariants";
-import {
-  MenuItemContext,
-  useAutoFocusFirstItem,
-} from "@nuka/components/Menu/MenuContentBase";
+import { menuContentVariants } from "@nuka/components/Menu";
+import { MenuItemContext, useAutoFocusFirstItem } from "@nuka/components/Menu";
 
 export interface MenubarContentProps extends React.HTMLAttributes<HTMLDivElement> {
   ref?: React.Ref<HTMLDivElement> | undefined;

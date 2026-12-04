@@ -3,7 +3,7 @@
 import type * as React from "react";
 import { Heading } from "@nuka/components/Heading";
 import type { HeadingElement } from "@nuka/components/Heading";
-import type { HeadingVariantProps } from "@nuka/components/Heading/Heading.variants";
+import type { HeadingVariantProps } from "@nuka/components/Heading";
 
 export interface CardTitleProps extends Omit<
   React.HTMLAttributes<HTMLElement>,

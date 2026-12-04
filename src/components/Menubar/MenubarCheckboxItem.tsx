@@ -1,6 +1,6 @@
 "use client";
-import { MenuCheckboxItemWithNav } from "@nuka/components/Menu/MenuContentBase";
-import type { MenuCheckboxItemWithNavProps } from "@nuka/components/Menu/MenuContentBase";
+import { MenuCheckboxItemWithNav } from "@nuka/components/Menu";
+import type { MenuCheckboxItemWithNavProps } from "@nuka/components/Menu";
 
 export type MenubarCheckboxItemProps = MenuCheckboxItemWithNavProps;
 

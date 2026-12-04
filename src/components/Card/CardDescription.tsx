@@ -2,7 +2,7 @@
 
 import type * as React from "react";
 import { Text } from "@nuka/components/Text";
-import type { TextVariantProps } from "@nuka/components/Text/Text.variants";
+import type { TextVariantProps } from "@nuka/components/Text";
 
 export interface CardDescriptionProps extends Omit<
   React.HTMLAttributes<HTMLElement>,
