@@ -2,8 +2,8 @@ import { describe, it, expect } from "vitest";
 import { renderHook } from "@testing-library/react";
 import * as React from "react";
 import { useFormFieldProps } from "@nuka/hooks/useFormFieldProps";
-import { FormFieldContext } from "@nuka/components/FormField/FormField.context";
-import type { FormFieldContextValue } from "@nuka/components/FormField/FormField.context";
+import { FormFieldContext } from "@nuka/context/formFieldContext";
+import type { FormFieldContextValue } from "@nuka/context/formFieldContext";
 
 const defaultCtx: FormFieldContextValue = {
   fieldId: "",

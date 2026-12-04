@@ -1,6 +1,6 @@
 "use client";
 import type * as React from "react";
-import { useFormField } from "@nuka/components/FormField";
+import { useFormField } from "@nuka/context/formFieldContext";
 
 export interface UseFormFieldPropsInput {
   id?: string | undefined;

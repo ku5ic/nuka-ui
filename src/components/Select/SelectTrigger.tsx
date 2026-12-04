@@ -8,7 +8,7 @@ import {
   ChevronIcon,
 } from "@nuka/components/Select/SelectTrigger.utils";
 import { useSelect } from "@nuka/components/Select/Select.context";
-import { useFormField } from "@nuka/components/FormField";
+import { useFormField } from "@nuka/context/formFieldContext";
 import { useFormFieldProps } from "@nuka/hooks/useFormFieldProps";
 import {
   selectTriggerVariants,

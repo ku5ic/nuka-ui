@@ -2,8 +2,8 @@
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Text } from "@nuka/components/Text";
-import { FormFieldContext } from "@nuka/components/FormField/FormField.context";
-import type { FormFieldContextValue } from "@nuka/components/FormField/FormField.context";
+import { FormFieldContext } from "@nuka/context/formFieldContext";
+import type { FormFieldContextValue } from "@nuka/context/formFieldContext";
 
 export interface FormFieldProps extends React.HTMLAttributes<HTMLDivElement> {
   ref?: React.Ref<HTMLDivElement> | undefined;
