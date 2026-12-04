@@ -189,7 +189,7 @@ Every component that renders user-visible text must conform to the contract in `
 
 ## Key decisions
 
-Full reasoning is in `docs/DECISIONS.md`. Summary:
+Full reasoning is in `docs/adr/`, one ADR per release, written with `adr new` at the end of the release (ADR 1). Summary:
 
 - **variant + intent over flat variants**: avoids combinatorial explosion, cleaner consumer API
 - **Two-layer tokens**: primitives for scale, semantic for meaning, components only reference semantic

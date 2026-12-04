@@ -103,7 +103,7 @@ inverse-on-root should nest:
       <div data-surface="inverse">...</div>
     </html>
 
-See [ADR-050](./DECISIONS.md) for the specificity reasoning and the alternatives
+See [ADR 5](./adr/0005-release-1-1-4-generated-safelist-surface-focus-ring-touch-targets-typography-data-slot.md) for the specificity reasoning and the alternatives
 that were considered.
 
 ### Tokens affected

@@ -28,8 +28,8 @@ jobs:
           # Full history required for Changesets version detection
           fetch-depth: 0
 
-      # The pnpm version lives here, not in a packageManager field: a pinned pnpm 12
-      # writes a two-document lockfile that Dependabot alerts can't read (ADR-055).
+      # The pnpm version lives here, not in a packageManager field. A pinned
+      # pnpm 12 writes a two-document lockfile that Dependabot alerts can't read.
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:

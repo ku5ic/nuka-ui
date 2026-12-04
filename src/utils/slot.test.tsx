@@ -202,7 +202,7 @@ describe("Slot", () => {
     expect(el.getAttribute("id")).toBe("slot-id");
   });
 
-  describe("data-slot forwarding (ADR-054)", () => {
+  describe("data-slot forwarding (ADR 5)", () => {
     it("forwards data-slot from Slot to the child element", () => {
       render(
         <Slot data-slot="trigger">

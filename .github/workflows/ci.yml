@@ -15,7 +15,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # The pnpm version lives here, not in a packageManager field (ADR-055).
+      # The pnpm version lives here, not in a packageManager field. A pinned
+      # pnpm 12 writes a two-document lockfile that Dependabot alerts can't read.
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:

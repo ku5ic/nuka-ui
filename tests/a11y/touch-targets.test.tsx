@@ -23,7 +23,7 @@ import {
 // jsdom does not compute CSS layout, so getBoundingClientRect returns zero
 // for Tailwind-styled elements. This test inspects the rendered className and
 // reverse-maps known Tailwind utility classes to pixel values using the
-// default theme scale (0.25rem = 4px at 16px root font-size). See ADR-051.
+// default theme scale (0.25rem = 4px at 16px root font-size). See ADR 5.
 //
 // If the project ever customizes the Tailwind spacing or typography scale,
 // update the maps below. If a future primitive composes sizing dynamically

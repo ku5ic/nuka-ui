@@ -42,17 +42,13 @@ Use this skill when adding docs for a new component, updating existing docs, or 
 
 ### For architecture decisions
 
-1. Read `docs/DECISIONS.md`.
+1. Read ADR 1 in `docs/adr/` and the release ADRs the decision touches.
 
-2. Add a new ADR entry following the existing format:
-   - Sequential number: `ADR-00N`
-   - Date, status
-   - Context: why the decision was needed
-   - Decision: what was decided
-   - Consequences: what changes as a result
-   - Alternatives considered: what else was evaluated
+2. A release gets at most one ADR, written at the end of the release with `adr new "Release <version>: <summary>"`. It holds one `###` topic per decision under Context, Decision, and Consequences. Rejected alternatives go under Decision as "Rejected: <option>, because <reason>."
 
-3. Keep entries factual and concise. Capture the reasoning that would be lost if not written down.
+3. A fix, a tuning, or a refactor gets no ADR. Its commit body says why.
+
+4. Keep entries factual and concise. Capture the reasoning that would be lost if not written down.
 
 ### For README updates
 

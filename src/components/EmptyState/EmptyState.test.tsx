@@ -152,7 +152,7 @@ describe("EmptyState", () => {
     });
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on every optional slot when provided", () => {
       const { container } = render(
         <EmptyState

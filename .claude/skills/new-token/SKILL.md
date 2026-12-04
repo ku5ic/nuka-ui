@@ -43,7 +43,7 @@ Use this skill when adding any new design token to `src/styles/tokens.css`.
 
 8. Run `pnpm run dev` and visually verify the token resolves correctly in Storybook devtools.
 
-9. Update `docs/DECISIONS.md` if the new token represents a meaningful architectural decision.
+9. Note the token for this release's ADR in `docs/adr/` if it represents an architectural decision (ADR 1).
 
 ## Output
 

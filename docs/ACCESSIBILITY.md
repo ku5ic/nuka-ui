@@ -27,4 +27,4 @@ Cosmetic sub-elements inside a wrapper that already satisfies 24×24 (e.g. the C
 ## Further reading
 
 - [WCAG 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
-- [ADR-051](./DECISIONS.md) — the defense-in-depth enforcement of this invariant
+- [ADR 5](./adr/0005-release-1-1-4-generated-safelist-surface-focus-ring-touch-targets-typography-data-slot.md) — the defense-in-depth enforcement of this invariant

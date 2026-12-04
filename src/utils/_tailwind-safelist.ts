@@ -1,7 +1,7 @@
 // Generated file. Do not edit by hand.
 // Regenerate with: pnpm run build:safelist
 // Source of truth: src/utils/responsive-maps.ts
-// See ADR-049 in docs/DECISIONS.md.
+// See ADR 5 in docs/adr/.
 
 export const _safelist = [
   "2xl:aspect-[2/1]",

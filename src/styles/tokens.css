@@ -365,7 +365,7 @@
 /* Surface-level overrides: redefine focus ring for inverse surfaces inside each
    theme scope. The descendant selector (0,2,0) wins over the theme rule (0,1,0)
    when a [data-surface="inverse"] descendant is inside a themed subtree. See
-   ADR-050 for the reasoning and the contrast ratios below. */
+   ADR 5 for the reasoning and the contrast ratios below. */
 
 [data-theme="light"] [data-surface="inverse"],
 :root [data-surface="inverse"] {

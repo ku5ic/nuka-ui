@@ -5,7 +5,7 @@
 // in src/utils/responsive.ts constructs breakpoint-prefixed class names at
 // module init time, so none of the prefixed forms ("sm:gap-4", etc.) are
 // visible to the scanner unless we emit them as literals into a scanned file.
-// This script produces exactly that file. See ADR-049.
+// This script produces exactly that file. See ADR 5.
 //
 // Usage:
 //   node tools/generate-safelist.mjs           # write the file
@@ -99,7 +99,7 @@ function renderFile(classes) {
     "// Generated file. Do not edit by hand.",
     "// Regenerate with: pnpm run build:safelist",
     "// Source of truth: src/utils/responsive-maps.ts",
-    "// See ADR-049 in docs/DECISIONS.md.",
+    "// See ADR 5 in docs/adr/.",
     "",
     "export const _safelist = [",
     ...classes.map((c) => `  ${JSON.stringify(c)},`),

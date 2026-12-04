@@ -341,7 +341,7 @@ describe("Radio", () => {
     });
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on RadioGroup and Radio internals", () => {
       const { container } = render(
         <RadioGroup name="color" onChange={noop}>

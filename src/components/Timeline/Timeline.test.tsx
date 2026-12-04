@@ -283,7 +283,7 @@ describe("TimelineItem", () => {
     });
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on every nameable element", () => {
       const { container } = render(
         <Timeline aria-label="Events">

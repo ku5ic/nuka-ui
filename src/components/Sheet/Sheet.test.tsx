@@ -350,7 +350,7 @@ describe("Sheet", () => {
     });
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits the expected data-slot on every compound sub-component", async () => {
       const user = userEvent.setup();
       renderSheet();

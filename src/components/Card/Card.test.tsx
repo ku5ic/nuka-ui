@@ -335,7 +335,7 @@ describe("Card composition", () => {
     expect(screen.getByRole("button", { name: "Action" })).toBeInTheDocument();
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on every Card sub-component", () => {
       const { container } = render(
         <Card data-testid="card">

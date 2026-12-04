@@ -1023,7 +1023,7 @@ describe("DatePicker", () => {
     });
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on every DatePicker sub-component when open", async () => {
       const user = userEvent.setup();
       const { container } = render(

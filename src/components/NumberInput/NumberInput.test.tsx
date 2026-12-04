@@ -276,7 +276,7 @@ describe("NumberInput", () => {
     });
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on root, input, decrement, and increment", () => {
       const { container } = render(
         <NumberInput aria-label="Quantity" showControls />,

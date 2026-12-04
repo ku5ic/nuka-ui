@@ -504,7 +504,7 @@ describe("Accordion", () => {
     });
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on every Accordion sub-component", () => {
       const { container } = render(
         <Accordion type="single" defaultValue="item-1">

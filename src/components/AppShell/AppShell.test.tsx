@@ -227,7 +227,7 @@ describe("full composition", () => {
     expect(screen.getByText("Main content")).toBeInTheDocument();
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on root, header, body, and main", () => {
       const { container } = render(
         <AppShell>

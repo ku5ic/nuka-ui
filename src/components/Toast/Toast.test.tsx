@@ -425,7 +425,7 @@ describe("Toaster", () => {
     expect(ref).toHaveAttribute("aria-label", "Notifications");
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on toaster, toast, message, action, and close", () => {
       toast("Saved", {
         action: { label: "Undo", onClick: () => undefined },

@@ -270,7 +270,7 @@ describe("Checkbox", () => {
     });
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on root, input, indicator, and label", () => {
       const { container } = render(<Checkbox>Accept</Checkbox>);
 

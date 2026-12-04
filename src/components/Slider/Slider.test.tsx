@@ -315,7 +315,7 @@ describe("Slider", () => {
     });
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on every Slider internal part (coexists with data-testid)", () => {
       const { container } = render(<Slider aria-label="Volume" showValue />);
 

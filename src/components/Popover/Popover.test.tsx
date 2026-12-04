@@ -270,7 +270,7 @@ describe("Popover", () => {
     expect(trigger).toHaveAttribute("aria-expanded", "true");
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on trigger and content", async () => {
       const user = userEvent.setup();
       render(

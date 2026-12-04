@@ -275,7 +275,7 @@ describe("Callout", () => {
     });
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on root and citation", () => {
       const { container } = render(<Callout citation="Source">Body</Callout>);
       expect(container.querySelector('[data-slot="root"]')).not.toBeNull();

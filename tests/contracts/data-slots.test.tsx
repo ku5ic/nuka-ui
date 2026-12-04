@@ -1,12 +1,12 @@
 /**
- * Contract test for ADR-054 data-slot attribute.
+ * Contract test for ADR 5 data-slot attribute.
  *
  * Every compound component in nuka-ui is enumerated explicitly below. Every
  * row of the naming table lives as one assertion in this file. When a new
  * compound component lands, it must register here. Missing registration is
  * detectable by a reviewer.
  *
- * Naming table source: docs/DECISIONS.md ADR-054.
+ * Naming table source: docs/adr/ ADR 5.
  */
 import {
   describe,
@@ -273,7 +273,7 @@ function assertSlotCount(root: ParentNode, slot: string, min: number) {
   ).toBeGreaterThanOrEqual(min);
 }
 
-describe("data-slot contract (ADR-054)", () => {
+describe("data-slot contract (ADR 5)", () => {
   describe("Dialog", () => {
     it("emits trigger, overlay, content, title, description, close", async () => {
       const user = userEvent.setup();
@@ -1028,7 +1028,7 @@ describe("data-slot contract (ADR-054)", () => {
   });
 
   describe("ScrollArea", () => {
-    it("emits root (scrollbar/thumb are CSS-only per ADR-040)", () => {
+    it("emits root (scrollbar/thumb are CSS-only per ADR 3)", () => {
       const { container } = render(<ScrollArea>Content</ScrollArea>);
       assertSlot(container, "root");
     });

@@ -514,7 +514,7 @@ describe("Tabs", () => {
     });
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on every Tabs sub-component", () => {
       const { container } = renderTabs();
 

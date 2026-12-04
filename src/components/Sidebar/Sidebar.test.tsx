@@ -317,7 +317,7 @@ describe("ref forwarding", () => {
     expect(ref).toBeInstanceOf(HTMLElement);
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on every Sidebar sub-component (desktop)", () => {
       mockMatchMedia(false);
       const { container } = render(

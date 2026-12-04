@@ -57,7 +57,7 @@ See the full token reference at `src/styles/tokens.css`.
 
 ## Contributing
 
-See `docs/DECISIONS.md` for architecture decisions and `CLAUDE.md` for development conventions.
+See `docs/adr/` for architecture decisions and `CLAUDE.md` for development conventions.
 
 ## License
 

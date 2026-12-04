@@ -42,7 +42,7 @@ export const buttonVariants = cva(
     },
 
     // Manual matrix: includes `link` variant (5th axis) and per-cell hover/active
-    // states that intentCompoundVariants() does not cover. See ADR-001.
+    // states that intentCompoundVariants() does not cover. See ADR 2.
     compoundVariants: [
       {
         variant: "primary",

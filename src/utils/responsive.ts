@@ -5,7 +5,7 @@
  * v4's scanner cannot see those runtime strings, so every possible output
  * literal is emitted into `src/utils/_tailwind-safelist.ts` by
  * `tools/generate-safelist.mjs`, which reads the base maps in
- * `@nuka/utils/responsive-maps`. See ADR-049.
+ * `@nuka/utils/responsive-maps`. See ADR 5.
  */
 
 import {

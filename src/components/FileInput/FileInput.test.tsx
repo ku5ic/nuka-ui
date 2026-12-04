@@ -261,7 +261,7 @@ describe("FileInput", () => {
     });
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on zone, input, and files list after selection", () => {
       const { container } = render(<FileInput multiple />);
       expect(container.querySelector('[data-slot="root"]')).not.toBeNull();

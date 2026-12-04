@@ -379,7 +379,7 @@ describe("Stepper", () => {
     });
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
+  describe("data-slot attributes (ADR 5)", () => {
     it("emits data-slot on every Stepper sub-component (horizontal)", () => {
       const { container } = render(
         <Stepper currentStep={1} orientation="horizontal">
