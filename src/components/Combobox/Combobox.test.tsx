@@ -591,7 +591,7 @@ describe("Combobox", () => {
           </Combobox>
         </FormField>,
       );
-      const trigger = screen.getByRole("button", { name: "Framework" });
+      const trigger = screen.getByRole("button", { name: /^Framework/ });
       expect(trigger).toHaveAttribute("aria-invalid", "true");
     });
 
@@ -610,7 +610,7 @@ describe("Combobox", () => {
           </Combobox>
         </FormField>,
       );
-      const trigger = screen.getByRole("button", { name: "Framework" });
+      const trigger = screen.getByRole("button", { name: /^Framework/ });
       expect(trigger).toHaveAttribute("aria-describedby");
     });
 
@@ -629,7 +629,7 @@ describe("Combobox", () => {
           </Combobox>
         </FormField>,
       );
-      const trigger = screen.getByRole("button", { name: "Framework" });
+      const trigger = screen.getByRole("button", { name: /^Framework/ });
       expect(trigger).toHaveAttribute("aria-labelledby");
     });
   });
@@ -877,5 +877,26 @@ describe("Combobox focus and naming (WCAG 2.4.7, 4.1.2)", () => {
         "outline-(--nuka-border-focus)",
       );
     });
+  });
+});
+
+describe("ComboboxTrigger name in a FormField (axe label-content-name-mismatch)", () => {
+  it("names the trigger by its label and its visible text", () => {
+    render(
+      <FormField>
+        <Label>Framework</Label>
+        <Combobox>
+          <ComboboxTrigger placeholder="Select..." />
+          <ComboboxContent>
+            <ComboboxListbox>
+              <ComboboxOption value="react">React</ComboboxOption>
+            </ComboboxListbox>
+          </ComboboxContent>
+        </Combobox>
+      </FormField>,
+    );
+    expect(
+      screen.getByRole("button", { name: "Framework Select..." }),
+    ).toBeInTheDocument();
   });
 });

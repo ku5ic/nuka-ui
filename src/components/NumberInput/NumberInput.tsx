@@ -189,6 +189,8 @@ function NumberInput({
           "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
           !showControls && "rounded-(--radius-md)",
         )}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
         aria-invalid={ariaInvalid}
         aria-describedby={field.ariaDescribedBy}
         aria-required={field.ariaRequired}

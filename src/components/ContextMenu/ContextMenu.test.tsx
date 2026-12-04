@@ -74,7 +74,7 @@ describe("ContextMenu", () => {
   });
 
   describe("ARIA attributes", () => {
-    it("has aria-haspopup=menu on trigger", () => {
+    it("keeps popup ARIA off the generic trigger area (axe aria-allowed-attr)", () => {
       render(
         <ContextMenu>
           <ContextMenuTrigger>Right-click here</ContextMenuTrigger>
@@ -84,26 +84,9 @@ describe("ContextMenu", () => {
         </ContextMenu>,
       );
 
-      expect(screen.getByText("Right-click here")).toHaveAttribute(
-        "aria-haspopup",
-        "menu",
-      );
-    });
-
-    it("has aria-expanded=false on trigger when closed", () => {
-      render(
-        <ContextMenu>
-          <ContextMenuTrigger>Right-click here</ContextMenuTrigger>
-          <ContextMenuContent>
-            <ContextMenuItem>Copy</ContextMenuItem>
-          </ContextMenuContent>
-        </ContextMenu>,
-      );
-
-      expect(screen.getByText("Right-click here")).toHaveAttribute(
-        "aria-expanded",
-        "false",
-      );
+      const trigger = screen.getByText("Right-click here");
+      expect(trigger).not.toHaveAttribute("aria-haspopup");
+      expect(trigger).not.toHaveAttribute("aria-expanded");
     });
   });
 

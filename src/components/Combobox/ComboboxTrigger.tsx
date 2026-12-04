@@ -30,8 +30,12 @@ function ComboboxTrigger({
 
   const resolvedDisabled = disabledProp ?? ctx.disabled;
 
+  // A FormField label plus the visible value, so the name includes the
+  // text sighted users see (axe label-content-name-mismatch).
+  const valueId = React.useId();
   const ariaLabelledBy =
-    props["aria-labelledby"] ?? (formCtx.labelId || undefined);
+    props["aria-labelledby"] ??
+    (formCtx.labelId ? `${formCtx.labelId} ${valueId}` : undefined);
 
   const displayLabel =
     ctx.value !== undefined ? ctx.getOptionLabel(ctx.value) : undefined;
@@ -123,6 +127,7 @@ function ComboboxTrigger({
       )}
     >
       <span
+        id={valueId}
         className={cn(
           "truncate",
           displayLabel === undefined && "text-(--nuka-text-muted)",

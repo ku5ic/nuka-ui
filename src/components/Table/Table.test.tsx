@@ -671,3 +671,21 @@ describe("data-slot attributes (ADR 5)", () => {
     ).toBeGreaterThan(0);
   });
 });
+
+describe("Table scroll wrapper (axe scrollable-region-focusable)", () => {
+  it("is a keyboard-focusable region named by the caption", () => {
+    render(
+      <Table caption="Employees">
+        <TableBody>
+          <TableRow>
+            <TableCell>Ada</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    );
+    expect(screen.getByRole("region", { name: "Employees" })).toHaveAttribute(
+      "tabindex",
+      "0",
+    );
+  });
+});

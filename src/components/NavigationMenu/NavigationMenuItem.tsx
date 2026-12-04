@@ -98,7 +98,6 @@ function NavigationMenuItem({
     <NavigationMenuItemContext value={itemContextValue}>
       <li
         ref={ref}
-        role="none"
         className={cn("relative", className)}
         data-slot="item"
         {...props}

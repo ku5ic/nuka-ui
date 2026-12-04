@@ -237,3 +237,17 @@ describe("Switch", () => {
     });
   });
 });
+
+describe("Switch label", () => {
+  it("names the switch by its children (axe button-name)", () => {
+    render(<Switch>Dark mode</Switch>);
+    expect(
+      screen.getByRole("switch", { name: "Dark mode" }),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps an explicit aria-label over the children", () => {
+    render(<Switch aria-label="Theme">Dark mode</Switch>);
+    expect(screen.getByRole("switch", { name: "Theme" })).toBeInTheDocument();
+  });
+});

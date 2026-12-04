@@ -30,18 +30,27 @@ function Table({
     () => ({ variant: variant ?? "default" }),
     [variant],
   );
+  const captionId = React.useId();
 
   return (
     <TableContext value={contextValue}>
       <div
         ref={ref}
+        // A focusable region lets keyboard users scroll a wide table (WCAG 2.1.1).
+        role="region"
+        aria-labelledby={captionId}
+        tabIndex={0}
         data-slot="root"
         data-variant={variant}
-        className={cn(tableVariants({ variant }), className)}
+        className={cn(
+          tableVariants({ variant }),
+          "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--nuka-border-focus)",
+          className,
+        )}
         {...props}
       >
         <table data-slot="table" className="w-full border-collapse text-sm">
-          <caption data-slot="caption" className="sr-only">
+          <caption id={captionId} data-slot="caption" className="sr-only">
             {caption}
           </caption>
           {children}

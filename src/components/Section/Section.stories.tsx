@@ -247,7 +247,7 @@ export const PageLayout: Story = {
       <Section background="emphasis" spacing="xl">
         <Container>
           <Stack gap="sm" className="max-w-2xl">
-            <Eyebrow color="accent">New Release</Eyebrow>
+            <Eyebrow color="inverse">New Release</Eyebrow>
             <Heading as="h1" size={{ base: "2xl", md: "4xl" }} color="inverse">
               Ship faster with nuka-ui
             </Heading>
@@ -282,7 +282,7 @@ export const PageLayout: Story = {
         code: `
 <Section background="emphasis" spacing="xl">
   <Container>
-    <Eyebrow color="accent">New Release</Eyebrow>
+    <Eyebrow color="inverse">New Release</Eyebrow>
     <Heading as="h1" size={{ base: "2xl", md: "4xl" }} color="inverse">
       Ship faster with nuka-ui
     </Heading>

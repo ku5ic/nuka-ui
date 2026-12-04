@@ -215,6 +215,7 @@ export const ReadOnly: Story = {
     value: "This content is read-only and cannot be edited.",
     readOnly: true,
     rows: 4,
+    "aria-label": "Terms",
   },
 };
 

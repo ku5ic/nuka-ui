@@ -146,11 +146,7 @@ describe("Stepper", () => {
       const handleClick = vi.fn();
       renderStepper({ currentStep: 2, onStepClick: handleClick });
 
-      const completedButtons = screen.getAllByRole("button", {
-        name: /Go to step/,
-      });
-      // test fixture renders completed steps that produce these buttons
-      await user.click(completedButtons[0]!);
+      await user.click(screen.getByRole("button", { name: /Account/ }));
       expect(handleClick).toHaveBeenCalledWith(0);
     });
 
@@ -204,10 +200,8 @@ describe("Stepper", () => {
       const handleClick = vi.fn();
       renderStepper({ currentStep: 2, onStepClick: handleClick });
 
-      const buttons = screen.getAllByRole("button", { name: /Go to step/ });
       await user.tab();
-      // test fixture renders completed steps that produce these buttons
-      buttons[0]!.focus();
+      screen.getByRole("button", { name: /Account/ }).focus();
       await user.keyboard("{Enter}");
       expect(handleClick).toHaveBeenCalledWith(0);
     });

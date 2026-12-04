@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
   NavigationMenu,
@@ -517,5 +517,25 @@ describe("NavigationMenu", () => {
       await user.click(screen.getAllByRole("button")[0]!);
       expect(container.querySelector('[data-slot="content"]')).not.toBeNull();
     });
+  });
+});
+
+describe("NavigationMenu list semantics (axe list)", () => {
+  it("exposes each item as a list item", () => {
+    render(
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem value="about">
+            <NavigationMenuLink href="/about">About</NavigationMenuLink>
+          </NavigationMenuItem>
+          <NavigationMenuItem value="contact">
+            <NavigationMenuLink href="/contact">Contact</NavigationMenuLink>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>,
+    );
+    expect(
+      within(screen.getByRole("list")).getAllByRole("listitem"),
+    ).toHaveLength(2);
   });
 });

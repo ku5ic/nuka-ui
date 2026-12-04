@@ -18,9 +18,12 @@ function createDropEvent(files: File[]): Partial<React.DragEvent> {
 
 describe("FileInput", () => {
   describe("rendering", () => {
-    it("renders a region with drag label", () => {
-      render(<FileInput />);
-      expect(screen.getByRole("region")).toBeInTheDocument();
+    it("renders the drop zone as a group, not a landmark (axe landmark-unique)", () => {
+      render(<FileInput dragLabel="Drop here or" />);
+      expect(
+        screen.getByRole("group", { name: /Drop here or/ }),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("region")).not.toBeInTheDocument();
     });
 
     it("renders a hidden file input", () => {

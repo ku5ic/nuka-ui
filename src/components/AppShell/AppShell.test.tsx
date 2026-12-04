@@ -243,3 +243,10 @@ describe("full composition", () => {
     });
   });
 });
+
+describe("AppShellMain scrolling (axe scrollable-region-focusable)", () => {
+  it("can take keyboard focus so its content scrolls without a pointer", () => {
+    render(<AppShellMain>Content</AppShellMain>);
+    expect(screen.getByRole("main")).toHaveAttribute("tabindex", "0");
+  });
+});

@@ -288,3 +288,12 @@ describe("NumberInput", () => {
     });
   });
 });
+
+describe("NumberInput input name (axe label)", () => {
+  it("names the spinbutton with the aria-label, not only its group", () => {
+    render(<NumberInput aria-label="Quantity" defaultValue={1} />);
+    expect(
+      screen.getByRole("spinbutton", { name: "Quantity" }),
+    ).toBeInTheDocument();
+  });
+});

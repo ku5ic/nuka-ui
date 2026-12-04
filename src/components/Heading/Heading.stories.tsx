@@ -272,6 +272,11 @@ export const AllWeightsDefaultFamily: Story = {
 
 export const AllColors: Story = {
   parameters: {
+    // The disabled swatch is exempt from contrast (WCAG 1.4.3 inactive UI);
+    // axe skips only that element, every other swatch is still checked.
+    a11y: {
+      context: { exclude: ['[class*="text-(--nuka-text-disabled)"]'] },
+    },
     docs: {
       source: {
         code: `

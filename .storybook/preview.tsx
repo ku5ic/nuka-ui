@@ -26,10 +26,9 @@ const preview: Preview = {
     },
     a11y: {
       config: {},
-      // 'todo' - show a11y violations in the test UI only
-      // 'error' - fail CI on a11y violations
-      // 'off' - skip a11y checks entirely
-      test: "todo",
+      // axe violations fail the storybook Vitest project, and so CI. Mark a
+      // known, tracked issue 'todo' on its story, never project-wide.
+      test: "error",
     },
     docs: {
       canvas: {

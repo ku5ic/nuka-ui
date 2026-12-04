@@ -63,7 +63,6 @@ function StepperItem({
           <button
             type="button"
             onClick={() => onStepClick(step)}
-            aria-label={`Go to step ${String(step + 1)}`}
             className={cn(
               "flex cursor-pointer bg-transparent border-none p-0",
               orientation === "horizontal"

@@ -110,7 +110,7 @@ function FileInput({
       data-slot="root"
     >
       <div
-        role="region"
+        role="group"
         aria-label={dragLabel}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}

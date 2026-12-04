@@ -17,8 +17,11 @@ function AppShellMain({
   return (
     <main
       ref={ref}
+      // Scrolls on its own, so it takes focus for keyboard scrolling (WCAG 2.1.1).
+      tabIndex={0}
       className={cn(
         "flex-1 overflow-y-auto",
+        "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--nuka-border-focus)",
         padded && "p-(--space-6) lg:p-(--space-8)",
         className,
       )}

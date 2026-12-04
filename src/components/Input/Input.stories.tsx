@@ -154,6 +154,7 @@ export const ReadOnly: Story = {
   args: {
     value: "Read-only value",
     readOnly: true,
+    "aria-label": "Account ID",
   },
 };
 
