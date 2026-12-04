@@ -163,14 +163,9 @@ export const PatternButtonLoading: Story = {
 export const PatternPageLoading: Story = {
   name: "Pattern: Page Loading",
   render: () => (
-    <Card className="w-(--size-sm)">
+    <Card className="w-sm">
       <CardBody>
-        <Stack
-          align="center"
-          justify="center"
-          gap="md"
-          className="h-(--size-56)"
-        >
+        <Stack align="center" justify="center" gap="md" className="h-56">
           <Spinner size="lg" label="Loading page" />
           <Text size="sm" color="muted">
             Loading...

@@ -10,7 +10,7 @@ function SidebarMenu({ ref, className, ...props }: SidebarMenuProps) {
   return (
     <ul
       ref={ref}
-      className={cn("flex flex-col gap-(--space-0.5) list-none", className)}
+      className={cn("flex flex-col gap-(--space-0-5) list-none", className)}
       data-slot="menu"
       {...props}
     />

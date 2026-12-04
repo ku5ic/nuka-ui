@@ -4,7 +4,7 @@ import type { VariantProps } from "@nuka/utils/variants";
 const menuItemVariants = cva(
   [
     "flex w-full items-center gap-(--space-2)",
-    "rounded-(--radius-sm) px-(--space-2) py-(--space-1.5)",
+    "rounded-(--radius-sm) px-(--space-2) py-(--space-1-5)",
     "text-sm cursor-default select-none outline-none",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--nuka-border-focus)",
     "transition-colors",
@@ -44,7 +44,7 @@ type MenuItemVariantProps = VariantProps<typeof menuItemVariants>;
 
 const menuCheckboxItemVariants = cva([
   "flex w-full items-center gap-(--space-2)",
-  "rounded-(--radius-sm) px-(--space-2) py-(--space-1.5)",
+  "rounded-(--radius-sm) px-(--space-2) py-(--space-1-5)",
   "text-sm cursor-default select-none outline-none",
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--nuka-border-focus)",
   "transition-colors",
@@ -54,7 +54,7 @@ const menuCheckboxItemVariants = cva([
 
 const menuRadioItemVariants = cva([
   "flex w-full items-center gap-(--space-2)",
-  "rounded-(--radius-sm) px-(--space-2) py-(--space-1.5)",
+  "rounded-(--radius-sm) px-(--space-2) py-(--space-1-5)",
   "text-sm cursor-default select-none outline-none",
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--nuka-border-focus)",
   "transition-colors",
@@ -68,7 +68,7 @@ const menuSeparatorVariants = cva([
 ]);
 
 const menuLabelVariants = cva([
-  "px-(--space-2) py-(--space-1.5)",
+  "px-(--space-2) py-(--space-1-5)",
   "text-xs font-[number:var(--font-weight-semibold)]",
   "text-(--nuka-text-muted)",
   "select-none",

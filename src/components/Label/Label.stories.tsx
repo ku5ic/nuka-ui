@@ -41,7 +41,7 @@ export const Required: Story = {
 export const WithInput: Story = {
   name: "Pattern: With Input",
   render: () => (
-    <Stack gap="xs" className="w-(--size-xs)">
+    <Stack gap="xs" className="w-xs">
       <Label htmlFor="email-input" required>
         Email address
       </Label>

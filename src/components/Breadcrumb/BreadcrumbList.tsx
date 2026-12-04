@@ -13,7 +13,7 @@ function BreadcrumbList({ ref, className, ...props }: BreadcrumbListProps) {
       ref={ref}
       role="list"
       className={cn(
-        "flex items-center gap-(--space-1.5)",
+        "flex items-center gap-(--space-1-5)",
         "flex-wrap",
         "list-none",
         "text-sm text-(--nuka-text-muted)",
