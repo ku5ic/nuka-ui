@@ -830,3 +830,52 @@ describe("Combobox", () => {
     });
   });
 });
+
+describe("Combobox focus and naming (WCAG 2.4.7, 4.1.2)", () => {
+  it("names the search input Search when no label is given", () => {
+    renderCombobox({ defaultOpen: true });
+    expect(
+      screen.getByRole("combobox", { name: "Search" }),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps a consumer aria-label on the search input", () => {
+    render(
+      <Combobox defaultOpen>
+        <ComboboxTrigger placeholder="Pick" />
+        <ComboboxContent>
+          <ComboboxInput aria-label="Filter frameworks" />
+          <ComboboxListbox>
+            <ComboboxOption value="react">React</ComboboxOption>
+          </ComboboxListbox>
+        </ComboboxContent>
+      </Combobox>,
+    );
+    expect(
+      screen.getByRole("combobox", { name: "Filter frameworks" }),
+    ).toBeInTheDocument();
+  });
+
+  it("outlines the input wrapper while the input has focus", () => {
+    renderCombobox({ defaultOpen: true });
+    const wrapper = screen.getByRole("combobox").parentElement;
+    expect(wrapper?.className).toContain(
+      "focus-within:outline-(--nuka-border-focus)",
+    );
+  });
+
+  it("outlines the active option", async () => {
+    const user = userEvent.setup();
+    renderCombobox();
+    screen.getByRole("button", { name: "Select framework..." }).focus();
+    await user.keyboard("{ArrowDown}");
+    await waitFor(() => {
+      const activeId = screen
+        .getByRole("combobox")
+        .getAttribute("aria-activedescendant");
+      expect(document.getElementById(activeId ?? "")?.className).toContain(
+        "outline-(--nuka-border-focus)",
+      );
+    });
+  });
+});

@@ -92,7 +92,8 @@ function CommandMenuItem({
         "px-(--space-3) py-(--space-2)",
         "rounded-(--radius-md) text-sm cursor-default",
         "select-none",
-        isActive && "bg-(--nuka-bg-muted)",
+        isActive &&
+          "bg-(--nuka-bg-muted) outline-2 -outline-offset-2 outline-(--nuka-border-focus)",
         disabled ? "text-(--nuka-text-disabled)" : "text-(--nuka-text-base)",
         className,
       )}

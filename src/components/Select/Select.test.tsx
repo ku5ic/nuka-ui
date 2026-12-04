@@ -608,3 +608,17 @@ describe("Select", () => {
     });
   });
 });
+
+describe("Select active option (WCAG 2.4.7)", () => {
+  it("outlines the highlighted option", async () => {
+    const user = userEvent.setup();
+    renderSelect();
+    const trigger = screen.getByRole("combobox");
+    trigger.focus();
+    await user.keyboard("{ArrowDown}");
+    const activeId = trigger.getAttribute("aria-activedescendant");
+    expect(document.getElementById(activeId ?? "")?.className).toContain(
+      "outline-(--nuka-border-focus)",
+    );
+  });
+});

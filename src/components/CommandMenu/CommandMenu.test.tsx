@@ -474,3 +474,35 @@ describe("CommandMenu", () => {
     });
   });
 });
+
+describe("CommandMenu focus and naming (WCAG 2.4.7, 4.1.2)", () => {
+  it("names the search input Search when no label is given", async () => {
+    renderCommandMenu();
+    await focusInput();
+    expect(
+      screen.getByRole("combobox", { name: "Search" }),
+    ).toBeInTheDocument();
+  });
+
+  it("outlines the input wrapper while the input has focus", async () => {
+    renderCommandMenu();
+    await focusInput();
+    const wrapper = screen.getByRole("combobox").parentElement;
+    expect(wrapper?.className).toContain(
+      "focus-within:outline-(--nuka-border-focus)",
+    );
+  });
+
+  it("outlines the active item", async () => {
+    const user = userEvent.setup();
+    renderCommandMenu();
+    await focusInput();
+    await user.keyboard("{ArrowDown}");
+    const activeId = screen
+      .getByRole("combobox")
+      .getAttribute("aria-activedescendant");
+    expect(document.getElementById(activeId ?? "")?.className).toContain(
+      "outline-(--nuka-border-focus)",
+    );
+  });
+});

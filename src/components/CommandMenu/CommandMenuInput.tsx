@@ -16,6 +16,9 @@ export interface CommandMenuInputProps extends Omit<
   ref?: React.Ref<HTMLInputElement> | undefined;
 }
 
+// Accessible name when the consumer gives none (WCAG 4.1.2); a placeholder is not a name.
+const DEFAULT_LABEL = "Search";
+
 function CommandMenuInput({ ref, className, ...props }: CommandMenuInputProps) {
   const ctx = useCommandMenuContext();
   const internalRef = React.useRef<HTMLInputElement>(null);
@@ -89,6 +92,7 @@ function CommandMenuInput({ ref, className, ...props }: CommandMenuInputProps) {
       className={cn(
         "flex items-center gap-(--space-2) px-(--space-3)",
         "border-b border-(--nuka-border-base)",
+        "focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-(--nuka-border-focus)",
       )}
     >
       <Icon size="sm" color="muted">
@@ -98,6 +102,9 @@ function CommandMenuInput({ ref, className, ...props }: CommandMenuInputProps) {
         ref={composedRef}
         id={ctx.inputId}
         data-slot="input"
+        aria-label={
+          props["aria-labelledby"] == null ? DEFAULT_LABEL : undefined
+        }
         role="combobox"
         aria-autocomplete="list"
         aria-expanded={true}

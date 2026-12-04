@@ -70,7 +70,8 @@ function SelectItem({
         isSelected &&
           !isHighlighted &&
           "bg-(--nuka-accent-bg-subtle) text-(--nuka-accent-text)",
-        isHighlighted && "bg-(--nuka-bg-muted) outline-none",
+        isHighlighted &&
+          "bg-(--nuka-bg-muted) outline-2 -outline-offset-2 outline-(--nuka-border-focus)",
         !isSelected &&
           !isHighlighted &&
           !disabled &&

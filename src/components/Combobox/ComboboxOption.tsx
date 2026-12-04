@@ -94,7 +94,8 @@ function ComboboxOption({
         isSelected &&
           !isActive &&
           "bg-(--nuka-accent-bg-subtle) text-(--nuka-accent-text)",
-        isActive && "bg-(--nuka-bg-muted) outline-none",
+        isActive &&
+          "bg-(--nuka-bg-muted) outline-2 -outline-offset-2 outline-(--nuka-border-focus)",
         !isSelected && !isActive && !disabled && "hover:bg-(--nuka-bg-muted)",
         className,
       )}
