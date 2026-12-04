@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { Slot, composeRefs } from "@nuka/utils/slot";
 import { useDropdownMenuContext } from "@nuka/components/DropdownMenu/DropdownMenu.context";
 

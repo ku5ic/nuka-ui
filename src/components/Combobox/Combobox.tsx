@@ -131,7 +131,6 @@ function Combobox({
   );
 
   const contextValue: ComboboxContextValue = React.useMemo(() => {
-    void registry.registryVersion;
     return {
       open: currentOpen,
       onOpenChange: handleOpenChange,

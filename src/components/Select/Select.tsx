@@ -82,7 +82,6 @@ function Select({
   }, [currentOpen, handleOpenChange]);
 
   const contextValue: SelectContextValue = React.useMemo(() => {
-    void registry.registryVersion;
     return {
       open: currentOpen,
       value: currentValue,

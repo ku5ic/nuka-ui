@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Text } from "@nuka/components/Text";
 import type { TextVariantProps } from "@nuka/components/Text/Text.variants";

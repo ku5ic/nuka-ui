@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
 
 export interface SelectSeparatorProps extends React.HTMLAttributes<HTMLDivElement> {

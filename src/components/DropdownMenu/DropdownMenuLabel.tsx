@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { MenuLabelBase } from "@nuka/components/Menu/MenuLabelBase";
 
 export interface DropdownMenuLabelProps extends React.HTMLAttributes<HTMLDivElement> {

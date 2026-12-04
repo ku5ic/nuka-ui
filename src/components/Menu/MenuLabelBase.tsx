@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { menuLabelVariants } from "@nuka/components/Menu/menuItemVariants";
 

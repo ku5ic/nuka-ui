@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type * as React from "react";
 
 export interface BreadcrumbProps extends React.HTMLAttributes<HTMLElement> {
   ref?: React.Ref<HTMLElement> | undefined;

@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { Slot } from "@nuka/utils/slot";
 import { useCollapsibleContext } from "@nuka/components/Collapsible/Collapsible.context";
 

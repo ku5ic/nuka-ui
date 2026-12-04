@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { MenuSeparatorBase } from "@nuka/components/Menu/MenuSeparatorBase";
 
 export interface DropdownMenuSeparatorProps extends React.HTMLAttributes<HTMLDivElement> {
