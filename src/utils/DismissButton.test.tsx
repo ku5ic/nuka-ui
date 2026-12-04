@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { DismissButton } from "@nuka/utils/dismiss-button";
+import { DismissButton } from "@nuka/utils/DismissButton";
 
 describe("DismissButton", () => {
   it("renders a button with type='button'", () => {

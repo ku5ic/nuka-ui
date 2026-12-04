@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@nuka/utils/cn";
-import { Portal } from "@nuka/utils/portal";
+import { Portal } from "@nuka/utils/Portal";
 import type { ComboboxContentProps } from "@nuka/components/Combobox/Combobox.types";
 import { useComboboxContext } from "@nuka/components/Combobox/Combobox.context";
 

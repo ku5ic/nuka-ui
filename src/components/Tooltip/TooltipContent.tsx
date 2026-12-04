@@ -1,8 +1,8 @@
 "use client";
 import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { Portal } from "@nuka/utils/portal";
-import { composeRefs } from "@nuka/utils/slot";
+import { Portal } from "@nuka/utils/Portal";
+import { composeRefs } from "@nuka/utils/Slot";
 import { useTooltipContext } from "@nuka/components/Tooltip/Tooltip.context";
 
 export interface TooltipContentProps extends React.HTMLAttributes<HTMLDivElement> {

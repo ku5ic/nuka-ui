@@ -1,23 +1,23 @@
-export { useControllableState } from "./use-controllable-state";
-export { useEscapeKey } from "./use-escape-key";
-export { useFocusFirstInteractive } from "./use-focus-first-interactive";
-export { useFocusTrap } from "./use-focus-trap";
+export { useControllableState } from "./useControllableState";
+export { useEscapeKey } from "./useEscapeKey";
+export { useFocusFirstInteractive } from "./useFocusFirstInteractive";
+export { useFocusTrap } from "./useFocusTrap";
 export {
   useFormFieldProps,
   type UseFormFieldPropsInput,
   type UseFormFieldPropsOptions,
   type UseFormFieldPropsResult,
-} from "./use-form-field-props";
-export { useMediaQuery } from "./use-media-query";
+} from "./useFormFieldProps";
+export { useMediaQuery } from "./useMediaQuery";
 export {
   useMenuNavigation,
   type UseMenuNavigationOptions,
   type UseMenuNavigationReturn,
-} from "./use-menu-navigation";
-export { useModalTitleWarning } from "./use-modal-title-warning";
+} from "./useMenuNavigation";
+export { useModalTitleWarning } from "./useModalTitleWarning";
 export {
   useOptionRegistry,
   type OptionEntry,
   type UseOptionRegistryReturn,
-} from "./use-option-registry";
-export { useScrollLock, __resetScrollLock } from "./use-scroll-lock";
+} from "./useOptionRegistry";
+export { useScrollLock, __resetScrollLock } from "./useScrollLock";

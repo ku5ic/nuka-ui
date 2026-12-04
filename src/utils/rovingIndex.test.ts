@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getRovingIndex } from "@nuka/utils/roving-index";
+import { getRovingIndex } from "@nuka/utils/rovingIndex";
 
 describe("getRovingIndex", () => {
   describe("vertical orientation (default for 'both')", () => {

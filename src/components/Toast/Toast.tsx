@@ -1,7 +1,7 @@
 "use client";
 import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { DismissButton } from "@nuka/utils/dismiss-button";
+import { DismissButton } from "@nuka/utils/DismissButton";
 import { Button } from "@nuka/components/Button";
 import { Text } from "@nuka/components/Text";
 import type { ToastItem } from "@nuka/components/Toast/toastStore";

@@ -71,13 +71,13 @@ ruleTester.run("require-use-client", rule, {
       ].join("\n"),
     },
     {
-      name: "directive present, Slot import from @nuka/utils/slot",
+      name: "directive present, Slot import from @nuka/utils/Slot",
       filename: COMPONENT_FILE,
       code: [
         '"use client";',
         "",
         'import * as React from "react";',
-        'import { Slot } from "@nuka/utils/slot";',
+        'import { Slot } from "@nuka/utils/Slot";',
         "export function Foo() {",
         "  return <Slot><div /></Slot>;",
         "}",
@@ -220,7 +220,7 @@ ruleTester.run("require-use-client", rule, {
       filename: COMPONENT_FILE,
       code: [
         'import * as React from "react";',
-        'import { Slot } from "@nuka/utils/slot";',
+        'import { Slot } from "@nuka/utils/Slot";',
         "export function Foo() {",
         "  return <Slot><div /></Slot>;",
         "}",
@@ -230,7 +230,7 @@ ruleTester.run("require-use-client", rule, {
         '"use client";',
         "",
         'import * as React from "react";',
-        'import { Slot } from "@nuka/utils/slot";',
+        'import { Slot } from "@nuka/utils/Slot";',
         "export function Foo() {",
         "  return <Slot><div /></Slot>;",
         "}",

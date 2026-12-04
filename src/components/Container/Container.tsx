@@ -1,7 +1,7 @@
 "use client";
 
 import type * as React from "react";
-import { Slot } from "@nuka/utils/slot";
+import { Slot } from "@nuka/utils/Slot";
 import { cn } from "@nuka/utils/cn";
 import type { LayoutElement } from "@nuka/utils/polymorphic";
 

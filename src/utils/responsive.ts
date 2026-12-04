@@ -3,9 +3,9 @@
  *
  * `buildLookup` constructs breakpoint-prefixed classes at runtime. Tailwind
  * v4's scanner cannot see those runtime strings, so every possible output
- * literal is emitted into `src/utils/_tailwind-safelist.ts` by
- * `tools/generate-safelist.mjs`, which reads the base maps in
- * `@nuka/utils/responsive-maps`. See ADR 5.
+ * literal is emitted into `src/utils/tailwindSafelist.ts` by
+ * `tools/generateSafelist.mjs`, which reads the base maps in
+ * `@nuka/utils/responsiveMaps`. See ADR 5.
  */
 
 import {
@@ -23,7 +23,7 @@ import {
   textAlignBaseMap,
   dividerOrientationBaseMaps,
   aspectRatioBaseMap,
-} from "@nuka/utils/responsive-maps";
+} from "@nuka/utils/responsiveMaps";
 
 import type {
   Breakpoint,
@@ -39,7 +39,7 @@ import type {
   DividerOrientation,
   DividerSize,
   AspectRatioValue,
-} from "@nuka/utils/responsive-maps";
+} from "@nuka/utils/responsiveMaps";
 
 export type {
   Breakpoint,
@@ -55,7 +55,7 @@ export type {
   DividerOrientation,
   DividerSize,
   AspectRatioValue,
-} from "@nuka/utils/responsive-maps";
+} from "@nuka/utils/responsiveMaps";
 
 export type Responsive<T> = T | Partial<Record<Breakpoint, T>>;
 

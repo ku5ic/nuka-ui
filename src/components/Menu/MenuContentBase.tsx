@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { composeRefs } from "@nuka/utils/slot";
+import { composeRefs } from "@nuka/utils/Slot";
 import { MenuItemBase } from "@nuka/components/Menu/MenuItemBase";
 import type { MenuItemBaseProps } from "@nuka/components/Menu/MenuItemBase";
 import { MenuCheckboxItemBase } from "@nuka/components/Menu/MenuCheckboxItemBase";

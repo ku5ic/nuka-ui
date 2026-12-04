@@ -13,6 +13,6 @@
     "src/**/*.stories.tsx",
     "src/**/*.test.tsx",
     "src/**/*.test.ts",
-    "src/test-setup.ts"
+    "src/testSetup.ts"
   ]
 }

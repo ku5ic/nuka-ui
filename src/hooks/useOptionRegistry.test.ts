@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-import { useOptionRegistry } from "@nuka/hooks/use-option-registry";
+import { useOptionRegistry } from "@nuka/hooks/useOptionRegistry";
 
 describe("useOptionRegistry", () => {
   it("registers and retrieves an option", () => {

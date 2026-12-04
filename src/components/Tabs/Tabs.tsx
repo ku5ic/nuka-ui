@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
+import { useControllableState } from "@nuka/hooks/useControllableState";
 import { TabsContext } from "@nuka/components/Tabs/Tabs.context";
 
 export interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {

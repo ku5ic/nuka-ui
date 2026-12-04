@@ -1,6 +1,6 @@
 // Generated file. Do not edit by hand.
 // Regenerate with: pnpm run build:safelist
-// Source of truth: src/utils/responsive-maps.ts
+// Source of truth: src/utils/responsiveMaps.ts
 // See ADR 5 in docs/adr/.
 
 export const _safelist = [

@@ -2,7 +2,7 @@
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Icon } from "@nuka/components/Icon";
-import { getRovingIndex } from "@nuka/utils/roving-index";
+import { getRovingIndex } from "@nuka/utils/rovingIndex";
 import { useCommandMenuContext } from "@nuka/components/CommandMenu/CommandMenu.context";
 import {
   getVisibleItems,

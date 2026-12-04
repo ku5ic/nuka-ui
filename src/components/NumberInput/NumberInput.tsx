@@ -2,8 +2,8 @@
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Icon } from "@nuka/components/Icon";
-import { useFormFieldProps } from "@nuka/hooks/use-form-field-props";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
+import { useFormFieldProps } from "@nuka/hooks/useFormFieldProps";
+import { useControllableState } from "@nuka/hooks/useControllableState";
 import {
   inputVariants,
   type InputVariantProps,

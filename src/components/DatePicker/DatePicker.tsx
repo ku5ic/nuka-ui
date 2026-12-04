@@ -10,7 +10,7 @@ import {
   shift,
   autoUpdate,
 } from "@floating-ui/react";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
+import { useControllableState } from "@nuka/hooks/useControllableState";
 import { DatePickerContext } from "@nuka/components/DatePicker/DatePicker.context";
 import type { DatePickerContextValue } from "@nuka/components/DatePicker/DatePicker.context";
 import {

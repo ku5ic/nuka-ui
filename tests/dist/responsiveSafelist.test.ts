@@ -6,8 +6,8 @@ import { fileURLToPath } from "node:url";
 import {
   ALL_BASE_MAPS,
   BREAKPOINT_PREFIXES,
-} from "@nuka/utils/responsive-maps";
-import { _safelist } from "@nuka/utils/_tailwind-safelist";
+} from "@nuka/utils/responsiveMaps";
+import { _safelist } from "@nuka/utils/tailwindSafelist";
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(__filename, "../../..");

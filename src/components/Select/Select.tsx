@@ -1,8 +1,8 @@
 "use client";
 import * as React from "react";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
-import { useOptionRegistry } from "@nuka/hooks/use-option-registry";
-import { composeRefs } from "@nuka/utils/slot";
+import { useControllableState } from "@nuka/hooks/useControllableState";
+import { useOptionRegistry } from "@nuka/hooks/useOptionRegistry";
+import { composeRefs } from "@nuka/utils/Slot";
 import { SelectContext } from "@nuka/components/Select/Select.context";
 import type { SelectContextValue } from "@nuka/components/Select/Select.context";
 

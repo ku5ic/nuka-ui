@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
+import { useControllableState } from "@nuka/hooks/useControllableState";
 import { CollapsibleContext } from "@nuka/components/Collapsible/Collapsible.context";
 
 export interface CollapsibleProps extends React.HTMLAttributes<HTMLDivElement> {

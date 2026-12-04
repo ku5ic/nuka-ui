@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { Slot, composeRefs } from "@nuka/utils/slot";
+import { Slot, composeRefs } from "@nuka/utils/Slot";
 import { useContextMenuContext } from "@nuka/components/ContextMenu/ContextMenu.context";
 
 export interface ContextMenuTriggerProps extends React.HTMLAttributes<HTMLDivElement> {

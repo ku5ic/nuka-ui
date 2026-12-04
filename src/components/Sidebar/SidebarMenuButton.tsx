@@ -1,7 +1,7 @@
 "use client";
 import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { Slot } from "@nuka/utils/slot";
+import { Slot } from "@nuka/utils/Slot";
 import { useSidebarContext } from "@nuka/components/Sidebar/Sidebar.context";
 import {
   Tooltip,

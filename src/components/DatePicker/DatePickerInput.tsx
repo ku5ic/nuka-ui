@@ -3,9 +3,9 @@
 // callbacks, form field integration, and calendar toggle. Cannot split without violating
 // single-component-per-file.
 import * as React from "react";
-import { useFormFieldProps } from "@nuka/hooks/use-form-field-props";
+import { useFormFieldProps } from "@nuka/hooks/useFormFieldProps";
 import { cn } from "@nuka/utils/cn";
-import { composeRefs } from "@nuka/utils/slot";
+import { composeRefs } from "@nuka/utils/Slot";
 import { Input } from "@nuka/components/Input";
 import { Icon } from "@nuka/components/Icon";
 import { useDatePickerContext } from "@nuka/components/DatePicker/DatePicker.context";

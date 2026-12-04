@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { Portal } from "@nuka/utils/portal";
+import { Portal } from "@nuka/utils/Portal";
 import { toast, toastStore } from "@nuka/components/Toast/toastStore";
 import type { ToastItem } from "@nuka/components/Toast/toastStore";
 import { Toast } from "@nuka/components/Toast/Toast";

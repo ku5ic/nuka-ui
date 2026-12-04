@@ -25,7 +25,7 @@ export default defineConfig({
         extends: true,
         test: {
           environment: "jsdom",
-          setupFiles: ["./src/test-setup.ts"],
+          setupFiles: ["./src/testSetup.ts"],
           globals: false,
           clearMocks: true,
           include: [

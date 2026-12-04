@@ -1,11 +1,11 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { Portal } from "@nuka/utils/portal";
-import { useScrollLock } from "@nuka/hooks/use-scroll-lock";
-import { useEscapeKey } from "@nuka/hooks/use-escape-key";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
-import { getActiveElement } from "@nuka/utils/get-active-element";
+import { Portal } from "@nuka/utils/Portal";
+import { useScrollLock } from "@nuka/hooks/useScrollLock";
+import { useEscapeKey } from "@nuka/hooks/useEscapeKey";
+import { useControllableState } from "@nuka/hooks/useControllableState";
+import { getActiveElement } from "@nuka/utils/getActiveElement";
 import { CommandMenuContext } from "@nuka/components/CommandMenu/CommandMenu.context";
 
 export interface CommandMenuProps {

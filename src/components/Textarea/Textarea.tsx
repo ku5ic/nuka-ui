@@ -2,7 +2,7 @@
 
 import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { useFormFieldProps } from "@nuka/hooks/use-form-field-props";
+import { useFormFieldProps } from "@nuka/hooks/useFormFieldProps";
 import {
   textareaVariants,
   type TextareaVariantProps,

@@ -3,12 +3,12 @@
  *
  * Single source of truth for every class string that the runtime lookups in
  * `@nuka/utils/responsive` can emit. Imported by both `responsive.ts` (to
- * build breakpoint-keyed lookups at runtime) and by `tools/generate-safelist.mjs`
- * (to emit `_tailwind-safelist.ts` so Tailwind v4's scanner sees every
+ * build breakpoint-keyed lookups at runtime) and by `tools/generateSafelist.mjs`
+ * (to emit `tailwindSafelist.ts` so Tailwind v4's scanner sees every
  * prefixed variant as a literal string).
  *
  * When editing a base map: run `pnpm run build:safelist` and commit both this
- * file and the regenerated `_tailwind-safelist.ts`.
+ * file and the regenerated `tailwindSafelist.ts`.
  */
 
 export type Breakpoint = "base" | "sm" | "md" | "lg" | "xl" | "2xl";

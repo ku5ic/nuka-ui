@@ -1,9 +1,9 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { Portal } from "@nuka/utils/portal";
-import { composeRefs } from "@nuka/utils/slot";
-import { useFocusFirstInteractive } from "@nuka/hooks/use-focus-first-interactive";
+import { Portal } from "@nuka/utils/Portal";
+import { composeRefs } from "@nuka/utils/Slot";
+import { useFocusFirstInteractive } from "@nuka/hooks/useFocusFirstInteractive";
 import { usePopoverContext } from "@nuka/components/Popover/Popover.context";
 
 export interface PopoverContentProps extends React.HTMLAttributes<HTMLDivElement> {

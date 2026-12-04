@@ -1,6 +1,6 @@
 "use client";
 import type * as React from "react";
-import { Slot, composeRefs } from "@nuka/utils/slot";
+import { Slot, composeRefs } from "@nuka/utils/Slot";
 import { useDropdownMenuContext } from "@nuka/components/DropdownMenu/DropdownMenu.context";
 
 export interface DropdownMenuTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

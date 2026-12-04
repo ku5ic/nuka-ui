@@ -1,7 +1,7 @@
 "use client";
 import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { Slot, composeRefs } from "@nuka/utils/slot";
+import { Slot, composeRefs } from "@nuka/utils/Slot";
 import {
   useNavigationMenuContext,
   useNavigationMenuItemContext,

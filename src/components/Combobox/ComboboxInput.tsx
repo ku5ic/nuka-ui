@@ -2,8 +2,8 @@
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Icon } from "@nuka/components/Icon";
-import { getRovingIndex } from "@nuka/utils/roving-index";
-import { scrollIntoViewSafe } from "@nuka/utils/scroll-into-view-safe";
+import { getRovingIndex } from "@nuka/utils/rovingIndex";
+import { scrollIntoViewSafe } from "@nuka/utils/scrollIntoViewSafe";
 import type { ComboboxInputProps } from "@nuka/components/Combobox/Combobox.types";
 import { useComboboxContext } from "@nuka/components/Combobox/Combobox.context";
 import { getNavigableOptions } from "@nuka/components/Combobox/Combobox.utils";

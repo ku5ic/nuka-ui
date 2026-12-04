@@ -1,6 +1,6 @@
 "use client";
 import type * as React from "react";
-import { Slot, composeRefs } from "@nuka/utils/slot";
+import { Slot, composeRefs } from "@nuka/utils/Slot";
 import { usePopoverContext } from "@nuka/components/Popover/Popover.context";
 
 export interface PopoverTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

@@ -123,22 +123,22 @@ typography token changes propagate correctly.
 ### Controlled/uncontrolled state uses useControllableState
 
 Any component with a controlled/uncontrolled prop pair must use `useControllableState`
-from `@nuka/hooks/use-controllable-state`.
+from `@nuka/hooks/useControllableState`.
 
 ### Form controls use useFormFieldProps
 
 Any component that integrates with `FormField` context must use `useFormFieldProps`
-from `@nuka/hooks/use-form-field-props`.
+from `@nuka/hooks/useFormFieldProps`.
 
 ### Dismissible components use DismissButton
 
 Any component that renders a dismiss/close button must use `DismissButton`
-from `@nuka/utils/dismiss-button`.
+from `@nuka/utils/DismissButton`.
 
 ### Components that render into a portal use Portal
 
 Any component that renders content outside its DOM position must use `Portal`
-from `@nuka/utils/portal`.
+from `@nuka/utils/Portal`.
 
 ### src/ directory conventions
 
@@ -164,7 +164,7 @@ Hooks must never live in `src/utils/`. Context definitions must never live in `s
 - `globals: false`: import `describe`, `it`, `expect` explicitly from `vitest`
 - Always use `getByRole` with `{ name: '...' }`: never bare `getByRole('button')`
 - Test behavior, not implementation. Assert class names only when testing the variant system.
-- Cleanup is handled automatically via `afterEach` in `src/test-setup.ts`
+- Cleanup is handled automatically via `afterEach` in `src/testSetup.ts`
 
 ### Accessibility
 
@@ -175,7 +175,7 @@ WCAG 2.2 AA is a hard requirement. Minimum contrast ratios:
 
 Verify contrast for every new color token before adding it.
 
-Interactive primitives must present a 24x24 CSS px touch target at every size variant per WCAG 2.5.8. Enforced by `tests/a11y/touch-targets.test.tsx` and the `nuka/no-sub-touch-target-sizes` ESLint rule. See `docs/ACCESSIBILITY.md`.
+Interactive primitives must present a 24x24 CSS px touch target at every size variant per WCAG 2.5.8. Enforced by `tests/a11y/touchTargets.test.tsx` and the `nuka/no-sub-touch-target-sizes` ESLint rule. See `docs/ACCESSIBILITY.md`.
 
 ### Storybook
 

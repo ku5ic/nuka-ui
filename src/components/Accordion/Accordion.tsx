@@ -1,9 +1,9 @@
 "use client";
 import * as React from "react";
-import { composeRefs } from "@nuka/utils/slot";
-import { getActiveElement } from "@nuka/utils/get-active-element";
-import { getRovingIndex } from "@nuka/utils/roving-index";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
+import { composeRefs } from "@nuka/utils/Slot";
+import { getActiveElement } from "@nuka/utils/getActiveElement";
+import { getRovingIndex } from "@nuka/utils/rovingIndex";
+import { useControllableState } from "@nuka/hooks/useControllableState";
 import { AccordionContext } from "@nuka/components/Accordion/Accordion.context";
 import type { HeadingLevel } from "@nuka/components/Accordion/Accordion.context";
 

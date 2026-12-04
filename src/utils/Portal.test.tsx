@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Portal } from "@nuka/utils/portal";
+import { Portal } from "@nuka/utils/Portal";
 
 describe("Portal", () => {
   it("renders children into document.body", () => {
@@ -34,7 +34,7 @@ describe("Portal", () => {
     vi.stubGlobal("document", undefined);
 
     try {
-      const { Portal: FreshPortal } = await import("@nuka/utils/portal");
+      const { Portal: FreshPortal } = await import("@nuka/utils/Portal");
       const { container } = render(
         <FreshPortal>
           <span>should not render</span>

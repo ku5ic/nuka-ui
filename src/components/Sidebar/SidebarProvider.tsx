@@ -1,8 +1,8 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
-import { useMediaQuery } from "@nuka/hooks/use-media-query";
+import { useControllableState } from "@nuka/hooks/useControllableState";
+import { useMediaQuery } from "@nuka/hooks/useMediaQuery";
 import { SidebarContext } from "@nuka/components/Sidebar/Sidebar.context";
 import type { SidebarContextValue } from "@nuka/components/Sidebar/Sidebar.context";
 

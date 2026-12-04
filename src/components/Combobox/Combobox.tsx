@@ -13,9 +13,9 @@ import {
   size,
   autoUpdate,
 } from "@floating-ui/react";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
-import { useOptionRegistry } from "@nuka/hooks/use-option-registry";
-import { getActiveElement } from "@nuka/utils/get-active-element";
+import { useControllableState } from "@nuka/hooks/useControllableState";
+import { useOptionRegistry } from "@nuka/hooks/useOptionRegistry";
+import { getActiveElement } from "@nuka/utils/getActiveElement";
 import { ComboboxContext } from "@nuka/components/Combobox/Combobox.context";
 import type {
   ComboboxProps,

@@ -1,23 +1,20 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { composeRefs } from "@nuka/utils/slot";
-import { Portal } from "@nuka/utils/portal";
-import { DismissButton } from "@nuka/utils/dismiss-button";
-import { useFocusTrap } from "@nuka/hooks/use-focus-trap";
-import { useScrollLock } from "@nuka/hooks/use-scroll-lock";
-import {
-  createModalPrimitive,
-  useEscapeKey,
-} from "@nuka/utils/modal-primitive";
-import { useModalTitleWarning } from "@nuka/hooks/use-modal-title-warning";
+import { composeRefs } from "@nuka/utils/Slot";
+import { Portal } from "@nuka/utils/Portal";
+import { DismissButton } from "@nuka/utils/DismissButton";
+import { useFocusTrap } from "@nuka/hooks/useFocusTrap";
+import { useScrollLock } from "@nuka/hooks/useScrollLock";
+import { createModalPrimitive, useEscapeKey } from "@nuka/utils/modalPrimitive";
+import { useModalTitleWarning } from "@nuka/hooks/useModalTitleWarning";
 import type {
   ModalRootProps,
   ModalTriggerProps,
   ModalTitleProps,
   ModalDescriptionProps,
   ModalCloseProps,
-} from "@nuka/utils/modal-primitive";
+} from "@nuka/utils/modalPrimitive";
 import {
   SheetContext,
   useSheetContext,

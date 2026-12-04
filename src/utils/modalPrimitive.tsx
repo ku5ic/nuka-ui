@@ -1,10 +1,10 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { Slot } from "@nuka/utils/slot";
-import { DismissButton } from "@nuka/utils/dismiss-button";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
-import { useEscapeKey } from "@nuka/hooks/use-escape-key";
+import { Slot } from "@nuka/utils/Slot";
+import { DismissButton } from "@nuka/utils/DismissButton";
+import { useControllableState } from "@nuka/hooks/useControllableState";
+import { useEscapeKey } from "@nuka/hooks/useEscapeKey";
 import { Heading } from "@nuka/components/Heading";
 import { Text } from "@nuka/components/Text";
 

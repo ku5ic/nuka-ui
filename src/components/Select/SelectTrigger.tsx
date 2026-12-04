@@ -1,15 +1,15 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { getRovingIndex } from "@nuka/utils/roving-index";
-import { scrollIntoViewSafe } from "@nuka/utils/scroll-into-view-safe";
+import { getRovingIndex } from "@nuka/utils/rovingIndex";
+import { scrollIntoViewSafe } from "@nuka/utils/scrollIntoViewSafe";
 import {
   TYPEAHEAD_TIMEOUT,
   ChevronIcon,
 } from "@nuka/components/Select/SelectTrigger.utils";
 import { useSelect } from "@nuka/components/Select/Select.context";
 import { useFormField } from "@nuka/components/FormField";
-import { useFormFieldProps } from "@nuka/hooks/use-form-field-props";
+import { useFormFieldProps } from "@nuka/hooks/useFormFieldProps";
 import {
   selectTriggerVariants,
   type SelectTriggerVariantProps,

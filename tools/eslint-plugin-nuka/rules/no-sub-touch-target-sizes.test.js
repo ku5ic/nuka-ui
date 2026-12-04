@@ -93,7 +93,8 @@ ruleTester.run("no-sub-touch-target-sizes", rule, {
         "export const v = cva([], {",
         "  variants: {",
         "    size: {",
-        "      // eslint-disable-next-line nuka/no-sub-touch-target-sizes",
+        // RuleTester registers the rule under the rule-to-test/ plugin, not nuka/.
+        "      // eslint-disable-next-line rule-to-test/no-sub-touch-target-sizes",
         "      md: 'size-5'",
         "    }",
         "  }",

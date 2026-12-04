@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generate src/utils/_tailwind-safelist.ts from src/utils/responsive-maps.ts.
+// Generate src/utils/tailwindSafelist.ts from src/utils/responsiveMaps.ts.
 //
 // Tailwind v4's scanner only sees string literals. The runtime `buildLookup`
 // in src/utils/responsive.ts constructs breakpoint-prefixed class names at
@@ -8,8 +8,8 @@
 // This script produces exactly that file. See ADR 5.
 //
 // Usage:
-//   node tools/generate-safelist.mjs           # write the file
-//   node tools/generate-safelist.mjs --check   # exit 1 if file is stale
+//   node tools/generateSafelist.mjs           # write the file
+//   node tools/generateSafelist.mjs --check   # exit 1 if file is stale
 
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -20,8 +20,8 @@ import prettier from "prettier";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const repoRoot = resolve(__dirname, "..");
-const mapsPath = resolve(repoRoot, "src/utils/responsive-maps.ts");
-const outPath = resolve(repoRoot, "src/utils/_tailwind-safelist.ts");
+const mapsPath = resolve(repoRoot, "src/utils/responsiveMaps.ts");
+const outPath = resolve(repoRoot, "src/utils/tailwindSafelist.ts");
 const srcDir = resolve(repoRoot, "src");
 
 const KNOWN_PREFIXES = ["sm:", "md:", "lg:", "xl:", "2xl:"];
@@ -40,34 +40,34 @@ async function loadMaps() {
 
 function validateBaseMap(name, map) {
   if (map == null || typeof map !== "object") {
-    throw new Error(`[generate-safelist] base map "${name}" is not an object`);
+    throw new Error(`[generateSafelist] base map "${name}" is not an object`);
   }
   const entries = Object.entries(map);
   if (entries.length === 0) {
-    throw new Error(`[generate-safelist] base map "${name}" is empty`);
+    throw new Error(`[generateSafelist] base map "${name}" is empty`);
   }
   for (const [key, value] of entries) {
     if (typeof key !== "string" || key.trim() === "") {
       throw new Error(
-        `[generate-safelist] base map "${name}" has an empty or whitespace-only key`,
+        `[generateSafelist] base map "${name}" has an empty or whitespace-only key`,
       );
     }
     if (typeof value !== "string" || value.trim() === "") {
       throw new Error(
-        `[generate-safelist] base map "${name}" key "${key}" has an empty or non-string value`,
+        `[generateSafelist] base map "${name}" key "${key}" has an empty or non-string value`,
       );
     }
     const tokens = value.split(/\s+/).filter(Boolean);
     if (tokens.length === 0) {
       throw new Error(
-        `[generate-safelist] base map "${name}" key "${key}" produced no tokens`,
+        `[generateSafelist] base map "${name}" key "${key}" produced no tokens`,
       );
     }
     for (const token of tokens) {
       for (const p of KNOWN_PREFIXES) {
         if (token.startsWith(p)) {
           throw new Error(
-            `[generate-safelist] base map "${name}" key "${key}" token "${token}" ` +
+            `[generateSafelist] base map "${name}" key "${key}" token "${token}" ` +
               `is already breakpoint-prefixed. Base maps hold unprefixed class ` +
               `names; the generator adds prefixes.`,
           );
@@ -98,7 +98,7 @@ function renderFile(classes) {
   const lines = [
     "// Generated file. Do not edit by hand.",
     "// Regenerate with: pnpm run build:safelist",
-    "// Source of truth: src/utils/responsive-maps.ts",
+    "// Source of truth: src/utils/responsiveMaps.ts",
     "// See ADR 5 in docs/adr/.",
     "",
     "export const _safelist = [",
@@ -110,9 +110,9 @@ function renderFile(classes) {
 }
 
 // Catches static imports, re-exports, dynamic imports, and CommonJS requires
-// that pull in _tailwind-safelist.ts. Mentions in header comments are ignored.
+// that pull in tailwindSafelist.ts. Mentions in header comments are ignored.
 const IMPORT_PATTERN =
-  /(?:^|\s)(?:import\s[^;]*?from\s*|export\s[^;]*?from\s*|import\s*\(\s*|require\s*\(\s*)["'][^"']*_tailwind-safelist[^"']*["']/m;
+  /(?:^|\s)(?:import\s[^;]*?from\s*|export\s[^;]*?from\s*|import\s*\(\s*|require\s*\(\s*)["'][^"']*tailwindSafelist[^"']*["']/m;
 
 function checkNoRuntimeImport() {
   const offenders = [];
@@ -135,7 +135,7 @@ function checkNoRuntimeImport() {
   walk(srcDir);
   if (offenders.length > 0) {
     throw new Error(
-      `[generate-safelist] _tailwind-safelist.ts must not be imported at runtime. ` +
+      `[generateSafelist] tailwindSafelist.ts must not be imported at runtime. ` +
         `Found import in: ${offenders.join(", ")}`,
     );
   }
@@ -147,7 +147,7 @@ async function main() {
   const maps = await loadMaps();
   if (!Array.isArray(maps.ALL_BASE_MAPS)) {
     throw new Error(
-      "[generate-safelist] responsive-maps.ts does not export ALL_BASE_MAPS array",
+      "[generateSafelist] responsiveMaps.ts does not export ALL_BASE_MAPS array",
     );
   }
   if (
@@ -155,7 +155,7 @@ async function main() {
     typeof maps.BREAKPOINT_PREFIXES !== "object"
   ) {
     throw new Error(
-      "[generate-safelist] responsive-maps.ts does not export BREAKPOINT_PREFIXES",
+      "[generateSafelist] responsiveMaps.ts does not export BREAKPOINT_PREFIXES",
     );
   }
 
@@ -178,16 +178,16 @@ async function main() {
     }
     if (current !== formatted) {
       console.error(
-        "[generate-safelist] src/utils/_tailwind-safelist.ts is out of date.\n" +
+        "[generateSafelist] src/utils/tailwindSafelist.ts is out of date.\n" +
           "Run: pnpm run build:safelist",
       );
       process.exit(1);
     }
-    console.log(`[generate-safelist] up to date (${classes.length} classes).`);
+    console.log(`[generateSafelist] up to date (${classes.length} classes).`);
   } else {
     writeFileSync(outPath, formatted, "utf-8");
     console.log(
-      `[generate-safelist] wrote ${classes.length} classes to ${relative(
+      `[generateSafelist] wrote ${classes.length} classes to ${relative(
         repoRoot,
         outPath,
       )}`,

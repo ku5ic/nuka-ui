@@ -12,7 +12,7 @@ import {
   autoUpdate,
 } from "@floating-ui/react";
 import type { Placement } from "@floating-ui/react";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
+import { useControllableState } from "@nuka/hooks/useControllableState";
 import { DropdownMenuContext } from "@nuka/components/DropdownMenu/DropdownMenu.context";
 import type { DropdownMenuContextValue } from "@nuka/components/DropdownMenu/DropdownMenu.context";
 

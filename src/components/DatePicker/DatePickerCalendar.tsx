@@ -4,8 +4,8 @@
 // close over the same display state and cannot be moved to a sibling file.
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { composeRefs } from "@nuka/utils/slot";
-import { Portal } from "@nuka/utils/portal";
+import { composeRefs } from "@nuka/utils/Slot";
+import { Portal } from "@nuka/utils/Portal";
 import { Button } from "@nuka/components/Button";
 import { Icon } from "@nuka/components/Icon";
 import { Text } from "@nuka/components/Text";

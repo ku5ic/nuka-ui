@@ -2,9 +2,9 @@
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { VisuallyHidden } from "@nuka/components/VisuallyHidden";
-import { DismissButton } from "@nuka/utils/dismiss-button";
+import { DismissButton } from "@nuka/utils/DismissButton";
 import { Text } from "@nuka/components/Text";
-import { useFormFieldProps } from "@nuka/hooks/use-form-field-props";
+import { useFormFieldProps } from "@nuka/hooks/useFormFieldProps";
 import {
   fileInputZoneVariants,
   type FileInputVariantProps,

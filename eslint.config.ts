@@ -73,6 +73,12 @@ export default defineConfig(
     },
   },
   {
+    files: ["src/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}"],
+    rules: {
+      "nuka/filename-case": "error",
+    },
+  },
+  {
     ignores: [
       "dist/**",
       "coverage/**",

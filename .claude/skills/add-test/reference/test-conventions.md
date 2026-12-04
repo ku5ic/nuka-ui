@@ -4,8 +4,8 @@
 
 - Framework: Vitest + Testing Library
 - `globals: false`: always import test utilities explicitly
-- Cleanup: automatic via `afterEach` in `src/test-setup.ts`
-- Jest-dom matchers extended in `src/test-setup.ts`
+- Cleanup: automatic via `afterEach` in `src/testSetup.ts`
+- Jest-dom matchers extended in `src/testSetup.ts`
 
 ## Imports
 
