@@ -37,8 +37,16 @@ describe("Progress", () => {
       );
     });
 
-    it("defaults aria-label to 'Loading'", () => {
+    it("defaults aria-label to 'Progress' when it has a value", () => {
       render(<Progress value={50} />);
+      expect(screen.getByRole("progressbar")).toHaveAttribute(
+        "aria-label",
+        "Progress",
+      );
+    });
+
+    it("defaults aria-label to 'Loading' when indeterminate", () => {
+      render(<Progress />);
       expect(screen.getByRole("progressbar")).toHaveAttribute(
         "aria-label",
         "Loading",

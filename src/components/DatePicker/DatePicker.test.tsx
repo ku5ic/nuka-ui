@@ -277,19 +277,23 @@ describe("DatePicker", () => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
 
-    it("selected day has aria-selected=true", async () => {
+    it("marks the selected day's gridcell as selected", async () => {
       const user = userEvent.setup();
       renderDatePicker({ value: new Date(2026, 3, 15) });
 
       await openCalendar(user);
       const grid = screen.getByRole("grid");
-      const selectedDay = within(grid).getByRole("button", {
-        name: dayLabelRegex(2026, 3, 15),
+      const selectedCell = within(grid).getByRole("gridcell", {
+        selected: true,
       });
-      expect(selectedDay).toHaveAttribute("aria-selected", "true");
+      expect(
+        within(selectedCell).getByRole("button", {
+          name: dayLabelRegex(2026, 3, 15),
+        }),
+      ).toBeInTheDocument();
     });
 
-    it("non-selected days have aria-selected=false", async () => {
+    it("leaves other days' gridcells unselected", async () => {
       const user = userEvent.setup();
       renderDatePicker({ value: new Date(2026, 3, 15) });
 
@@ -298,7 +302,20 @@ describe("DatePicker", () => {
       const otherDay = within(grid).getByRole("button", {
         name: dayLabelRegex(2026, 3, 14),
       });
-      expect(otherDay).toHaveAttribute("aria-selected", "false");
+      expect(otherDay.closest('[role="gridcell"]')).toHaveAttribute(
+        "aria-selected",
+        "false",
+      );
+      expect(otherDay).not.toHaveAttribute("aria-selected");
+    });
+
+    it("exposes the weekday names as column headers", async () => {
+      const user = userEvent.setup();
+      renderDatePicker({ value: new Date(2026, 3, 15) });
+
+      await openCalendar(user);
+      const grid = screen.getByRole("grid");
+      expect(within(grid).getAllByRole("columnheader")).toHaveLength(7);
     });
   });
 

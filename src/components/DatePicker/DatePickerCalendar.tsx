@@ -219,13 +219,14 @@ function DatePickerCalendar({
         >
           <div
             role="row"
-            aria-hidden="true"
             className="grid grid-cols-7 mb-(--space-1)"
             data-slot="weekday-row"
           >
             {weekdayLabels.map((day) => (
               <abbr
                 key={day.short}
+                role="columnheader"
+                aria-label={day.long}
                 title={day.long}
                 className="flex items-center justify-center text-xs text-(--nuka-text-muted) no-underline py-(--space-1)"
                 data-slot="weekday"
@@ -266,13 +267,17 @@ function DatePickerCalendar({
                 const dayLabel = labelFormatter.format(date);
 
                 return (
-                  <div role="gridcell" key={day} data-slot="day-cell">
+                  <div
+                    role="gridcell"
+                    key={day}
+                    aria-selected={isSelected}
+                    data-slot="day-cell"
+                  >
                     <button
                       ref={isFocused ? focusedDayRef : undefined}
                       type="button"
                       tabIndex={isFocused ? 0 : -1}
                       aria-label={dayLabel}
-                      aria-selected={isSelected}
                       aria-disabled={disabled || undefined}
                       disabled={disabled}
                       onClick={() => selectDay(date)}
