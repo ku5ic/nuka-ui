@@ -94,4 +94,17 @@ describe("useOptionRegistry", () => {
     const { result } = renderHook(() => useOptionRegistry());
     expect(result.current.getOptionLabel("unknown")).toBeUndefined();
   });
+
+  it("returns the same object across renders until the registry changes", () => {
+    const { result, rerender } = renderHook(() => useOptionRegistry());
+    const first = result.current;
+
+    rerender();
+    expect(result.current).toBe(first);
+
+    act(() => {
+      result.current.registerOption("apple", "Apple", null);
+    });
+    expect(result.current).not.toBe(first);
+  });
 });

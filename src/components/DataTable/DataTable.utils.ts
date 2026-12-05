@@ -10,4 +10,12 @@ function getPageNumbers(currentPage: number, totalPages: number): number[] {
   return Array.from(pageSet).sort((a, b) => a - b);
 }
 
-export { getPageNumbers };
+// One collator for every sort; localeCompare with no arguments uses the same
+// default locale and options but resolves them on each call.
+const collator = new Intl.Collator();
+
+function compareText(a: string, b: string): number {
+  return collator.compare(a, b);
+}
+
+export { getPageNumbers, compareText };

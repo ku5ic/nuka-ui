@@ -22,7 +22,10 @@ import {
   PaginationEllipsis,
 } from "@nuka/components/Pagination";
 import type { SortDirection } from "@nuka/components/Table";
-import { getPageNumbers } from "@nuka/components/DataTable/DataTable.utils";
+import {
+  getPageNumbers,
+  compareText,
+} from "@nuka/components/DataTable/DataTable.utils";
 
 export interface DataTableColumn<TRow> {
   key: keyof TRow & string;
@@ -104,7 +107,7 @@ function DataTable<TRow extends object>({
     return [...filteredData].sort((a, b) => {
       const aVal = String(a[sort.key as keyof TRow] ?? "");
       const bVal = String(b[sort.key as keyof TRow] ?? "");
-      const cmp = aVal.localeCompare(bVal);
+      const cmp = compareText(aVal, bVal);
       return sort.direction === "desc" ? -cmp : cmp;
     });
   }, [filteredData, sort]);

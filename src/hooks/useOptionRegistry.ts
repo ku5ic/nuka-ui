@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, useCallback } from "react";
+import { useRef, useState, useCallback, useMemo } from "react";
 
 export interface OptionEntry {
   label: string;
@@ -80,16 +80,30 @@ function useOptionRegistry(): UseOptionRegistryReturn {
     [],
   );
 
-  return {
-    registerOption,
-    unregisterOption,
-    getOptions,
-    getOptionLabel,
-    getOptionRef,
-    isOptionDisabled,
-    registerDisabledOption,
-    registryVersion,
-  };
+  // The callbacks are stable; registryVersion changes only when options
+  // register or unregister, so consumers re-render for that and nothing else.
+  return useMemo(
+    () => ({
+      registerOption,
+      unregisterOption,
+      getOptions,
+      getOptionLabel,
+      getOptionRef,
+      isOptionDisabled,
+      registerDisabledOption,
+      registryVersion,
+    }),
+    [
+      registerOption,
+      unregisterOption,
+      getOptions,
+      getOptionLabel,
+      getOptionRef,
+      isOptionDisabled,
+      registerDisabledOption,
+      registryVersion,
+    ],
+  );
 }
 
 export { useOptionRegistry };
