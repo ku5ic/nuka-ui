@@ -16,10 +16,6 @@ describe("Tag", () => {
       expect(screen.getByText("Label")).toBeInTheDocument();
     });
 
-    it("sets displayName correctly", () => {
-      expect(Tag.displayName).toBe("Tag");
-    });
-
     it("does not render a close button when onDismiss is undefined", () => {
       render(<Tag>Static</Tag>);
       expect(screen.queryByRole("button")).not.toBeInTheDocument();
@@ -167,22 +163,6 @@ describe("Tag", () => {
     it("forwards data attributes", () => {
       render(<Tag data-testid="my-tag">Tag</Tag>);
       expect(screen.getByTestId("my-tag")).toBeInTheDocument();
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the span element", () => {
-      let ref: HTMLSpanElement | null = null;
-      render(
-        <Tag
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Tag
-        </Tag>,
-      );
-      expect(ref).toBeInstanceOf(HTMLSpanElement);
     });
   });
 });

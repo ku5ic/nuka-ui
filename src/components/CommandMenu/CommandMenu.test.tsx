@@ -68,18 +68,6 @@ async function focusInput() {
 }
 
 describe("CommandMenu", () => {
-  describe("displayName", () => {
-    it("sets displayName on all parts", () => {
-      expect(CommandMenu.displayName).toBe("CommandMenu");
-      expect(CommandMenuInput.displayName).toBe("CommandMenuInput");
-      expect(CommandMenuList.displayName).toBe("CommandMenuList");
-      expect(CommandMenuEmpty.displayName).toBe("CommandMenuEmpty");
-      expect(CommandMenuGroup.displayName).toBe("CommandMenuGroup");
-      expect(CommandMenuItem.displayName).toBe("CommandMenuItem");
-      expect(CommandMenuShortcut.displayName).toBe("CommandMenuShortcut");
-    });
-  });
-
   describe("rendering", () => {
     it("renders panel when open", async () => {
       renderCommandMenu({ open: true });
@@ -431,46 +419,6 @@ describe("CommandMenu", () => {
       await focusInput();
       await user.keyboard("{ArrowDown}");
       expect(scrollIntoViewMock).toHaveBeenCalledWith({ block: "nearest" });
-    });
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot on every rendered part", async () => {
-      renderCommandMenu();
-      await focusInput();
-
-      expect(
-        document.body.querySelector('[data-slot="overlay"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="dialog"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="input-wrapper"]'),
-      ).not.toBeNull();
-      expect(document.body.querySelector('[data-slot="input"]')).not.toBeNull();
-      expect(document.body.querySelector('[data-slot="list"]')).not.toBeNull();
-      expect(
-        document.body.querySelectorAll('[data-slot="item"]').length,
-      ).toBeGreaterThan(0);
-      expect(document.body.querySelectorAll('[data-slot="group"]').length).toBe(
-        2,
-      );
-      expect(
-        document.body.querySelectorAll('[data-slot="group-heading"]').length,
-      ).toBe(2);
-      expect(
-        document.body.querySelector('[data-slot="shortcut"]'),
-      ).not.toBeNull();
-    });
-
-    it("emits data-slot=empty when no items match", async () => {
-      const user = userEvent.setup();
-      renderCommandMenu();
-      await focusInput();
-      const input = screen.getByRole("combobox");
-      await user.type(input, "zzz");
-      expect(document.body.querySelector('[data-slot="empty"]')).not.toBeNull();
     });
   });
 });

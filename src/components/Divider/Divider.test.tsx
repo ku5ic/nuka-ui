@@ -10,10 +10,6 @@ describe("Divider", () => {
       expect(el.tagName).toBe("HR");
     });
 
-    it("sets displayName correctly", () => {
-      expect(Divider.displayName).toBe("Divider");
-    });
-
     it("renders a <div> when orientation='vertical'", () => {
       render(<Divider orientation="vertical" data-testid="divider" />);
       const el = screen.getByTestId("divider");

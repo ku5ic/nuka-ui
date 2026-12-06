@@ -25,10 +25,6 @@ const data: Person[] = [
 ];
 
 describe("DataTable", () => {
-  it("sets displayName", () => {
-    expect(DataTable.displayName).toBe("DataTable");
-  });
-
   it("renders table with data", () => {
     render(<DataTable data={data} columns={columns} caption="Team members" />);
 

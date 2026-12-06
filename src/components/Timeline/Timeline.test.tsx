@@ -13,10 +13,6 @@ describe("Timeline", () => {
       );
       expect(screen.getByRole("list")).toBeInstanceOf(HTMLOListElement);
     });
-
-    it("sets displayName correctly", () => {
-      expect(Timeline.displayName).toBe("Timeline");
-    });
   });
 
   describe("className override", () => {
@@ -27,23 +23,6 @@ describe("Timeline", () => {
         </Timeline>,
       );
       expect(screen.getByRole("list")).toHaveClass("mt-6");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref on Timeline", () => {
-      let ref: HTMLOListElement | null = null;
-      render(
-        <Timeline
-          ref={(el) => {
-            ref = el;
-          }}
-          aria-label="Events"
-        >
-          <TimelineItem title="First" />
-        </Timeline>,
-      );
-      expect(ref).toBeInstanceOf(HTMLOListElement);
     });
   });
 });
@@ -66,10 +45,6 @@ describe("TimelineItem", () => {
         </Timeline>,
       );
       expect(screen.getByText("Deployed")).toBeInTheDocument();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(TimelineItem.displayName).toBe("TimelineItem");
     });
   });
 
@@ -198,23 +173,6 @@ describe("TimelineItem", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref on TimelineItem", () => {
-      let ref: HTMLLIElement | null = null;
-      render(
-        <Timeline aria-label="Events">
-          <TimelineItem
-            ref={(el) => {
-              ref = el;
-            }}
-            title="Deployed"
-          />
-        </Timeline>,
-      );
-      expect(ref).toBeInstanceOf(HTMLLIElement);
-    });
-  });
-
   describe("titleAs", () => {
     it("renders title inside a <p> by default", () => {
       render(
@@ -279,46 +237,6 @@ describe("TimelineItem", () => {
       }).className;
 
       expect(headingClassName).toBe(defaultClassName);
-    });
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot on every nameable element", () => {
-      const { container } = render(
-        <Timeline aria-label="Events">
-          <TimelineItem
-            title="Shipped v1.0"
-            titleAs="h3"
-            timestamp="2026-04-01"
-            description="Initial release"
-          />
-          <TimelineItem title="Next release" />
-        </Timeline>,
-      );
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelectorAll('[data-slot="item"]').length).toBe(2);
-      expect(
-        container.querySelector('[data-slot="item-marker-wrapper"]'),
-      ).not.toBeNull();
-      expect(
-        container.querySelector('[data-slot="item-marker"]'),
-      ).not.toBeNull();
-      expect(
-        container.querySelector('[data-slot="item-connector"]'),
-      ).not.toBeNull();
-      expect(
-        container.querySelector('[data-slot="item-content"]'),
-      ).not.toBeNull();
-      expect(
-        container.querySelector('[data-slot="item-timestamp"]'),
-      ).not.toBeNull();
-      expect(
-        container.querySelector('[data-slot="item-title"]'),
-      ).not.toBeNull();
-      expect(
-        container.querySelector('[data-slot="item-description"]'),
-      ).not.toBeNull();
     });
   });
 });

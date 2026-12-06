@@ -13,10 +13,6 @@ describe("Grid", () => {
       render(<Grid>Hello</Grid>);
       expect(screen.getByText("Hello")).toBeInTheDocument();
     });
-
-    it("sets displayName correctly", () => {
-      expect(Grid.displayName).toBe("Grid");
-    });
   });
 
   describe("base class", () => {
@@ -114,80 +110,49 @@ describe("Grid", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to the div element", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Grid
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Content
-        </Grid>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-  });
-
   describe("asChild", () => {
-    it("renders as child element when asChild is true", () => {
-      render(
-        <Grid asChild>
-          <section data-testid="section">Content</section>
-        </Grid>,
-      );
-      expect(screen.getByTestId("section").tagName).toBe("SECTION");
-    });
-
-    it("merges layout classes onto child element", () => {
-      render(
-        <Grid asChild cols={3} gap="md">
-          <section data-testid="section">Content</section>
-        </Grid>,
-      );
-      const cls = screen.getByTestId("section").className;
-      expect(cls).toContain("grid");
-      expect(cls).toContain("grid-cols-3");
-      expect(cls).toContain("gap-(--space-4)");
+    it.each([
+      [
+        "renders the child element",
+        () => (
+          <Grid asChild>
+            <section data-testid="el">Content</section>
+          </Grid>
+        ),
+        "SECTION",
+        [],
+      ],
+      [
+        "merges layout classes onto the child element",
+        () => (
+          <Grid asChild cols={3} gap="md">
+            <section data-testid="el">Content</section>
+          </Grid>
+        ),
+        "SECTION",
+        ["grid", "grid-cols-3", "gap-(--space-4)"],
+      ],
+    ] as const)("%s", (_label, ui, tag, classes) => {
+      render(ui());
+      const el = screen.getByTestId("el");
+      expect(el.tagName).toBe(tag);
+      for (const c of classes) {
+        expect(el.className).toContain(c);
+      }
     });
   });
 
   describe("as", () => {
-    it("renders a ul when as='ul'", () => {
+    it.each([
+      ["ul", "UL"],
+      ["section", "SECTION"],
+    ] as const)("as='%s' renders a %s element", (as, tag) => {
       render(
-        <Grid as="ul" data-testid="grid">
-          <li>one</li>
-          <li>two</li>
-        </Grid>,
-      );
-      expect(screen.getByTestId("grid").tagName).toBe("UL");
-    });
-
-    it("renders a section when as='section'", () => {
-      render(
-        <Grid as="section" data-testid="grid">
-          Content
-        </Grid>,
-      );
-      expect(screen.getByTestId("grid").tagName).toBe("SECTION");
-    });
-
-    it("forwards ref when as is a non-div element", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Grid
-          as="ul"
-          ref={(el) => {
-            ref = el;
-          }}
-        >
+        <Grid as={as} data-testid="grid">
           <li>one</li>
         </Grid>,
       );
-      expect(ref).toBeInstanceOf(HTMLElement);
-      const typed = ref as HTMLElement | null;
-      expect(typed?.tagName).toBe("UL");
+      expect(screen.getByTestId("grid").tagName).toBe(tag);
     });
 
     it("asChild overrides as (renders child element, not as value)", () => {

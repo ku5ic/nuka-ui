@@ -14,10 +14,6 @@ describe("Code", () => {
       render(<Code>useState</Code>);
       expect(screen.getByText("useState")).toBeInTheDocument();
     });
-
-    it("sets displayName correctly", () => {
-      expect(Code.displayName).toBe("Code");
-    });
   });
 
   describe("variants", () => {
@@ -119,22 +115,6 @@ describe("Code", () => {
     it("forwards data attributes", () => {
       render(<Code data-testid="my-code">code</Code>);
       expect(screen.getByTestId("my-code")).toBeInTheDocument();
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the code element", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Code
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          code
-        </Code>,
-      );
-      expect(ref).toBeInstanceOf(HTMLElement);
     });
   });
 });

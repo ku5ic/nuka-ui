@@ -78,15 +78,6 @@ describe("Stepper", () => {
         screen.getByRole("navigation", { name: "Setup wizard" }),
       ).toBeInTheDocument();
     });
-
-    it("sets displayName on all sub-components", () => {
-      expect(Stepper.displayName).toBe("Stepper");
-      expect(StepperItem.displayName).toBe("StepperItem");
-      expect(StepperIndicator.displayName).toBe("StepperIndicator");
-      expect(StepperContent.displayName).toBe("StepperContent");
-      expect(StepperTitle.displayName).toBe("StepperTitle");
-      expect(StepperDescription.displayName).toBe("StepperDescription");
-    });
   });
 
   describe("state inference", () => {
@@ -333,84 +324,6 @@ describe("Stepper", () => {
       );
       const nav = screen.getByRole("navigation", { name: "Progress" });
       expect(nav.className).toContain("mt-8");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref on Stepper", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Stepper
-          ref={(el) => {
-            ref = el;
-          }}
-          currentStep={0}
-        >
-          <StepperItem step={0}>
-            <StepperIndicator />
-          </StepperItem>
-        </Stepper>,
-      );
-      expect(ref).toBeInstanceOf(HTMLElement);
-    });
-
-    it("forwards ref on StepperItem", () => {
-      let ref: HTMLLIElement | null = null;
-      render(
-        <Stepper currentStep={0}>
-          <StepperItem
-            ref={(el) => {
-              ref = el;
-            }}
-            step={0}
-          >
-            <StepperIndicator />
-          </StepperItem>
-        </Stepper>,
-      );
-      expect(ref).toBeInstanceOf(HTMLLIElement);
-    });
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot on every Stepper sub-component (horizontal)", () => {
-      const { container } = render(
-        <Stepper currentStep={1} orientation="horizontal">
-          <StepperItem step={0}>
-            <StepperIndicator />
-            <StepperContent>
-              <StepperTitle>Step 1</StepperTitle>
-              <StepperDescription>First step</StepperDescription>
-            </StepperContent>
-          </StepperItem>
-          <StepperItem step={1}>
-            <StepperIndicator />
-            <StepperContent>
-              <StepperTitle>Step 2</StepperTitle>
-            </StepperContent>
-          </StepperItem>
-          <StepperItem step={2}>
-            <StepperIndicator />
-          </StepperItem>
-        </Stepper>,
-      );
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="list"]')).not.toBeNull();
-      expect(container.querySelectorAll('[data-slot="item"]').length).toBe(3);
-      expect(container.querySelectorAll('[data-slot="separator"]').length).toBe(
-        2,
-      );
-      expect(container.querySelectorAll('[data-slot="indicator"]').length).toBe(
-        3,
-      );
-      expect(container.querySelectorAll('[data-slot="title"]').length).toBe(2);
-      expect(
-        container.querySelector('[data-slot="description"]'),
-      ).not.toBeNull();
-      expect(container.querySelectorAll('[data-slot="content"]').length).toBe(
-        2,
-      );
     });
   });
 });

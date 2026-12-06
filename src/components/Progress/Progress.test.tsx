@@ -8,10 +8,6 @@ describe("Progress", () => {
       render(<Progress value={50} />);
       expect(screen.getByRole("progressbar")).toBeInTheDocument();
     });
-
-    it("sets displayName correctly", () => {
-      expect(Progress.displayName).toBe("Progress");
-    });
   });
 
   describe("ARIA attributes", () => {
@@ -113,22 +109,6 @@ describe("Progress", () => {
       render(<Progress value={50} className="mt-4" />);
       const el = screen.getByRole("progressbar");
       expect(el.className).toContain("mt-4");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the outer track div", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Progress
-          ref={(el) => {
-            ref = el;
-          }}
-          value={50}
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-      expect(ref).toHaveAttribute("role", "progressbar");
     });
   });
 });

@@ -96,27 +96,6 @@ function renderSidebar({
   );
 }
 
-describe("SidebarProvider", () => {
-  beforeEach(() => {
-    vi.restoreAllMocks();
-  });
-
-  it("sets displayName on all sub-components", () => {
-    expect(SidebarProvider.displayName).toBe("SidebarProvider");
-    expect(Sidebar.displayName).toBe("Sidebar");
-    expect(SidebarHeader.displayName).toBe("SidebarHeader");
-    expect(SidebarContent.displayName).toBe("SidebarContent");
-    expect(SidebarFooter.displayName).toBe("SidebarFooter");
-    expect(SidebarGroup.displayName).toBe("SidebarGroup");
-    expect(SidebarGroupLabel.displayName).toBe("SidebarGroupLabel");
-    expect(SidebarMenu.displayName).toBe("SidebarMenu");
-    expect(SidebarMenuItem.displayName).toBe("SidebarMenuItem");
-    expect(SidebarMenuButton.displayName).toBe("SidebarMenuButton");
-    expect(SidebarTrigger.displayName).toBe("SidebarTrigger");
-    expect(SidebarInset.displayName).toBe("SidebarInset");
-  });
-});
-
 describe("Sidebar desktop expanded", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
@@ -275,88 +254,5 @@ describe("SidebarInset", () => {
   it("renders main content", () => {
     renderSidebar();
     expect(screen.getByText("Main content")).toBeInTheDocument();
-  });
-});
-
-describe("ref forwarding", () => {
-  beforeEach(() => {
-    vi.restoreAllMocks();
-    mockMatchMedia(false);
-  });
-
-  it("forwards ref on SidebarProvider", () => {
-    let ref: HTMLDivElement | null = null;
-    render(
-      <SidebarProvider
-        ref={(el) => {
-          ref = el;
-        }}
-      >
-        <Sidebar>
-          <SidebarContent />
-        </Sidebar>
-      </SidebarProvider>,
-    );
-    expect(ref).toBeInstanceOf(HTMLDivElement);
-  });
-
-  it("forwards ref on Sidebar", () => {
-    let ref: HTMLElement | null = null;
-    render(
-      <SidebarProvider>
-        <Sidebar
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          <SidebarContent />
-        </Sidebar>
-      </SidebarProvider>,
-    );
-    expect(ref).toBeInstanceOf(HTMLElement);
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot on every Sidebar sub-component (desktop)", () => {
-      mockMatchMedia(false);
-      const { container } = render(
-        <SidebarProvider>
-          <Sidebar>
-            <SidebarHeader>Header</SidebarHeader>
-            <SidebarContent>
-              <SidebarGroup>
-                <SidebarGroupLabel>Group</SidebarGroupLabel>
-                <SidebarMenu>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton>Button</SidebarMenuButton>
-                  </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroup>
-            </SidebarContent>
-            <SidebarFooter>
-              <SidebarTrigger />
-            </SidebarFooter>
-          </Sidebar>
-          <SidebarInset>Main</SidebarInset>
-        </SidebarProvider>,
-      );
-
-      expect(container.querySelector('[data-slot="provider"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="header"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="content"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="footer"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="group"]')).not.toBeNull();
-      expect(
-        container.querySelector('[data-slot="group-label"]'),
-      ).not.toBeNull();
-      expect(container.querySelector('[data-slot="inset"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="menu"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="menu-item"]')).not.toBeNull();
-      expect(
-        container.querySelector('[data-slot="menu-button"]'),
-      ).not.toBeNull();
-      expect(container.querySelector('[data-slot="trigger"]')).not.toBeNull();
-    });
   });
 });

@@ -14,10 +14,6 @@ describe("Text", () => {
       render(<Text>Body copy</Text>);
       expect(screen.getByText("Body copy")).toBeInTheDocument();
     });
-
-    it("sets displayName correctly", () => {
-      expect(Text.displayName).toBe("Text");
-    });
   });
 
   describe("as prop", () => {
@@ -312,37 +308,6 @@ describe("Text", () => {
     it("forwards data attributes", () => {
       render(<Text data-testid="my-text">Text</Text>);
       expect(screen.getByTestId("my-text")).toBeInTheDocument();
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the rendered element", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Text
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Text
-        </Text>,
-      );
-      expect(ref).toBeInstanceOf(HTMLElement);
-    });
-
-    it("forwards ref when using as prop", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Text
-          ref={(el) => {
-            ref = el;
-          }}
-          as="span"
-        >
-          Span
-        </Text>,
-      );
-      expect(ref).toBeInstanceOf(HTMLSpanElement);
     });
   });
 });

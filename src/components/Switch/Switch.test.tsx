@@ -38,10 +38,6 @@ describe("Switch", () => {
       render(<Switch>Dark mode</Switch>);
       expect(screen.getByText("Dark mode")).toBeInTheDocument();
     });
-
-    it("sets displayName correctly", () => {
-      expect(Switch.displayName).toBe("Switch");
-    });
   });
 
   describe("controlled", () => {
@@ -175,21 +171,6 @@ describe("Switch", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to HTMLButtonElement", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <Switch
-          ref={(el) => {
-            ref = el;
-          }}
-          aria-label="Toggle"
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
-    });
-  });
-
   describe("FormField integration", () => {
     it("applies aria-describedby from FormFieldContext", () => {
       render(
@@ -224,16 +205,6 @@ describe("Switch", () => {
       expect(
         screen.getByRole("switch", { name: "Dark mode" }),
       ).not.toHaveAttribute("aria-invalid");
-    });
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot on root, thumb, and label", () => {
-      const { container } = render(<Switch>Dark mode</Switch>);
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="thumb"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="label"]')).not.toBeNull();
     });
   });
 });

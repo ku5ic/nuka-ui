@@ -22,10 +22,6 @@ describe("NumberInput", () => {
         screen.getByRole("button", { name: "Decrement" }),
       ).toBeInTheDocument();
     });
-
-    it("sets displayName", () => {
-      expect(NumberInput.displayName).toBe("NumberInput");
-    });
   });
 
   describe("increment and decrement", () => {
@@ -221,23 +217,6 @@ describe("NumberInput", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to the input element", () => {
-      let ref: HTMLInputElement | null = null;
-      render(
-        <NumberInput
-          ref={(el) => {
-            ref = el;
-          }}
-          aria-label="Qty"
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLInputElement);
-      const typed = ref as HTMLInputElement | null;
-      expect(typed?.type).toBe("number");
-    });
-  });
-
   describe("className override", () => {
     it("merges consumer className onto the group wrapper", () => {
       render(<NumberInput className="mt-4" aria-label="Qty" />);
@@ -272,19 +251,6 @@ describe("NumberInput", () => {
         "placeholder",
         "0",
       );
-    });
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot on root, input, decrement, and increment", () => {
-      const { container } = render(
-        <NumberInput aria-label="Quantity" showControls />,
-      );
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="input"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="decrement"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="increment"]')).not.toBeNull();
     });
   });
 });

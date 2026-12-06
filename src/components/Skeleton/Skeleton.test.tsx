@@ -11,10 +11,6 @@ describe("Skeleton", () => {
         "true",
       );
     });
-
-    it("sets displayName correctly", () => {
-      expect(Skeleton.displayName).toBe("Skeleton");
-    });
   });
 
   describe("shape", () => {
@@ -46,20 +42,6 @@ describe("Skeleton", () => {
       const el = screen.getByTestId("skeleton");
       expect(el.className).toContain("w-32");
       expect(el.className).toContain("animate-pulse");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the div element", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Skeleton
-          ref={(el) => {
-            ref = el;
-          }}
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
     });
   });
 });

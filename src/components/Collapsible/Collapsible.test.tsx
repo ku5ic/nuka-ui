@@ -25,12 +25,6 @@ describe("Collapsible", () => {
       renderCollapsible({ "data-testid": "root" } as Record<string, unknown>);
       expect(screen.getByTestId("root").tagName).toBe("DIV");
     });
-
-    it("sets displayName correctly", () => {
-      expect(Collapsible.displayName).toBe("Collapsible");
-      expect(CollapsibleTrigger.displayName).toBe("CollapsibleTrigger");
-      expect(CollapsibleContent.displayName).toBe("CollapsibleContent");
-    });
   });
 
   describe("uncontrolled behavior", () => {
@@ -185,57 +179,6 @@ describe("Collapsible", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to Collapsible root", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Collapsible
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          <CollapsibleTrigger>Toggle</CollapsibleTrigger>
-          <CollapsibleContent>Content</CollapsibleContent>
-        </Collapsible>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("forwards ref to CollapsibleTrigger", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <Collapsible>
-          <CollapsibleTrigger
-            ref={(el) => {
-              ref = el;
-            }}
-          >
-            Toggle
-          </CollapsibleTrigger>
-          <CollapsibleContent>Content</CollapsibleContent>
-        </Collapsible>,
-      );
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
-    });
-
-    it("forwards ref to CollapsibleContent", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Collapsible>
-          <CollapsibleTrigger>Toggle</CollapsibleTrigger>
-          <CollapsibleContent
-            ref={(el) => {
-              ref = el;
-            }}
-          >
-            Content
-          </CollapsibleContent>
-        </Collapsible>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-  });
-
   describe("className merging", () => {
     it("merges className on Collapsible root", () => {
       render(
@@ -257,30 +200,6 @@ describe("Collapsible", () => {
       const region = screen.getByRole("region");
       expect(region.className).toContain("p-4");
       expect(region.className).toContain("grid");
-    });
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot on root, trigger, content, and content-inner", () => {
-      const { container } = render(
-        <Collapsible defaultOpen>
-          <CollapsibleTrigger>Toggle</CollapsibleTrigger>
-          <CollapsibleContent>Content</CollapsibleContent>
-        </Collapsible>,
-      );
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(
-        screen
-          .getByRole("button", { name: "Toggle" })
-          .getAttribute("data-slot"),
-      ).toBe("trigger");
-      expect(screen.getByRole("region").getAttribute("data-slot")).toBe(
-        "content",
-      );
-      expect(
-        container.querySelector('[data-slot="content-inner"]'),
-      ).not.toBeNull();
     });
   });
 });

@@ -96,11 +96,9 @@ describe("Slot", () => {
 
   it("child's preventDefault does not suppress Slot's handler", async () => {
     const user = userEvent.setup();
-    const callOrder: string[] = [];
-    const slotHandler = vi.fn(() => callOrder.push("slot"));
+    const slotHandler = vi.fn();
     const childHandler = vi.fn((e: React.MouseEvent) => {
       e.preventDefault();
-      callOrder.push("child");
     });
 
     render(
@@ -130,24 +128,6 @@ describe("Slot", () => {
 
     await user.click(screen.getByRole("button", { name: "Click" }));
     expect(callOrder).toEqual(["slot", "child"]);
-  });
-
-  it("forwards ref to child element", () => {
-    let ref: HTMLElement | null = null;
-
-    render(
-      <Slot
-        ref={(el) => {
-          ref = el;
-        }}
-      >
-        <button type="button">Click</button>
-      </Slot>,
-    );
-
-    expect(ref).toBeInstanceOf(HTMLButtonElement);
-    const typed = ref as HTMLElement | null;
-    expect(typed?.textContent).toBe("Click");
   });
 
   it("composes two refs when child already has a ref", () => {

@@ -32,10 +32,6 @@ describe("Checkbox", () => {
       render(<Checkbox>Accept terms</Checkbox>);
       expect(screen.getByText("Accept terms")).toBeInTheDocument();
     });
-
-    it("sets displayName correctly", () => {
-      expect(Checkbox.displayName).toBe("Checkbox");
-    });
   });
 
   describe("checked state", () => {
@@ -163,21 +159,6 @@ describe("Checkbox", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to HTMLInputElement", () => {
-      let ref: HTMLInputElement | null = null;
-      render(
-        <Checkbox
-          ref={(el) => {
-            ref = el;
-          }}
-          aria-label="Accept"
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLInputElement);
-    });
-  });
-
   describe("FormField integration", () => {
     it("applies aria-invalid when FormField has error", () => {
       render(
@@ -266,17 +247,6 @@ describe("Checkbox", () => {
         </FormField>,
       );
       expect(screen.getByRole("checkbox", { name: "Accept" })).toBeDisabled();
-    });
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot on root, input, indicator, and label", () => {
-      const { container } = render(<Checkbox>Accept</Checkbox>);
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="input"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="indicator"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="label"]')).not.toBeNull();
     });
   });
 });

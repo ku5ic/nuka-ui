@@ -53,22 +53,6 @@ describe("Nav", () => {
         screen.getByRole("navigation", { name: "Site navigation" }),
       ).toBeInTheDocument();
     });
-
-    it("forwards ref", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Nav
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          <NavList />
-        </Nav>,
-      );
-      expect(ref).toBeInstanceOf(HTMLElement);
-      const typed = ref as HTMLElement | null;
-      expect(typed?.tagName).toBe("NAV");
-    });
   });
 });
 
@@ -78,20 +62,6 @@ describe("NavList", () => {
     const lists = screen.getAllByRole("list");
     expect(lists.length).toBeGreaterThanOrEqual(1);
     expect(lists[0]!.tagName).toBe("UL");
-  });
-
-  it("forwards ref", () => {
-    let ref: HTMLUListElement | null = null;
-    render(
-      <Nav>
-        <NavList
-          ref={(el) => {
-            ref = el;
-          }}
-        />
-      </Nav>,
-    );
-    expect(ref).toBeInstanceOf(HTMLUListElement);
   });
 
   it("merges className", () => {
@@ -114,24 +84,6 @@ describe("NavItem", () => {
       </Nav>,
     );
     expect(screen.getByTestId("item").tagName).toBe("LI");
-  });
-
-  it("forwards ref", () => {
-    let ref: HTMLLIElement | null = null;
-    render(
-      <Nav>
-        <NavList>
-          <NavItem
-            ref={(el) => {
-              ref = el;
-            }}
-          >
-            Content
-          </NavItem>
-        </NavList>
-      </Nav>,
-    );
-    expect(ref).toBeInstanceOf(HTMLLIElement);
   });
 
   it("accepts hasSubmenu prop without changing output", () => {
@@ -189,27 +141,6 @@ describe("NavLink", () => {
     expect(link).toHaveAttribute("href", "/custom");
   });
 
-  it("forwards ref", () => {
-    let ref: HTMLAnchorElement | null = null;
-    render(
-      <Nav>
-        <NavList>
-          <NavItem>
-            <NavLink
-              ref={(el) => {
-                ref = el;
-              }}
-              href="/test"
-            >
-              Link
-            </NavLink>
-          </NavItem>
-        </NavList>
-      </Nav>,
-    );
-    expect(ref).toBeInstanceOf(HTMLAnchorElement);
-  });
-
   it("merges className", () => {
     render(
       <Nav>
@@ -256,26 +187,6 @@ describe("NavTrigger", () => {
     );
     const trigger = screen.getByRole("button", { name: /Custom Trigger/ });
     expect(trigger).toHaveAttribute("aria-haspopup", "true");
-  });
-
-  it("forwards ref", () => {
-    let ref: HTMLButtonElement | null = null;
-    render(
-      <Nav>
-        <NavList>
-          <NavItem>
-            <NavTrigger
-              ref={(el) => {
-                ref = el;
-              }}
-            >
-              Trigger
-            </NavTrigger>
-          </NavItem>
-        </NavList>
-      </Nav>,
-    );
-    expect(ref).toBeInstanceOf(HTMLButtonElement);
   });
 
   it("merges className", () => {
@@ -345,57 +256,5 @@ describe("NavSubmenu", () => {
       </Nav>,
     );
     expect(screen.getByTestId("submenu")).toHaveClass("right-0");
-  });
-
-  it("forwards ref", () => {
-    let ref: HTMLUListElement | null = null;
-    render(
-      <Nav>
-        <NavList>
-          <NavItem>
-            <NavSubmenu
-              ref={(el) => {
-                ref = el;
-              }}
-            >
-              <NavItem>
-                <NavLink href="/a">A</NavLink>
-              </NavItem>
-            </NavSubmenu>
-          </NavItem>
-        </NavList>
-      </Nav>,
-    );
-    expect(ref).toBeInstanceOf(HTMLUListElement);
-  });
-});
-
-describe("displayName", () => {
-  it("sets displayName on all sub-components", () => {
-    expect(Nav.displayName).toBe("Nav");
-    expect(NavList.displayName).toBe("NavList");
-    expect(NavItem.displayName).toBe("NavItem");
-    expect(NavLink.displayName).toBe("NavLink");
-    expect(NavTrigger.displayName).toBe("NavTrigger");
-    expect(NavSubmenu.displayName).toBe("NavSubmenu");
-  });
-});
-
-describe("data-slot attributes (ADR 5)", () => {
-  it("emits data-slot on every Nav sub-component", () => {
-    const { container } = renderNav();
-
-    expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-    expect(
-      container.querySelectorAll('[data-slot="list"]').length,
-    ).toBeGreaterThan(0);
-    expect(
-      container.querySelectorAll('[data-slot="item"]').length,
-    ).toBeGreaterThan(0);
-    expect(
-      container.querySelectorAll('[data-slot="link"]').length,
-    ).toBeGreaterThan(0);
-    expect(container.querySelector('[data-slot="trigger"]')).not.toBeNull();
-    expect(container.querySelector('[data-slot="submenu"]')).not.toBeNull();
   });
 });

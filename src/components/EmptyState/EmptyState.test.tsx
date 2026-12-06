@@ -13,10 +13,6 @@ describe("EmptyState", () => {
       render(<EmptyState heading="No items" data-testid="empty" />);
       expect(screen.getByTestId("empty")).not.toHaveAttribute("role");
     });
-
-    it("sets displayName correctly", () => {
-      expect(EmptyState.displayName).toBe("EmptyState");
-    });
   });
 
   describe("description", () => {
@@ -100,21 +96,6 @@ describe("EmptyState", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to the div element", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <EmptyState
-          ref={(el) => {
-            ref = el;
-          }}
-          heading="No items"
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-  });
-
   describe("weight pass-through", () => {
     it("heading renders at semibold by default", () => {
       render(<EmptyState heading="Default heading" />);
@@ -148,26 +129,6 @@ describe("EmptyState", () => {
       expect(screen.getByText("Medium body").className).toContain(
         "font-[number:var(--font-weight-medium)]",
       );
-    });
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot on every optional slot when provided", () => {
-      const { container } = render(
-        <EmptyState
-          illustration={<svg />}
-          heading="Title"
-          description="Desc"
-          action={<button type="button">Act</button>}
-        />,
-      );
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="visual"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="heading"]')).not.toBeNull();
-      expect(
-        container.querySelector('[data-slot="description"]'),
-      ).not.toBeNull();
-      expect(container.querySelector('[data-slot="action"]')).not.toBeNull();
     });
   });
 });

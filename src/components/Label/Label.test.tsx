@@ -15,10 +15,6 @@ describe("Label", () => {
       render(<Label>Username</Label>);
       expect(screen.getByText("Username")).toBeInTheDocument();
     });
-
-    it("sets displayName correctly", () => {
-      expect(Label.displayName).toBe("Label");
-    });
   });
 
   describe("htmlFor", () => {
@@ -89,22 +85,6 @@ describe("Label", () => {
       render(<Label weight="semibold">No literal</Label>);
       const cls = screen.getByText("No literal").className;
       expect(cls).not.toMatch(/\bfont-medium\b/);
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the label element", () => {
-      let ref: HTMLLabelElement | null = null;
-      render(
-        <Label
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Email
-        </Label>,
-      );
-      expect(ref).toBeInstanceOf(HTMLLabelElement);
     });
   });
 

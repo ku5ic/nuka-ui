@@ -12,10 +12,6 @@ describe("FormField", () => {
       );
       expect(screen.getByText("Child content")).toBeInTheDocument();
     });
-
-    it("sets displayName correctly", () => {
-      expect(FormField.displayName).toBe("FormField");
-    });
   });
 
   describe("hint", () => {
@@ -98,35 +94,6 @@ describe("FormField", () => {
       const root = container.firstElementChild as HTMLElement;
       expect(root.className).toContain("mt-4");
       expect(root.className).toContain("flex");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the root div", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <FormField
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          children
-        </FormField>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot on root, hint, and error", () => {
-      const { container } = render(
-        <FormField hint="Hint" error="Error">
-          children
-        </FormField>,
-      );
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="hint"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="error"]')).not.toBeNull();
     });
   });
 });

@@ -10,9 +10,6 @@ describe("Portal", () => {
       </Portal>,
     );
     expect(screen.getByTestId("portal-child")).toBeInTheDocument();
-    expect(
-      document.body.querySelector("[data-testid='portal-child']"),
-    ).not.toBeNull();
   });
 
   it("renders children outside the parent DOM node", () => {

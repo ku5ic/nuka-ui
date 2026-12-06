@@ -4,20 +4,11 @@ import { Spinner } from "@nuka/components/Spinner/Spinner";
 
 describe("Spinner", () => {
   describe("rendering", () => {
-    it("renders without crashing", () => {
-      render(<Spinner data-testid="spinner" />);
-      expect(screen.getByTestId("spinner")).toBeInTheDocument();
-    });
-
     it("renders an SVG element inside the span", () => {
       render(<Spinner data-testid="spinner" />);
       const el = screen.getByTestId("spinner");
       expect(el.tagName).toBe("SPAN");
       expect(el.querySelector("svg")).not.toBeNull();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Spinner.displayName).toBe("Spinner");
     });
   });
 
@@ -140,20 +131,6 @@ describe("Spinner", () => {
       const el = screen.getByTestId("spinner");
       expect(el.className).toContain("ml-2");
       expect(el.className).toContain("inline-flex");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the root span element", () => {
-      let ref: HTMLSpanElement | null = null;
-      render(
-        <Spinner
-          ref={(el) => {
-            ref = el;
-          }}
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLSpanElement);
     });
   });
 });

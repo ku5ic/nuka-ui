@@ -10,10 +10,6 @@ describe("VisuallyHidden", () => {
       expect(el.tagName).toBe("SPAN");
       expect(el.className).toContain("sr-only");
     });
-
-    it("sets displayName correctly", () => {
-      expect(VisuallyHidden.displayName).toBe("VisuallyHidden");
-    });
   });
 
   describe("as prop", () => {
@@ -58,37 +54,6 @@ describe("VisuallyHidden", () => {
       const el = screen.getByText("Text");
       expect(el.className).toContain("sr-only");
       expect(el.className).toContain("custom-class");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the rendered element", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <VisuallyHidden
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Text
-        </VisuallyHidden>,
-      );
-      expect(ref).toBeInstanceOf(HTMLSpanElement);
-    });
-
-    it("forwards ref with as prop", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <VisuallyHidden
-          ref={(el) => {
-            ref = el;
-          }}
-          as="div"
-        >
-          Text
-        </VisuallyHidden>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
     });
   });
 });

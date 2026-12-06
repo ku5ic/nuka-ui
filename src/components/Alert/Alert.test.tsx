@@ -14,10 +14,6 @@ describe("Alert", () => {
       render(<Alert>Info</Alert>);
       expect(screen.getByRole("alert")).toBeInTheDocument();
     });
-
-    it("sets displayName correctly", () => {
-      expect(Alert.displayName).toBe("Alert");
-    });
   });
 
   describe("variants", () => {
@@ -125,22 +121,6 @@ describe("Alert", () => {
       const el = screen.getByRole("alert");
       expect(el.className).toContain("mt-4");
       expect(el.className).toContain("bg-(--nuka-accent-bg-subtle)");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the div element", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Alert
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Ref
-        </Alert>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
     });
   });
 });

@@ -92,19 +92,6 @@ function renderComboboxWithGroups() {
 }
 
 describe("Combobox", () => {
-  describe("displayName", () => {
-    it("sets displayName on all parts", () => {
-      expect(Combobox.displayName).toBe("Combobox");
-      expect(ComboboxTrigger.displayName).toBe("ComboboxTrigger");
-      expect(ComboboxContent.displayName).toBe("ComboboxContent");
-      expect(ComboboxInput.displayName).toBe("ComboboxInput");
-      expect(ComboboxListbox.displayName).toBe("ComboboxListbox");
-      expect(ComboboxOption.displayName).toBe("ComboboxOption");
-      expect(ComboboxGroup.displayName).toBe("ComboboxGroup");
-      expect(ComboboxEmpty.displayName).toBe("ComboboxEmpty");
-    });
-  });
-
   describe("rendering", () => {
     it("renders trigger with placeholder", () => {
       renderCombobox();
@@ -668,76 +655,6 @@ describe("Combobox", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref on ComboboxTrigger", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <Combobox>
-          <ComboboxTrigger
-            ref={(el) => {
-              ref = el;
-            }}
-            placeholder="Select..."
-          />
-          <ComboboxContent>
-            <ComboboxInput />
-            <ComboboxListbox>
-              <ComboboxOption value="a">A</ComboboxOption>
-            </ComboboxListbox>
-          </ComboboxContent>
-        </Combobox>,
-      );
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
-    });
-
-    it("forwards ref on ComboboxContent", async () => {
-      let ref: HTMLDivElement | null = null;
-      const user = userEvent.setup();
-      render(
-        <Combobox>
-          <ComboboxTrigger placeholder="Select..." />
-          <ComboboxContent
-            ref={(el) => {
-              ref = el;
-            }}
-          >
-            <ComboboxInput />
-            <ComboboxListbox>
-              <ComboboxOption value="a">A</ComboboxOption>
-            </ComboboxListbox>
-          </ComboboxContent>
-        </Combobox>,
-      );
-      await user.click(screen.getByRole("button", { name: "Select..." }));
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("forwards ref on ComboboxOption", async () => {
-      let ref: HTMLDivElement | null = null;
-      const user = userEvent.setup();
-      render(
-        <Combobox>
-          <ComboboxTrigger placeholder="Select..." />
-          <ComboboxContent>
-            <ComboboxInput />
-            <ComboboxListbox>
-              <ComboboxOption
-                ref={(el) => {
-                  ref = el;
-                }}
-                value="a"
-              >
-                A
-              </ComboboxOption>
-            </ComboboxListbox>
-          </ComboboxContent>
-        </Combobox>,
-      );
-      await user.click(screen.getByRole("button", { name: "Select..." }));
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-  });
-
   describe("ARIA", () => {
     it("search input has combobox role with correct attributes", async () => {
       const user = userEvent.setup();
@@ -784,49 +701,6 @@ describe("Combobox", () => {
         "aria-label",
         "Options",
       );
-    });
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot on every compound sub-component", async () => {
-      const user = userEvent.setup();
-      renderComboboxWithGroups();
-
-      expect(screen.getByRole("button").getAttribute("data-slot")).toBe(
-        "trigger",
-      );
-
-      await user.click(screen.getByRole("button"));
-
-      expect(
-        document.body.querySelector('[data-slot="content"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="input-wrapper"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[role="combobox"][data-slot="input"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="listbox"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelectorAll('[data-slot="item"]').length,
-      ).toBeGreaterThan(0);
-      expect(
-        document.body.querySelectorAll('[data-slot="group"]').length,
-      ).toBeGreaterThan(0);
-    });
-
-    it("emits data-slot=empty when no options match filter", async () => {
-      const user = userEvent.setup();
-      renderCombobox();
-      await user.click(
-        screen.getByRole("button", { name: "Select framework..." }),
-      );
-      const input = screen.getByRole("combobox");
-      await user.type(input, "zzz");
-      expect(document.body.querySelector('[data-slot="empty"]')).not.toBeNull();
     });
   });
 });

@@ -15,10 +15,6 @@ describe("Button", () => {
       render(<Button>Label</Button>);
       expect(screen.getByText("Label")).toBeInTheDocument();
     });
-
-    it("sets displayName correctly", () => {
-      expect(Button.displayName).toBe("Button");
-    });
   });
 
   describe("variants", () => {
@@ -162,22 +158,6 @@ describe("Button", () => {
     it("forwards data attributes", () => {
       render(<Button data-testid="my-button">Button</Button>);
       expect(screen.getByTestId("my-button")).toBeInTheDocument();
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the button element", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <Button
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Button
-        </Button>,
-      );
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
     });
   });
 

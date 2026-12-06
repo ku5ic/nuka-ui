@@ -15,10 +15,6 @@ describe("SplitLayout", () => {
       expect(el.tagName).toBe("DIV");
       expect(el.className).toContain("grid");
     });
-
-    it("sets displayName correctly", () => {
-      expect(SplitLayout.displayName).toBe("SplitLayout");
-    });
   });
 
   describe("sidebar", () => {
@@ -173,23 +169,6 @@ describe("SplitLayout", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to the rendered element", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <SplitLayout
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          <div>Main</div>
-          <div>Side</div>
-        </SplitLayout>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-  });
-
   describe("dev warning", () => {
     it("warns when child count is not 2", () => {
       const warnSpy = vi.spyOn(console, "warn").mockImplementation(vi.fn());
@@ -214,18 +193,6 @@ describe("SplitLayout", () => {
       );
       expect(warnSpy).not.toHaveBeenCalled();
       warnSpy.mockRestore();
-    });
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot='root' on the wrapper", () => {
-      const { container } = render(
-        <SplitLayout>
-          <div>Main</div>
-          <div>Side</div>
-        </SplitLayout>,
-      );
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
     });
   });
 });

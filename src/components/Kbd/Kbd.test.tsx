@@ -15,10 +15,6 @@ describe("Kbd", () => {
       render(<Kbd data-testid="kbd">Shift</Kbd>);
       expect(screen.getByTestId("kbd")).toHaveTextContent("Shift");
     });
-
-    it("sets displayName correctly", () => {
-      expect(Kbd.displayName).toBe("Kbd");
-    });
   });
 
   describe("size", () => {
@@ -33,11 +29,12 @@ describe("Kbd", () => {
       expect(el.className).toContain("text-[length:var(--font-size-xs)]");
     });
 
-    it("applies md size classes (default)", () => {
+    it("applies md size classes by default", () => {
       render(<Kbd data-testid="kbd">K</Kbd>);
       const el = screen.getByTestId("kbd");
       expect(el.className).toContain("min-h-6");
       expect(el.className).toContain("text-[length:var(--font-size-sm)]");
+      expect(el.className).toContain("px-(--space-2)");
     });
 
     it("applies lg size classes", () => {
@@ -49,14 +46,6 @@ describe("Kbd", () => {
       const el = screen.getByTestId("kbd");
       expect(el.className).toContain("min-h-8");
       expect(el.className).toContain("text-[length:var(--font-size-md)]");
-    });
-
-    // Variant system test: verifies default md size output via class names.
-    it("defaults to md when no size is specified", () => {
-      render(<Kbd data-testid="kbd">K</Kbd>);
-      const el = screen.getByTestId("kbd");
-      expect(el.className).toContain("min-h-6");
-      expect(el.className).toContain("px-(--space-2)");
     });
   });
 
@@ -83,24 +72,6 @@ describe("Kbd", () => {
         "data-shortcut",
         "true",
       );
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the underlying <kbd> element", () => {
-      let ref: HTMLElement | null = null;
-      const { container } = render(
-        <Kbd
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          K
-        </Kbd>,
-      );
-      expect(ref).toBe(container.querySelector("kbd"));
-      const typed = ref as HTMLElement | null;
-      expect(typed?.tagName).toBe("KBD");
     });
   });
 });

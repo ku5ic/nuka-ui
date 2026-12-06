@@ -5,7 +5,6 @@ import { Select } from "@nuka/components/Select/Select";
 import { SelectTrigger } from "@nuka/components/Select/SelectTrigger";
 import { SelectContent } from "@nuka/components/Select/SelectContent";
 import { SelectItem } from "@nuka/components/Select/SelectItem";
-import { SelectSeparator } from "@nuka/components/Select/SelectSeparator";
 import { FormField } from "@nuka/components/FormField";
 import { Label } from "@nuka/components/Label";
 
@@ -506,112 +505,10 @@ describe("Select", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to the trigger button element", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <Select>
-          <SelectTrigger
-            ref={(el) => {
-              ref = el;
-            }}
-            placeholder="Choose"
-          />
-          <SelectContent>
-            <SelectItem value="a">Option A</SelectItem>
-          </SelectContent>
-        </Select>,
-      );
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
-    });
-
-    it("forwards ref to the root wrapper div", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Select
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          <SelectTrigger placeholder="Choose" />
-          <SelectContent>
-            <SelectItem value="a">Option A</SelectItem>
-          </SelectContent>
-        </Select>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("forwards ref on SelectSeparator", async () => {
-      const user = userEvent.setup();
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Select>
-          <SelectTrigger placeholder="Choose" />
-          <SelectContent>
-            <SelectItem value="a">Option A</SelectItem>
-            <SelectSeparator
-              ref={(el) => {
-                ref = el;
-              }}
-            />
-            <SelectItem value="b">Option B</SelectItem>
-          </SelectContent>
-        </Select>,
-      );
-      await user.click(screen.getByRole("combobox"));
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-      expect(ref).toHaveAttribute("role", "separator");
-    });
-  });
-
   describe("disabled state", () => {
     it("disables trigger when Select disabled prop is true", () => {
       renderSelect({ disabled: true });
       expect(screen.getByRole("combobox")).toBeDisabled();
-    });
-  });
-
-  describe("displayName", () => {
-    it("sets displayName on all subcomponents", () => {
-      expect(Select.displayName).toBe("Select");
-      expect(SelectTrigger.displayName).toBe("SelectTrigger");
-      expect(SelectContent.displayName).toBe("SelectContent");
-      expect(SelectItem.displayName).toBe("SelectItem");
-    });
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot on every compound sub-component", async () => {
-      const user = userEvent.setup();
-      const { container } = render(
-        <Select>
-          <SelectTrigger placeholder="Pick" />
-          <SelectContent>
-            <SelectItem value="a">A</SelectItem>
-            <SelectSeparator />
-            <SelectItem value="b">B</SelectItem>
-          </SelectContent>
-        </Select>,
-      );
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(screen.getByRole("combobox").getAttribute("data-slot")).toBe(
-        "trigger",
-      );
-
-      await user.click(screen.getByRole("combobox"));
-
-      // The listbox renders in a portal on document.body.
-      expect(
-        document.body.querySelector('[data-slot="content"]'),
-      ).not.toBeNull();
-      expect(document.body.querySelectorAll('[data-slot="item"]').length).toBe(
-        2,
-      );
-      expect(
-        document.body.querySelector('[data-slot="separator"]'),
-      ).not.toBeNull();
     });
   });
 });

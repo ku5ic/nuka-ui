@@ -19,7 +19,6 @@ import {
 } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import * as React from "react";
 import type * as FloatingUI from "@floating-ui/react";
 
 vi.mock("@floating-ui/react", async () => {
@@ -265,6 +264,15 @@ function assertSlot(root: ParentNode, slot: string) {
   expect(el, `expected data-slot="${slot}"`).not.toBeNull();
 }
 
+function assertSlotOn(el: Element, slot: string) {
+  expect(el.getAttribute("data-slot")).toBe(slot);
+}
+
+function assertSlotExactly(root: ParentNode, slot: string, count: number) {
+  const n = root.querySelectorAll(`[data-slot="${slot}"]`).length;
+  expect(n, `expected ${String(count)} × data-slot="${slot}"`).toBe(count);
+}
+
 function assertSlotCount(root: ParentNode, slot: string, min: number) {
   const n = root.querySelectorAll(`[data-slot="${slot}"]`).length;
   expect(
@@ -290,13 +298,13 @@ describe("data-slot contract (ADR 5)", () => {
         </Dialog>,
       );
 
-      assertSlot(document.body, "trigger");
+      assertSlotOn(screen.getByRole("button", { name: "Open" }), "trigger");
       await user.click(screen.getByRole("button", { name: "Open" }));
       assertSlot(document.body, "overlay");
-      assertSlot(document.body, "content");
-      assertSlot(document.body, "title");
-      assertSlot(document.body, "description");
-      assertSlot(document.body, "close");
+      assertSlotOn(screen.getByRole("dialog"), "content");
+      assertSlotOn(screen.getByRole("heading", { name: "Title" }), "title");
+      assertSlotOn(screen.getByText("Desc"), "description");
+      assertSlotOn(screen.getByRole("button", { name: "Cancel" }), "close");
     });
   });
 
@@ -316,13 +324,13 @@ describe("data-slot contract (ADR 5)", () => {
         </Sheet>,
       );
 
-      assertSlot(document.body, "trigger");
+      assertSlotOn(screen.getByRole("button", { name: "Open" }), "trigger");
       await user.click(screen.getByRole("button", { name: "Open" }));
       assertSlot(document.body, "overlay");
-      assertSlot(document.body, "content");
-      assertSlot(document.body, "title");
-      assertSlot(document.body, "description");
-      assertSlot(document.body, "close");
+      assertSlotOn(screen.getByRole("dialog"), "content");
+      assertSlotOn(screen.getByRole("heading", { name: "Title" }), "title");
+      assertSlotOn(screen.getByText("Desc"), "description");
+      assertSlotOn(screen.getByRole("button", { name: "Cancel" }), "close");
     });
   });
 
@@ -336,9 +344,9 @@ describe("data-slot contract (ADR 5)", () => {
         </Tooltip>,
       );
 
-      assertSlot(document.body, "trigger");
+      assertSlotOn(screen.getByRole("button", { name: "Hover" }), "trigger");
       await user.hover(screen.getByRole("button", { name: "Hover" }));
-      assertSlot(document.body, "content");
+      assertSlotOn(screen.getByRole("tooltip"), "content");
     });
   });
 
@@ -352,9 +360,9 @@ describe("data-slot contract (ADR 5)", () => {
         </Popover>,
       );
 
-      assertSlot(document.body, "trigger");
+      assertSlotOn(screen.getByRole("button", { name: "Open" }), "trigger");
       await user.click(screen.getByRole("button", { name: "Open" }));
-      assertSlot(document.body, "content");
+      assertSlotOn(screen.getByRole("dialog"), "content");
     });
   });
 
@@ -376,14 +384,14 @@ describe("data-slot contract (ADR 5)", () => {
         </DropdownMenu>,
       );
 
-      assertSlot(document.body, "trigger");
+      assertSlotOn(screen.getByRole("button", { name: "Open" }), "trigger");
       await user.click(screen.getByRole("button", { name: "Open" }));
       assertSlot(document.body, "content");
       assertSlot(document.body, "item");
       assertSlot(document.body, "checkbox-item");
       assertSlot(document.body, "radio-item");
       assertSlotCount(document.body, "item-indicator", 2);
-      assertSlot(document.body, "group");
+      assertSlotOn(screen.getByRole("group"), "group");
       assertSlot(document.body, "label");
       assertSlot(document.body, "separator");
     });
@@ -406,7 +414,7 @@ describe("data-slot contract (ADR 5)", () => {
         </ContextMenu>,
       );
 
-      assertSlot(document.body, "trigger");
+      assertSlotOn(screen.getByText("Right-click"), "trigger");
       fireEvent.contextMenu(screen.getByText("Right-click"), {
         clientX: 10,
         clientY: 10,
@@ -416,7 +424,7 @@ describe("data-slot contract (ADR 5)", () => {
       assertSlot(document.body, "checkbox-item");
       assertSlot(document.body, "radio-item");
       assertSlotCount(document.body, "item-indicator", 2);
-      assertSlot(document.body, "group");
+      assertSlotOn(screen.getByRole("group"), "group");
       assertSlot(document.body, "label");
       assertSlot(document.body, "separator");
     });
@@ -441,8 +449,8 @@ describe("data-slot contract (ADR 5)", () => {
         </Menubar>,
       );
 
-      assertSlot(document.body, "root");
-      assertSlot(document.body, "trigger");
+      assertSlotOn(screen.getByRole("menubar"), "root");
+      assertSlotOn(screen.getByRole("menuitem", { name: "File" }), "trigger");
       await user.click(screen.getByRole("menuitem", { name: "File" }));
       assertSlot(document.body, "content");
       assertSlot(document.body, "item");
@@ -469,7 +477,7 @@ describe("data-slot contract (ADR 5)", () => {
       );
 
       assertSlot(container, "root");
-      assertSlot(container, "trigger");
+      assertSlotOn(screen.getByRole("combobox"), "trigger");
       await user.click(screen.getByRole("combobox"));
       // The listbox renders in a portal on document.body.
       assertSlot(document.body, "content");
@@ -496,11 +504,11 @@ describe("data-slot contract (ADR 5)", () => {
         </Combobox>,
       );
 
-      assertSlot(document.body, "trigger");
+      assertSlotOn(screen.getByRole("button"), "trigger");
       await user.click(screen.getByRole("button"));
       assertSlot(document.body, "content");
       assertSlot(document.body, "input-wrapper");
-      assertSlot(document.body, "input");
+      assertSlotOn(screen.getByRole("combobox"), "input");
       assertSlot(document.body, "listbox");
       assertSlot(document.body, "item");
       assertSlot(document.body, "group");
@@ -555,8 +563,8 @@ describe("data-slot contract (ADR 5)", () => {
       assertSlot(document.body, "input");
       assertSlot(document.body, "list");
       assertSlot(document.body, "item");
-      assertSlot(document.body, "group");
-      assertSlot(document.body, "group-heading");
+      assertSlotExactly(document.body, "group", 1);
+      assertSlotExactly(document.body, "group-heading", 1);
       assertSlot(document.body, "shortcut");
     });
 
@@ -648,8 +656,8 @@ describe("data-slot contract (ADR 5)", () => {
       );
 
       assertSlot(container, "root");
-      assertSlot(container, "trigger");
-      assertSlot(container, "content");
+      assertSlotOn(screen.getByRole("button", { name: "Toggle" }), "trigger");
+      assertSlotOn(screen.getByRole("region"), "content");
       assertSlot(container, "content-inner");
     });
   });
@@ -660,15 +668,19 @@ describe("data-slot contract (ADR 5)", () => {
         <Tabs defaultValue="t1">
           <TabsList>
             <TabsTrigger value="t1">Tab 1</TabsTrigger>
+            <TabsTrigger value="t2">Tab 2</TabsTrigger>
           </TabsList>
-          <TabsContent value="t1">Panel</TabsContent>
+          <TabsContent value="t1">Panel 1</TabsContent>
+          <TabsContent value="t2">Panel 2</TabsContent>
         </Tabs>,
       );
 
       assertSlot(container, "root");
-      assertSlot(container, "list");
-      assertSlot(container, "trigger");
-      assertSlot(container, "content");
+      assertSlotOn(screen.getByRole("tablist"), "list");
+      for (const tab of screen.getAllByRole("tab")) {
+        assertSlotOn(tab, "trigger");
+      }
+      assertSlotExactly(container, "content", 2);
     });
   });
 
@@ -687,7 +699,7 @@ describe("data-slot contract (ADR 5)", () => {
       );
 
       assertSlot(container, "root");
-      assertSlot(container, "item");
+      assertSlotExactly(container, "item", 2);
       assertSlot(container, "item-marker-wrapper");
       assertSlot(container, "item-marker");
       assertSlot(container, "item-connector");
@@ -720,12 +732,12 @@ describe("data-slot contract (ADR 5)", () => {
 
       assertSlot(container, "root");
       assertSlot(container, "list");
-      assertSlot(container, "separator");
-      assertSlot(container, "item");
-      assertSlot(container, "indicator");
-      assertSlot(container, "title");
+      assertSlotExactly(container, "separator", 1);
+      assertSlotExactly(container, "item", 2);
+      assertSlotExactly(container, "indicator", 2);
+      assertSlotExactly(container, "title", 2);
       assertSlot(container, "description");
-      assertSlot(container, "content");
+      assertSlotExactly(container, "content", 2);
     });
   });
 
@@ -751,10 +763,10 @@ describe("data-slot contract (ADR 5)", () => {
 
       assertSlot(container, "root");
       assertSlot(container, "list");
-      assertSlot(container, "item");
+      assertSlotExactly(container, "item", 3);
       assertSlot(container, "link");
       assertSlot(container, "page");
-      assertSlot(container, "separator");
+      assertSlotExactly(container, "separator", 2);
       assertSlot(container, "ellipsis");
     });
   });
@@ -782,7 +794,7 @@ describe("data-slot contract (ADR 5)", () => {
 
       assertSlot(container, "root");
       assertSlot(container, "list");
-      assertSlot(container, "item");
+      assertSlotExactly(container, "item", 4);
       assertSlot(container, "link");
       assertSlot(container, "previous");
       assertSlot(container, "next");
@@ -871,7 +883,7 @@ describe("data-slot contract (ADR 5)", () => {
       assertSlot(container, "table");
       assertSlot(container, "caption");
       assertSlot(container, "header");
-      assertSlot(container, "head-cell");
+      assertSlotExactly(container, "head-cell", 1);
       assertSlot(container, "body");
       assertSlot(container, "row");
       assertSlot(container, "cell");
@@ -884,13 +896,14 @@ describe("data-slot contract (ADR 5)", () => {
       const { container } = render(
         <RadioGroup name="color" onChange={() => undefined}>
           <Radio value="a">A</Radio>
+          <Radio value="b">B</Radio>
         </RadioGroup>,
       );
       assertSlot(container, "root");
-      assertSlot(container, "item");
-      assertSlot(container, "item-input");
-      assertSlot(container, "item-indicator");
-      assertSlot(container, "item-label");
+      assertSlotExactly(container, "item", 2);
+      assertSlotExactly(container, "item-input", 2);
+      assertSlotExactly(container, "item-indicator", 2);
+      assertSlotExactly(container, "item-label", 2);
     });
   });
 
@@ -919,8 +932,16 @@ describe("data-slot contract (ADR 5)", () => {
       assertSlot(container, "root");
       assertSlot(container, "input");
       assertSlot(container, "track");
-      assertSlot(container, "fill");
-      assertSlot(container, "thumb");
+      expect(
+        container
+          .querySelector('[data-slot="fill"]')
+          ?.getAttribute("data-testid"),
+      ).toBe("slider-fill");
+      expect(
+        container
+          .querySelector('[data-slot="thumb"]')
+          ?.getAttribute("data-testid"),
+      ).toBe("slider-thumb");
       assertSlot(container, "value");
     });
   });
@@ -929,7 +950,11 @@ describe("data-slot contract (ADR 5)", () => {
     it("emits root, zone, input", () => {
       const { container } = render(<FileInput />);
       assertSlot(container, "root");
-      assertSlot(container, "zone");
+      expect(
+        container
+          .querySelector('[data-slot="zone"]')
+          ?.getAttribute("data-testid"),
+      ).toBe("file-input-zone");
       assertSlot(container, "input");
     });
 

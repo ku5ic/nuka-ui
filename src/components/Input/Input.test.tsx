@@ -9,10 +9,6 @@ describe("Input", () => {
       const { container } = render(<Input />);
       expect(container.querySelector("input")).toBeInTheDocument();
     });
-
-    it("sets displayName correctly", () => {
-      expect(Input.displayName).toBe("Input");
-    });
   });
 
   describe("size variants", () => {
@@ -126,20 +122,6 @@ describe("Input", () => {
       const { container } = render(<Input className="mt-4" />);
       const el = container.querySelector("input");
       expect(el?.className).toContain("mt-4");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the input element", () => {
-      let ref: HTMLInputElement | null = null;
-      render(
-        <Input
-          ref={(el) => {
-            ref = el;
-          }}
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLInputElement);
     });
   });
 

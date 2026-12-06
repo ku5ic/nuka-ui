@@ -13,10 +13,6 @@ describe("ScrollArea", () => {
       render(<ScrollArea>Hello</ScrollArea>);
       expect(screen.getByText("Hello")).toBeInTheDocument();
     });
-
-    it("sets displayName", () => {
-      expect(ScrollArea.displayName).toBe("ScrollArea");
-    });
   });
 
   describe("orientation", () => {
@@ -115,22 +111,6 @@ describe("ScrollArea", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to the div element", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <ScrollArea
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Content
-        </ScrollArea>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-  });
-
   describe("native attributes", () => {
     it("forwards native HTML attributes", () => {
       render(
@@ -142,13 +122,6 @@ describe("ScrollArea", () => {
         "aria-label",
         "Scrollable content",
       );
-    });
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot='root' on the wrapper", () => {
-      const { container } = render(<ScrollArea>Content</ScrollArea>);
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
     });
   });
 });

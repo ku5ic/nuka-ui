@@ -11,10 +11,6 @@ describe("SkipLink", () => {
       ).toBeInTheDocument();
     });
 
-    it("sets displayName correctly", () => {
-      expect(SkipLink.displayName).toBe("SkipLink");
-    });
-
     it("renders default children text", () => {
       render(<SkipLink />);
       expect(screen.getByText("Skip to main content")).toBeInTheDocument();
@@ -71,27 +67,6 @@ describe("SkipLink", () => {
       const cls = screen.getByTestId("skip").className;
       expect(cls).toContain("custom-skip");
       expect(cls).toContain("sr-only");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the anchor element", () => {
-      let ref: HTMLAnchorElement | null = null;
-      render(
-        <SkipLink
-          ref={(el) => {
-            ref = el;
-          }}
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLAnchorElement);
-    });
-  });
-
-  describe("native attributes", () => {
-    it("forwards data attributes", () => {
-      render(<SkipLink data-testid="my-skip" />);
-      expect(screen.getByTestId("my-skip")).toBeInTheDocument();
     });
   });
 });

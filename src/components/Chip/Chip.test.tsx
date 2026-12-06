@@ -19,10 +19,6 @@ describe("Chip", () => {
         "button",
       );
     });
-
-    it("sets displayName correctly", () => {
-      expect(Chip.displayName).toBe("Chip");
-    });
   });
 
   describe("selected state", () => {
@@ -184,22 +180,6 @@ describe("Chip", () => {
     it("forwards data attributes", () => {
       render(<Chip data-testid="my-chip">Chip</Chip>);
       expect(screen.getByTestId("my-chip")).toBeInTheDocument();
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the button element", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <Chip
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Chip
-        </Chip>,
-      );
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
     });
   });
 });

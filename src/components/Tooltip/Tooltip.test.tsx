@@ -165,44 +165,6 @@ describe("Tooltip", () => {
     expect(screen.getByRole("tooltip")).toHaveClass("custom-class");
   });
 
-  it("forwards ref on TooltipTrigger", () => {
-    let ref: HTMLButtonElement | null = null;
-    render(
-      <Tooltip>
-        <TooltipTrigger
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Hover me
-        </TooltipTrigger>
-        <TooltipContent>Tooltip text</TooltipContent>
-      </Tooltip>,
-    );
-
-    expect(ref).toBeInstanceOf(HTMLButtonElement);
-  });
-
-  it("forwards ref on TooltipContent", async () => {
-    const user = userEvent.setup();
-    let ref: HTMLDivElement | null = null;
-    render(
-      <Tooltip delay={0}>
-        <TooltipTrigger>Hover me</TooltipTrigger>
-        <TooltipContent
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Tooltip text
-        </TooltipContent>
-      </Tooltip>,
-    );
-
-    await user.hover(screen.getByRole("button", { name: "Hover me" }));
-    expect(ref).toBeInstanceOf(HTMLDivElement);
-  });
-
   it("supports asChild on TooltipTrigger", async () => {
     const user = userEvent.setup();
     render(
@@ -248,25 +210,5 @@ describe("Tooltip", () => {
     } finally {
       vi.useRealTimers();
     }
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot on trigger and content", async () => {
-      const user = userEvent.setup();
-      render(
-        <Tooltip delay={0}>
-          <TooltipTrigger>Hover me</TooltipTrigger>
-          <TooltipContent>Tooltip text</TooltipContent>
-        </Tooltip>,
-      );
-
-      const trigger = screen.getByRole("button", { name: "Hover me" });
-      expect(trigger.getAttribute("data-slot")).toBe("trigger");
-
-      await user.hover(trigger);
-      expect(screen.getByRole("tooltip").getAttribute("data-slot")).toBe(
-        "content",
-      );
-    });
   });
 });

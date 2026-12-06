@@ -14,10 +14,6 @@ describe("Stack", () => {
       render(<Stack>Hello</Stack>);
       expect(screen.getByText("Hello")).toBeInTheDocument();
     });
-
-    it("sets displayName correctly", () => {
-      expect(Stack.displayName).toBe("Stack");
-    });
   });
 
   describe("base class", () => {
@@ -162,87 +158,51 @@ describe("Stack", () => {
       render(<Stack aria-label="Navigation stack">Content</Stack>);
       expect(screen.getByLabelText("Navigation stack")).toBeInTheDocument();
     });
-
-    it("forwards data attributes", () => {
-      render(<Stack data-testid="my-stack">Content</Stack>);
-      expect(screen.getByTestId("my-stack")).toBeInTheDocument();
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the div element", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Stack
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Content
-        </Stack>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
   });
 
   describe("asChild", () => {
-    it("renders as child element when asChild is true", () => {
-      render(
-        <Stack asChild>
-          <nav data-testid="nav">Links</nav>
-        </Stack>,
-      );
-      const el = screen.getByTestId("nav");
-      expect(el.tagName).toBe("NAV");
-    });
-
-    it("merges layout classes onto child element", () => {
-      render(
-        <Stack asChild direction="row" gap="md">
-          <nav data-testid="nav">Links</nav>
-        </Stack>,
-      );
-      const cls = screen.getByTestId("nav").className;
-      expect(cls).toContain("flex");
-      expect(cls).toContain("flex-row");
-      expect(cls).toContain("gap-(--space-4)");
+    it.each([
+      [
+        "renders the child element",
+        () => (
+          <Stack asChild>
+            <nav data-testid="el">Links</nav>
+          </Stack>
+        ),
+        "NAV",
+        [],
+      ],
+      [
+        "merges layout classes onto the child element",
+        () => (
+          <Stack asChild direction="row" gap="md">
+            <nav data-testid="el">Links</nav>
+          </Stack>
+        ),
+        "NAV",
+        ["flex", "flex-row", "gap-(--space-4)"],
+      ],
+    ] as const)("%s", (_label, ui, tag, classes) => {
+      render(ui());
+      const el = screen.getByTestId("el");
+      expect(el.tagName).toBe(tag);
+      for (const c of classes) {
+        expect(el.className).toContain(c);
+      }
     });
   });
 
   describe("as", () => {
-    it("renders a section when as='section'", () => {
+    it.each([
+      ["section", "SECTION"],
+      ["nav", "NAV"],
+    ] as const)("as='%s' renders a %s element", (as, tag) => {
       render(
-        <Stack as="section" data-testid="stack">
+        <Stack as={as} data-testid="stack">
           Content
         </Stack>,
       );
-      expect(screen.getByTestId("stack").tagName).toBe("SECTION");
-    });
-
-    it("renders a nav when as='nav'", () => {
-      render(
-        <Stack as="nav" aria-label="Primary" data-testid="stack">
-          Content
-        </Stack>,
-      );
-      expect(screen.getByTestId("stack").tagName).toBe("NAV");
-    });
-
-    it("forwards ref when as is a non-div element", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Stack
-          as="section"
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Content
-        </Stack>,
-      );
-      expect(ref).toBeInstanceOf(HTMLElement);
-      const typed = ref as HTMLElement | null;
-      expect(typed?.tagName).toBe("SECTION");
+      expect(screen.getByTestId("stack").tagName).toBe(tag);
     });
 
     it("asChild overrides as (renders child element, not as value)", () => {

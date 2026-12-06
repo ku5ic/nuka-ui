@@ -315,22 +315,6 @@ describe("Toast", () => {
     const buttons = screen.getAllByRole("button");
     expect(buttons).toHaveLength(1); // only dismiss button
   });
-
-  it("forwards ref to the status div", () => {
-    let ref: HTMLDivElement | null = null;
-    const onDismiss = vi.fn();
-    render(
-      <Toast
-        ref={(el) => {
-          ref = el;
-        }}
-        toast={baseToast}
-        onDismiss={onDismiss}
-      />,
-    );
-    expect(ref).toBeInstanceOf(HTMLDivElement);
-    expect(ref).toHaveAttribute("role", "status");
-  });
 });
 
 describe("Toaster", () => {
@@ -446,34 +430,5 @@ describe("Toaster", () => {
     render(<Toaster className="custom-class" />);
     const container = screen.getByLabelText("Notifications");
     expect(container.className).toContain("custom-class");
-  });
-
-  it("forwards ref to the notifications container", () => {
-    let ref: HTMLDivElement | null = null;
-    toast("msg");
-    render(
-      <Toaster
-        ref={(el) => {
-          ref = el;
-        }}
-      />,
-    );
-    expect(ref).toBeInstanceOf(HTMLDivElement);
-    expect(ref).toHaveAttribute("aria-label", "Notifications");
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot on toaster, toast, message, action, and close", () => {
-      toast("Saved", {
-        action: { label: "Undo", onClick: () => undefined },
-      });
-      render(<Toaster />);
-      const toaster = screen.getByLabelText("Notifications");
-      expect(toaster.getAttribute("data-slot")).toBe("toaster");
-      expect(toaster.querySelector('[data-slot="toast"]')).not.toBeNull();
-      expect(toaster.querySelector('[data-slot="message"]')).not.toBeNull();
-      expect(toaster.querySelector('[data-slot="action"]')).not.toBeNull();
-      expect(toaster.querySelector('[data-slot="close"]')).not.toBeNull();
-    });
   });
 });

@@ -15,10 +15,6 @@ describe("Heading", () => {
       render(<Heading>Page Title</Heading>);
       expect(screen.getByText("Page Title")).toBeInTheDocument();
     });
-
-    it("sets displayName correctly", () => {
-      expect(Heading.displayName).toBe("Heading");
-    });
   });
 
   describe("as prop", () => {
@@ -73,25 +69,11 @@ describe("Heading", () => {
       ).toContain("text-[length:var(--font-size-3xl)]");
     });
 
-    it("applies xl size classes", () => {
-      render(<Heading size="xl">XL</Heading>);
-      expect(screen.getByRole("heading", { name: "XL" }).className).toContain(
-        "text-[length:var(--font-size-xl)]",
-      );
-    });
-
-    it("applies 2xl size classes", () => {
-      render(<Heading size="2xl">2XL</Heading>);
-      expect(screen.getByRole("heading", { name: "2XL" }).className).toContain(
-        "text-[length:var(--font-size-2xl)]",
-      );
-    });
-
-    it("applies 4xl size classes", () => {
-      render(<Heading size="4xl">4XL</Heading>);
-      expect(screen.getByRole("heading", { name: "4XL" }).className).toContain(
-        "text-[length:var(--font-size-4xl)]",
-      );
+    it.each(["xl", "2xl"] as const)("applies %s size classes", (size) => {
+      render(<Heading size={size}>Label</Heading>);
+      expect(
+        screen.getByRole("heading", { name: "Label" }).className,
+      ).toContain(`text-[length:var(--font-size-${size})]`);
     });
 
     it("pairs xl/2xl/3xl with snug line-height", () => {
@@ -136,60 +118,20 @@ describe("Heading", () => {
       );
     });
 
-    it("applies regular weight", () => {
-      render(<Heading weight="regular">Regular</Heading>);
+    it.each([
+      "thin",
+      "extralight",
+      "light",
+      "regular",
+      "medium",
+      "semibold",
+      "extrabold",
+      "black",
+    ] as const)("applies %s weight", (weight) => {
+      render(<Heading weight={weight}>Label</Heading>);
       expect(
-        screen.getByRole("heading", { name: "Regular" }).className,
-      ).toContain("font-[number:var(--font-weight-regular)]");
-    });
-
-    it("applies medium weight", () => {
-      render(<Heading weight="medium">Medium</Heading>);
-      expect(
-        screen.getByRole("heading", { name: "Medium" }).className,
-      ).toContain("font-[number:var(--font-weight-medium)]");
-    });
-
-    it("applies semibold weight", () => {
-      render(<Heading weight="semibold">Semibold</Heading>);
-      expect(
-        screen.getByRole("heading", { name: "Semibold" }).className,
-      ).toContain("font-[number:var(--font-weight-semibold)]");
-    });
-
-    it("applies thin weight", () => {
-      render(<Heading weight="thin">Thin</Heading>);
-      expect(screen.getByRole("heading", { name: "Thin" }).className).toContain(
-        "font-[number:var(--font-weight-thin)]",
-      );
-    });
-
-    it("applies extralight weight", () => {
-      render(<Heading weight="extralight">Extralight</Heading>);
-      expect(
-        screen.getByRole("heading", { name: "Extralight" }).className,
-      ).toContain("font-[number:var(--font-weight-extralight)]");
-    });
-
-    it("applies light weight", () => {
-      render(<Heading weight="light">Light</Heading>);
-      expect(
-        screen.getByRole("heading", { name: "Light" }).className,
-      ).toContain("font-[number:var(--font-weight-light)]");
-    });
-
-    it("applies extrabold weight", () => {
-      render(<Heading weight="extrabold">Extrabold</Heading>);
-      expect(
-        screen.getByRole("heading", { name: "Extrabold" }).className,
-      ).toContain("font-[number:var(--font-weight-extrabold)]");
-    });
-
-    it("applies black weight", () => {
-      render(<Heading weight="black">Black</Heading>);
-      expect(
-        screen.getByRole("heading", { name: "Black" }).className,
-      ).toContain("font-[number:var(--font-weight-black)]");
+        screen.getByRole("heading", { name: "Label" }).className,
+      ).toContain(`font-[number:var(--font-weight-${weight})]`);
     });
 
     // Regression: ensure a non-bold weight doesn't leave the bold class in
@@ -278,39 +220,6 @@ describe("Heading", () => {
     it("forwards data attributes", () => {
       render(<Heading data-testid="my-heading">Heading</Heading>);
       expect(screen.getByTestId("my-heading")).toBeInTheDocument();
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the rendered element", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Heading
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Heading
-        </Heading>,
-      );
-      expect(ref).toBeInstanceOf(HTMLHeadingElement);
-    });
-
-    it("forwards ref when using as prop", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Heading
-          ref={(el) => {
-            ref = el;
-          }}
-          as="h4"
-        >
-          H4
-        </Heading>,
-      );
-      expect(ref).toBeInstanceOf(HTMLHeadingElement);
-      const typed = ref as HTMLElement | null;
-      expect(typed?.tagName).toBe("H4");
     });
   });
 });

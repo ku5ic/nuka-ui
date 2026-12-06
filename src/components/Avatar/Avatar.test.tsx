@@ -77,10 +77,6 @@ describe("Avatar", () => {
       const el = screen.getByTestId("avatar");
       expect(el.textContent).toContain("JS");
     });
-
-    it("sets displayName correctly", () => {
-      expect(Avatar.displayName).toBe("Avatar");
-    });
   });
 
   describe("image loading", () => {
@@ -267,26 +263,7 @@ describe("Avatar", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to root <span>", () => {
-      let ref: HTMLSpanElement | null = null;
-      render(
-        <Avatar
-          ref={(el) => {
-            ref = el;
-          }}
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLSpanElement);
-    });
-  });
-
   describe("native attribute forwarding", () => {
-    it("forwards data-testid", () => {
-      render(<Avatar data-testid="my-avatar" />);
-      expect(screen.getByTestId("my-avatar")).toBeInTheDocument();
-    });
-
     it("forwards id", () => {
       render(<Avatar id="user-avatar" data-testid="avatar" />);
       expect(screen.getByTestId("avatar")).toHaveAttribute("id", "user-avatar");

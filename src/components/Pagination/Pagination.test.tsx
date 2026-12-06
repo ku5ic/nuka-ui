@@ -286,69 +286,6 @@ describe("Pagination", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref on Pagination", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Pagination
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          <PaginationContent />
-        </Pagination>,
-      );
-      expect(ref).toBeInstanceOf(HTMLElement);
-    });
-
-    it("forwards ref on PaginationContent", () => {
-      let ref: HTMLUListElement | null = null;
-      render(
-        <Pagination>
-          <PaginationContent
-            ref={(el) => {
-              ref = el;
-            }}
-          />
-        </Pagination>,
-      );
-      expect(ref).toBeInstanceOf(HTMLUListElement);
-    });
-
-    it("forwards ref on PaginationLink", () => {
-      let ref: HTMLAnchorElement | null = null;
-      render(
-        <Pagination>
-          <PaginationContent>
-            <PaginationItem>
-              <PaginationLink
-                ref={(el) => {
-                  ref = el;
-                }}
-                href="/test"
-              >
-                1
-              </PaginationLink>
-            </PaginationItem>
-          </PaginationContent>
-        </Pagination>,
-      );
-      expect(ref).toBeInstanceOf(HTMLAnchorElement);
-    });
-  });
-
-  describe("displayName", () => {
-    it("sets displayName on all sub-components", () => {
-      expect(Pagination.displayName).toBe("Pagination");
-      expect(PaginationContent.displayName).toBe("PaginationContent");
-      expect(PaginationItem.displayName).toBe("PaginationItem");
-      expect(PaginationLink.displayName).toBe("PaginationLink");
-      expect(PaginationPrevious.displayName).toBe("PaginationPrevious");
-      expect(PaginationNext.displayName).toBe("PaginationNext");
-      expect(PaginationEllipsis.displayName).toBe("PaginationEllipsis");
-    });
-  });
-
   describe("className override", () => {
     it("merges className on Pagination", () => {
       render(
@@ -359,37 +296,6 @@ describe("Pagination", () => {
       expect(
         screen.getByRole("navigation", { name: "Pagination" }),
       ).toHaveClass("custom-pagination");
-    });
-  });
-
-  describe("data-slot attributes (ADR 5)", () => {
-    it("emits data-slot on every Pagination sub-component", () => {
-      const { container } = render(
-        <Pagination>
-          <PaginationContent>
-            <PaginationItem>
-              <PaginationPrevious href="/page/1" />
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationLink href="/page/1">1</PaginationLink>
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationEllipsis />
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationNext href="/page/3" />
-            </PaginationItem>
-          </PaginationContent>
-        </Pagination>,
-      );
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="list"]')).not.toBeNull();
-      expect(container.querySelectorAll('[data-slot="item"]').length).toBe(4);
-      expect(container.querySelector('[data-slot="link"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="previous"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="next"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="ellipsis"]')).not.toBeNull();
     });
   });
 });
