@@ -157,8 +157,6 @@ function NumberInput({
   return (
     <div
       role="group"
-      aria-label={ariaLabel}
-      aria-labelledby={ariaLabelledBy}
       className={cn("inline-flex items-stretch", className)}
       data-slot="root"
     >

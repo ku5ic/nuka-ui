@@ -8,9 +8,15 @@ describe("NumberInput", () => {
     it("renders a number input inside a group", () => {
       render(<NumberInput aria-label="Quantity" />);
       expect(
-        screen.getByRole("group", { name: "Quantity" }),
-      ).toBeInTheDocument();
-      expect(screen.getByRole("spinbutton")).toHaveAttribute("type", "number");
+        screen.getByRole("spinbutton", { name: "Quantity" }),
+      ).toHaveAttribute("type", "number");
+    });
+
+    it("names the input only, so the name is read once", () => {
+      render(<NumberInput aria-label="Quantity" />);
+      const group = screen.getByRole("group");
+      expect(group).not.toHaveAttribute("aria-label");
+      expect(group).not.toHaveAttribute("aria-labelledby");
     });
 
     it("renders increment and decrement buttons", () => {
@@ -220,9 +226,7 @@ describe("NumberInput", () => {
   describe("className override", () => {
     it("merges consumer className onto the group wrapper", () => {
       render(<NumberInput className="mt-4" aria-label="Qty" />);
-      expect(screen.getByRole("group", { name: "Qty" }).className).toContain(
-        "mt-4",
-      );
+      expect(screen.getByRole("group").className).toContain("mt-4");
     });
   });
 

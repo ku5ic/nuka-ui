@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Switch } from "@nuka/components/Switch/Switch";
 import { FormField } from "@nuka/components/FormField";
+import { Label } from "@nuka/components/Label";
 
 function noop() {
   /* empty */
@@ -172,6 +173,18 @@ describe("Switch", () => {
   });
 
   describe("FormField integration", () => {
+    it("keeps the FormField label in the name when it has children", () => {
+      render(
+        <FormField id="alerts">
+          <Label>Notifications</Label>
+          <Switch>Email</Switch>
+        </FormField>,
+      );
+      expect(
+        screen.getByRole("switch", { name: "Notifications Email" }),
+      ).toBeInTheDocument();
+    });
+
     it("applies aria-describedby from FormFieldContext", () => {
       render(
         <FormField id="dark-mode" hint="Enables dark theme">

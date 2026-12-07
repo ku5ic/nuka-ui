@@ -2,6 +2,7 @@
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { useFormFieldProps } from "@nuka/hooks/useFormFieldProps";
+import { useFormField } from "@nuka/context/formFieldContext";
 import { Text } from "@nuka/components/Text";
 import { useControllableState } from "@nuka/hooks/useControllableState";
 import {
@@ -51,10 +52,13 @@ function Switch({
     setChecked(!isChecked);
   };
 
+  const formCtx = useFormField();
   const labelId = React.useId();
+  // aria-labelledby outranks <label for>, so the FormField label joins it.
+  const ownLabel = formCtx.labelId ? `${formCtx.labelId} ${labelId}` : labelId;
   const labelledBy =
     children && props["aria-label"] == null
-      ? (props["aria-labelledby"] ?? labelId)
+      ? (props["aria-labelledby"] ?? ownLabel)
       : props["aria-labelledby"];
 
   // Translation distance per size: track width - thumb width - 2*border.

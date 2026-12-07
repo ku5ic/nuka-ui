@@ -132,6 +132,28 @@ describe("Stepper", () => {
   });
 
   describe("interactive steps", () => {
+    it("names indicator-only completed steps by their number", () => {
+      render(
+        <Stepper currentStep={2} onStepClick={vi.fn()}>
+          <StepperItem step={0}>
+            <StepperIndicator />
+          </StepperItem>
+          <StepperItem step={1}>
+            <StepperIndicator />
+          </StepperItem>
+          <StepperItem step={2}>
+            <StepperIndicator />
+          </StepperItem>
+        </Stepper>,
+      );
+      expect(
+        screen.getByRole("button", { name: "Step 1, completed" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Step 2, completed" }),
+      ).toBeInTheDocument();
+    });
+
     it("calls onStepClick when clicking a completed step", async () => {
       const user = userEvent.setup();
       const handleClick = vi.fn();

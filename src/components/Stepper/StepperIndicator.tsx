@@ -54,7 +54,7 @@ function StepperIndicator({ ref, className, ...props }: StepperIndicatorProps) {
               />
             </svg>
           </Icon>
-          <span className="sr-only">Completed</span>
+          <span className="sr-only">Step {step + 1}, completed</span>
         </>
       ) : state === "error" ? (
         <>
@@ -72,7 +72,7 @@ function StepperIndicator({ ref, className, ...props }: StepperIndicatorProps) {
               />
             </svg>
           </Icon>
-          <span className="sr-only">Error</span>
+          <span className="sr-only">Step {step + 1}, error</span>
         </>
       ) : (
         <Text as="span">{step + 1}</Text>
