@@ -3,6 +3,7 @@ import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { composeRefs } from "@nuka/utils/Slot";
 import { Portal } from "@nuka/utils/Portal";
+import { PortalContainerContext } from "@nuka/context/portalContainerContext";
 import { DismissButton } from "@nuka/utils/DismissButton";
 import { useFocusTrap } from "@nuka/hooks/useFocusTrap";
 import { useScrollLock } from "@nuka/hooks/useScrollLock";
@@ -52,7 +53,8 @@ function DialogContent({
 }: DialogContentProps) {
   const ctx = useDialogContext();
   const panelRef = React.useRef<HTMLDivElement>(null);
-  const composedRef = composeRefs(ref, panelRef);
+  const [panel, setPanel] = React.useState<HTMLDivElement | null>(null);
+  const composedRef = composeRefs(ref, panelRef, setPanel);
 
   useFocusTrap(panelRef, ctx.open);
   useScrollLock(ctx.open);
@@ -85,7 +87,9 @@ function DialogContent({
         data-state="open"
         className={cn(
           "fixed z-(--nuka-z-modal)",
-          "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2",
+          // Centred by margin, not a transform: a transform would clip the
+          // fixed overlays (Select, Popover) that portal into the panel.
+          "inset-0 m-auto h-fit",
           "w-full max-w-lg",
           "rounded-(--radius-xl) border border-(--nuka-border-base)",
           "bg-(--nuka-bg-base) shadow-(--nuka-shadow-modal)",
@@ -102,7 +106,9 @@ function DialogContent({
           label="Close dialog"
           className="absolute top-(--space-4) right-(--space-4) text-(--nuka-text-muted)"
         />
-        {children}
+        <PortalContainerContext value={panel}>
+          {children}
+        </PortalContainerContext>
       </div>
     </Portal>
   );

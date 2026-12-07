@@ -682,6 +682,8 @@ export const InDialog: Story = {
       box.top + box.height / 2,
     );
     await expect(option.contains(topmost)).toBe(true);
+    // It stays inside the dialog's aria-modal subtree for assistive tech.
+    await expect(dialog).toContainElement(screen.getByRole("listbox"));
   },
 };
 

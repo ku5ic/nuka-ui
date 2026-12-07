@@ -3,6 +3,7 @@ import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { composeRefs } from "@nuka/utils/Slot";
 import { Portal } from "@nuka/utils/Portal";
+import { PortalContainerContext } from "@nuka/context/portalContainerContext";
 import { DismissButton } from "@nuka/utils/DismissButton";
 import { useFocusTrap } from "@nuka/hooks/useFocusTrap";
 import { useScrollLock } from "@nuka/hooks/useScrollLock";
@@ -44,11 +45,11 @@ export type SheetCloseProps = ModalCloseProps;
 
 const sideClasses: Record<SheetSide, string> = {
   right:
-    "inset-y-0 right-0 h-full w-3/4 max-w-sm translate-x-full data-[state=open]:translate-x-0 border-l",
-  left: "inset-y-0 left-0 h-full w-3/4 max-w-sm -translate-x-full data-[state=open]:translate-x-0 border-r",
-  top: "inset-x-0 top-0 w-full -translate-y-full data-[state=open]:translate-y-0 border-b",
+    "inset-y-0 right-0 h-full w-3/4 max-w-sm translate-x-full data-[state=open]:translate-none border-l",
+  left: "inset-y-0 left-0 h-full w-3/4 max-w-sm -translate-x-full data-[state=open]:translate-none border-r",
+  top: "inset-x-0 top-0 w-full -translate-y-full data-[state=open]:translate-none border-b",
   bottom:
-    "inset-x-0 bottom-0 w-full translate-y-full data-[state=open]:translate-y-0 border-t",
+    "inset-x-0 bottom-0 w-full translate-y-full data-[state=open]:translate-none border-t",
 };
 
 export interface SheetContentProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -65,7 +66,8 @@ function SheetContent({
 }: SheetContentProps) {
   const ctx = useSheetContext();
   const panelRef = React.useRef<HTMLDivElement>(null);
-  const composedRef = composeRefs(ref, panelRef);
+  const [panel, setPanel] = React.useState<HTMLDivElement | null>(null);
+  const composedRef = composeRefs(ref, panelRef, setPanel);
 
   useFocusTrap(panelRef, ctx.open);
   useScrollLock(ctx.open);
@@ -115,7 +117,9 @@ function SheetContent({
           label="Close sheet"
           className="absolute top-(--space-4) right-(--space-4) text-(--nuka-text-muted)"
         />
-        {children}
+        <PortalContainerContext value={panel}>
+          {children}
+        </PortalContainerContext>
       </div>
     </Portal>
   );

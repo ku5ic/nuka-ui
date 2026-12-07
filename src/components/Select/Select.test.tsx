@@ -1,3 +1,4 @@
+import type * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -7,6 +8,8 @@ import { SelectContent } from "@nuka/components/Select/SelectContent";
 import { SelectItem } from "@nuka/components/Select/SelectItem";
 import { FormField } from "@nuka/components/FormField";
 import { Label } from "@nuka/components/Label";
+import { Dialog, DialogContent, DialogTitle } from "@nuka/components/Dialog";
+import { Sheet, SheetContent, SheetTitle } from "@nuka/components/Sheet";
 
 function renderSelect(
   props: {
@@ -544,6 +547,50 @@ describe("Select content portal", () => {
     const listbox = screen.getByRole("listbox");
     expect(screen.getByTestId("clip")).not.toContainElement(listbox);
   });
+
+  it.each([
+    [
+      "Dialog",
+      (select: React.ReactNode) => (
+        <Dialog defaultOpen>
+          <DialogContent>
+            <DialogTitle>Edit</DialogTitle>
+            {select}
+          </DialogContent>
+        </Dialog>
+      ),
+    ],
+    [
+      "Sheet",
+      (select: React.ReactNode) => (
+        <Sheet defaultOpen>
+          <SheetContent>
+            <SheetTitle>Edit</SheetTitle>
+            {select}
+          </SheetContent>
+        </Sheet>
+      ),
+    ],
+  ])(
+    "keeps the listbox inside an open %s's aria-modal subtree",
+    async (_name, wrap) => {
+      const user = userEvent.setup();
+      render(
+        wrap(
+          <Select>
+            <SelectTrigger placeholder="Choose" />
+            <SelectContent>
+              <SelectItem value="a">Option A</SelectItem>
+            </SelectContent>
+          </Select>,
+        ),
+      );
+      await user.click(screen.getByRole("combobox"));
+      expect(screen.getByRole("dialog")).toContainElement(
+        screen.getByRole("listbox"),
+      );
+    },
+  );
 
   it("stacks the listbox on the popover layer, above modals", async () => {
     const user = userEvent.setup();
