@@ -4,6 +4,7 @@ import { cn } from "@nuka/utils/cn";
 import { DismissButton } from "@nuka/utils/DismissButton";
 import { Button } from "@nuka/components/Button";
 import { Text } from "@nuka/components/Text";
+import { toastStore } from "@nuka/components/Toast/toastStore";
 import type { ToastItem } from "@nuka/components/Toast/toastStore";
 import { toastVariants } from "@nuka/components/Toast/Toast.variants";
 
@@ -11,25 +12,17 @@ export interface ToastProps {
   ref?: React.Ref<HTMLDivElement> | undefined;
   toast: ToastItem;
   onDismiss: (id: string) => void;
-  /** Called when the pointer or focus enters the toast; Toaster pauses its auto-dismiss. */
-  onPause?: ((id: string) => void) | undefined;
-  /** Called when both pointer and focus have left the toast. */
-  onResume?: ((id: string) => void) | undefined;
 }
 
-function Toast({
-  ref,
-  toast: toastItem,
-  onDismiss,
-  onPause,
-  onResume,
-}: ToastProps) {
+function Toast({ ref, toast: toastItem, onDismiss }: ToastProps) {
   const hoveredRef = React.useRef(false);
   const focusedRef = React.useRef(false);
 
   const syncTimer = () => {
-    if (hoveredRef.current || focusedRef.current) onPause?.(toastItem.id);
-    else onResume?.(toastItem.id);
+    // Auto-dismiss waits while the pointer or focus is inside (WCAG 2.2.1).
+    if (hoveredRef.current || focusedRef.current)
+      toastStore.pause(toastItem.id);
+    else toastStore.resume(toastItem.id);
   };
 
   const isDanger = toastItem.intent === "danger";

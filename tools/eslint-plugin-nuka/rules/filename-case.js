@@ -10,7 +10,7 @@ module.exports = {
     schema: [],
     messages: {
       badCase:
-        "File name '{{name}}' must be PascalCase for a component or camelCase otherwise. See CLAUDE.md.",
+        "File name '{{name}}' must be PascalCase or camelCase, with no '-' or '_'. The rule can't tell a component from a module; CLAUDE.md says which to use.",
     },
   },
   create(context) {

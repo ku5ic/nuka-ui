@@ -57,13 +57,7 @@ function Toaster({ ref, position = "bottom-right", className }: ToasterProps) {
         )}
       >
         {visibleToasts.map((t) => (
-          <Toast
-            key={t.id}
-            toast={t}
-            onDismiss={toast.dismiss}
-            onPause={toastStore.pause}
-            onResume={toastStore.resume}
-          />
+          <Toast key={t.id} toast={t} onDismiss={toast.dismiss} />
         ))}
       </div>
     </Portal>

@@ -13,7 +13,7 @@ const config: StorybookConfig = {
     "@storybook/addon-a11y",
     "@storybook/addon-docs",
     "@storybook/addon-themes",
-    "@storybook/addon-vitest"
+    "@storybook/addon-vitest",
   ],
   framework: "@storybook/react-vite",
   async viteFinal(config) {
@@ -23,12 +23,22 @@ const config: StorybookConfig = {
       "@nuka": resolve(__dirname, "../src"),
     };
     // These write the library's dist/; under Storybook's resolution the .d.ts imports become pnpm store paths.
-    config.plugins = config.plugins
-      ?.flat(Infinity)
-      .filter(
-        (plugin) =>
-          !(plugin && "name" in plugin && LIB_BUILD_PLUGINS.has(plugin.name)),
+    const plugins = config.plugins?.flat(Infinity) ?? [];
+    const isLibBuildPlugin = (plugin: (typeof plugins)[number]) =>
+      Boolean(plugin && "name" in plugin && LIB_BUILD_PLUGINS.has(plugin.name));
+    const dropped = new Set(
+      plugins
+        .filter(isLibBuildPlugin)
+        .map((plugin) => plugin && "name" in plugin && plugin.name),
+    );
+    // Storybook's Vitest plugin passes a config without vite.config.ts, so none
+    // found is fine; one without the other means a plugin was renamed.
+    if (dropped.size > 0 && dropped.size < LIB_BUILD_PLUGINS.size) {
+      throw new Error(
+        `[storybook] expected to drop the ${[...LIB_BUILD_PLUGINS].join(" and ")} Vite plugins, found only ${[...dropped].join(", ")}; a renamed plugin would let Storybook rewrite dist/.`,
       );
+    }
+    config.plugins = plugins.filter((plugin) => !isLibBuildPlugin(plugin));
     return config;
   },
 };
