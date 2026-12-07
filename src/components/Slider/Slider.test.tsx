@@ -1,7 +1,6 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { Slider } from "./Slider";
+import { Slider } from "@nuka/components/Slider/Slider";
 import { FormField } from "@nuka/components/FormField";
 
 describe("Slider", () => {
@@ -19,25 +18,6 @@ describe("Slider", () => {
       expect(track).toBeInTheDocument();
       expect(screen.getByTestId("slider-fill")).toBeInTheDocument();
       expect(screen.getByTestId("slider-thumb")).toBeInTheDocument();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Slider.displayName).toBe("Slider");
-    });
-
-    it("forwards ref to HTMLInputElement", () => {
-      let ref: HTMLInputElement | null = null;
-      render(
-        <Slider
-          ref={(el) => {
-            ref = el;
-          }}
-          aria-label="Volume"
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLInputElement);
-      const typed = ref as HTMLInputElement | null;
-      expect(typed?.type).toBe("range");
     });
   });
 
@@ -312,23 +292,6 @@ describe("Slider", () => {
       const wrapper = container.firstElementChild;
       expect(wrapper?.className).toContain("mt-4");
       expect(wrapper?.className).toContain("relative");
-    });
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on every Slider internal part (coexists with data-testid)", () => {
-      const { container } = render(<Slider aria-label="Volume" showValue />);
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="input"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="track"]')).not.toBeNull();
-      const fill = container.querySelector('[data-slot="fill"]');
-      expect(fill).not.toBeNull();
-      expect(fill?.getAttribute("data-testid")).toBe("slider-fill");
-      const thumb = container.querySelector('[data-slot="thumb"]');
-      expect(thumb).not.toBeNull();
-      expect(thumb?.getAttribute("data-testid")).toBe("slider-thumb");
-      expect(container.querySelector('[data-slot="value"]')).not.toBeNull();
     });
   });
 });

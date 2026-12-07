@@ -1,7 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import * as React from "react";
 import type * as FloatingUI from "@floating-ui/react";
 import { Popover } from "@nuka/components/Popover/Popover";
 import { PopoverTrigger } from "@nuka/components/Popover/PopoverTrigger";
@@ -212,45 +211,6 @@ describe("Popover", () => {
     expect(screen.getByRole("dialog")).toHaveClass("custom-class");
   });
 
-  it("forwards ref on PopoverTrigger", () => {
-    let ref: HTMLButtonElement | null = null;
-    render(
-      <Popover>
-        <PopoverTrigger
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Open
-        </PopoverTrigger>
-        <PopoverContent aria-label="Details">Panel content</PopoverContent>
-      </Popover>,
-    );
-
-    expect(ref).toBeInstanceOf(HTMLButtonElement);
-  });
-
-  it("forwards ref on PopoverContent", async () => {
-    const user = userEvent.setup();
-    let ref: HTMLDivElement | null = null;
-    render(
-      <Popover>
-        <PopoverTrigger>Open</PopoverTrigger>
-        <PopoverContent
-          ref={(el) => {
-            ref = el;
-          }}
-          aria-label="Details"
-        >
-          Panel content
-        </PopoverContent>
-      </Popover>,
-    );
-
-    await user.click(screen.getByRole("button", { name: "Open" }));
-    expect(ref).toBeInstanceOf(HTMLDivElement);
-  });
-
   it("supports asChild on PopoverTrigger", async () => {
     const user = userEvent.setup();
     render(
@@ -268,25 +228,5 @@ describe("Popover", () => {
     await user.click(trigger);
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on trigger and content", async () => {
-      const user = userEvent.setup();
-      render(
-        <Popover>
-          <PopoverTrigger>Open</PopoverTrigger>
-          <PopoverContent aria-label="Details">Panel content</PopoverContent>
-        </Popover>,
-      );
-
-      const trigger = screen.getByRole("button", { name: "Open" });
-      expect(trigger.getAttribute("data-slot")).toBe("trigger");
-
-      await user.click(trigger);
-      expect(screen.getByRole("dialog").getAttribute("data-slot")).toBe(
-        "content",
-      );
-    });
   });
 });

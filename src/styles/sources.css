@@ -1,3 +1,6 @@
 @source "../components";
 @source "../utils";
 @source "../hooks";
+/* Stories and tests never ship, so their classes stay out of the stylesheet. */
+@source not "../**/*.stories.tsx";
+@source not "../**/*.test.{ts,tsx}";

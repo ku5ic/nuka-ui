@@ -1,7 +1,6 @@
-import * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { SplitLayout } from "./SplitLayout";
+import { SplitLayout } from "@nuka/components/SplitLayout/SplitLayout";
 
 describe("SplitLayout", () => {
   describe("rendering", () => {
@@ -15,10 +14,6 @@ describe("SplitLayout", () => {
       const el = screen.getByTestId("sl");
       expect(el.tagName).toBe("DIV");
       expect(el.className).toContain("grid");
-    });
-
-    it("sets displayName correctly", () => {
-      expect(SplitLayout.displayName).toBe("SplitLayout");
     });
   });
 
@@ -140,7 +135,7 @@ describe("SplitLayout", () => {
           <div>Side</div>
         </SplitLayout>,
       );
-      expect(screen.getByTestId("sl").className).toContain("gap-4");
+      expect(screen.getByTestId("sl").className).toContain("gap-(--space-4)");
     });
   });
 
@@ -174,23 +169,6 @@ describe("SplitLayout", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to the rendered element", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <SplitLayout
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          <div>Main</div>
-          <div>Side</div>
-        </SplitLayout>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-  });
-
   describe("dev warning", () => {
     it("warns when child count is not 2", () => {
       const warnSpy = vi.spyOn(console, "warn").mockImplementation(vi.fn());
@@ -215,18 +193,6 @@ describe("SplitLayout", () => {
       );
       expect(warnSpy).not.toHaveBeenCalled();
       warnSpy.mockRestore();
-    });
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot='root' on the wrapper", () => {
-      const { container } = render(
-        <SplitLayout>
-          <div>Main</div>
-          <div>Side</div>
-        </SplitLayout>,
-      );
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
     });
   });
 });

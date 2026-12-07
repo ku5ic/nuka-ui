@@ -6,19 +6,19 @@ Context and instructions for Claude Code when working in this repository.
 
 nuka-ui is a React component library built on Tailwind v4. It abstracts Tailwind utility classes behind a composable component API, customizable via CSS variables and props.
 
-**Stack:** React 19, TypeScript 6 (strict), Tailwind v4, CVA, Storybook 10, Vitest 4, Testing Library  
+**Stack:** React 19, TypeScript 7 (strict; TS 6 is installed as `typescript` for tooling), Tailwind v4, CVA, Storybook 11, Vitest 5, Testing Library  
 **Package:** `@nuka-ui/core` on npm  
 **Repo:** github.com/ku5ic/nuka-ui
 
 ## Commands
 
 ```bash
-npm run dev           # Storybook at localhost:6006
-npm run test:watch    # Vitest in watch mode
-npm run lint          # ESLint
-npm run format:check  # Prettier
-npm run typecheck     # tsc --noEmit
-npm run build         # Vite build + tsc declaration emit
+pnpm run dev           # Storybook at localhost:6006
+pnpm run test:watch    # Vitest in watch mode
+pnpm run lint          # ESLint
+pnpm run format:check  # Prettier
+pnpm run typecheck     # tsc --noEmit
+pnpm run build         # Vite build, declarations via vite-plugin-dts
 ```
 
 ## Architecture
@@ -67,6 +67,7 @@ Name/
   Name.types.ts        # Props interfaces and supporting types (see threshold below)
   Name.utils.ts        # Helper functions (see threshold below)
   Name.context.tsx     # Context definition, provider, and consumer hook (if component needs context)
+  Name.hooks.ts        # Component-local hooks, when they push Name.tsx past the size limits
   Name.test.tsx        # Vitest + Testing Library
   Name.stories.tsx     # Storybook stories
   index.ts             # Re-exports only, no implementation code
@@ -96,8 +97,9 @@ Single-expression inline helpers are not subject to this rule.
 
 - Soft limit: 200 lines. Files exceeding this require a comment at the top explaining why they cannot be split. Absence of the comment is a violation.
 - Hard limit: 300 lines. No exceptions. Files over 300 lines must be split regardless of any comment.
+- Scope: source files in `src/`. Tests, stories and the generated `tailwindSafelist.ts` are exempt. The `nuka/file-size` ESLint rule enforces both limits.
 
-Add exports to `src/index.ts` when adding a new component.
+Add exports to the component's family barrel in `src/families/` when adding a new component. `src/index.ts` only re-exports the barrels.
 
 ## Component reuse rules
 
@@ -123,27 +125,28 @@ typography token changes propagate correctly.
 ### Controlled/uncontrolled state uses useControllableState
 
 Any component with a controlled/uncontrolled prop pair must use `useControllableState`
-from `@nuka/hooks/use-controllable-state`.
+from `@nuka/hooks/useControllableState`.
 
 ### Form controls use useFormFieldProps
 
 Any component that integrates with `FormField` context must use `useFormFieldProps`
-from `@nuka/hooks/use-form-field-props`.
+from `@nuka/hooks/useFormFieldProps`.
 
 ### Dismissible components use DismissButton
 
 Any component that renders a dismiss/close button must use `DismissButton`
-from `@nuka/utils/dismiss-button`.
+from `@nuka/utils/DismissButton`.
 
 ### Components that render into a portal use Portal
 
 Any component that renders content outside its DOM position must use `Portal`
-from `@nuka/utils/portal`.
+from `@nuka/utils/Portal`.
 
 ### src/ directory conventions
 
-- `src/utils/` - pure, framework-agnostic helper functions with no React dependency
+- `src/utils/` - helper functions, plus the shared React primitives components build on (`Portal`, `Slot`, `DismissButton`, `createModalPrimitive`); never a hook or a context
 - `src/hooks/` - standalone custom hooks; no provider components; hooks that read a shared context live here only if that context is defined in `src/context/`
+- `src/families/` - re-export barrels that make up the public API, one per family; `src/index.ts` re-exports them
 - `src/context/` - shared infrastructure contexts consumed across unrelated components; each context owns its provider and consumer hook in the same file
 - `src/components/<n>/Name.context.tsx` - component-local context; always co-located with the component that owns it
 
@@ -164,7 +167,7 @@ Hooks must never live in `src/utils/`. Context definitions must never live in `s
 - `globals: false`: import `describe`, `it`, `expect` explicitly from `vitest`
 - Always use `getByRole` with `{ name: '...' }`: never bare `getByRole('button')`
 - Test behavior, not implementation. Assert class names only when testing the variant system.
-- Cleanup is handled automatically via `afterEach` in `src/test-setup.ts`
+- Cleanup is handled automatically via `afterEach` in `src/testSetup.ts`
 
 ### Accessibility
 
@@ -175,7 +178,7 @@ WCAG 2.2 AA is a hard requirement. Minimum contrast ratios:
 
 Verify contrast for every new color token before adding it.
 
-Interactive primitives must present a 24x24 CSS px touch target at every size variant per WCAG 2.5.8. Enforced by `tests/a11y/touch-targets.test.tsx` and the `nuka/no-sub-touch-target-sizes` ESLint rule. See `docs/ACCESSIBILITY.md`.
+Interactive primitives must present a 24x24 CSS px touch target at every size variant per WCAG 2.5.8. Enforced by `tests/a11y/touchTargets.test.tsx` and the `nuka/no-sub-touch-target-sizes` ESLint rule. See `docs/ACCESSIBILITY.md`.
 
 ### Storybook
 
@@ -189,7 +192,7 @@ Every component that renders user-visible text must conform to the contract in `
 
 ## Key decisions
 
-Full reasoning is in `docs/DECISIONS.md`. Summary:
+Full reasoning is in `docs/adr/`, one ADR per release, written with `adr new` at the end of the release (ADR 1). Summary:
 
 - **variant + intent over flat variants**: avoids combinatorial explosion, cleaner consumer API
 - **Two-layer tokens**: primitives for scale, semantic for meaning, components only reference semantic

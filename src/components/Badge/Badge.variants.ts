@@ -27,7 +27,7 @@ export const badgeVariants = cva(
     },
 
     // Manual matrix: variant names (solid/subtle/outline) differ from the shared
-    // utility's axis (primary/secondary/outline/ghost). See ADR-006.
+    // utility's axis (primary/secondary/outline/ghost). See ADR 2.
     compoundVariants: [
       {
         variant: "solid",

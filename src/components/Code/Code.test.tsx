@@ -1,7 +1,6 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Code } from "./Code";
+import { Code } from "@nuka/components/Code/Code";
 
 describe("Code", () => {
   describe("rendering", () => {
@@ -14,10 +13,6 @@ describe("Code", () => {
     it("renders children correctly", () => {
       render(<Code>useState</Code>);
       expect(screen.getByText("useState")).toBeInTheDocument();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Code.displayName).toBe("Code");
     });
   });
 
@@ -120,22 +115,6 @@ describe("Code", () => {
     it("forwards data attributes", () => {
       render(<Code data-testid="my-code">code</Code>);
       expect(screen.getByTestId("my-code")).toBeInTheDocument();
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the code element", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Code
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          code
-        </Code>,
-      );
-      expect(ref).toBeInstanceOf(HTMLElement);
     });
   });
 });

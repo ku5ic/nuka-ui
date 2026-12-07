@@ -10,8 +10,8 @@ export const selectTriggerVariants = cva(
     "text-(--nuka-text-base)",
     "text-left",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--nuka-border-focus)",
-    "disabled:cursor-not-allowed disabled:opacity-50",
-    "transition-colors duration-150",
+    "disabled:cursor-not-allowed disabled:bg-(--nuka-input-bg-disabled) disabled:border-(--nuka-border-disabled) disabled:text-(--nuka-text-disabled)",
+    "transition-colors duration-(--nuka-duration-quick)",
   ],
   {
     variants: {

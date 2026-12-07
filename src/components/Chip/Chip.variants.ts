@@ -1,3 +1,5 @@
+// Exceeds 200 lines: 24 compound variants (3 variants x 4 intents x selected),
+// each class written out so Tailwind's scanner finds it.
 import { cva, type VariantProps } from "@nuka/utils/variants";
 
 export const chipVariants = cva(
@@ -6,7 +8,7 @@ export const chipVariants = cva(
     "font-[number:var(--font-weight-medium)] leading-none whitespace-nowrap",
     "rounded-full",
     "border",
-    "transition-colors duration-150",
+    "transition-colors duration-(--nuka-duration-quick)",
     "focus-visible:outline-2 focus-visible:outline-offset-2",
     "focus-visible:outline-(--nuka-border-focus)",
     "disabled:pointer-events-none disabled:opacity-50",
@@ -35,7 +37,6 @@ export const chipVariants = cva(
         false: "",
       },
     },
-
     compoundVariants: [
       {
         variant: "solid",
@@ -117,7 +118,6 @@ export const chipVariants = cva(
           "hover:brightness-90",
         ],
       },
-
       {
         variant: "subtle",
         intent: "default",
@@ -206,7 +206,6 @@ export const chipVariants = cva(
           "hover:brightness-90",
         ],
       },
-
       {
         variant: "outline",
         intent: "default",

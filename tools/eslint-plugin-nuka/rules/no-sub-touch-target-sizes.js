@@ -3,8 +3,8 @@
 // Flags Tailwind sizing classes known to produce <24 CSS px when placed
 // inside a CVA `variants.<key>.<value>` string literal in a *.variants.ts
 // file. Scope is narrow: the rule is a heuristic early-warning filter for
-// the ground-truth regression test in tests/a11y/touch-targets.test.tsx.
-// See ADR-051 and docs/ACCESSIBILITY.md.
+// the ground-truth regression test in tests/a11y/touchTargets.test.tsx.
+// See ADR 5 and docs/ACCESSIBILITY.md.
 //
 // Flagged patterns on a variant size value:
 //   h-1 ... h-5, h-1.5, h-2.5, h-3.5          (20 px or less)

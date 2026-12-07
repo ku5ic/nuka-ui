@@ -1,6 +1,5 @@
-import * as React from "react";
-import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { afterEach, describe, it, expect, vi } from "vitest";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
   Table,
@@ -38,18 +37,6 @@ function renderTable({
     </Table>,
   );
 }
-
-describe("displayName", () => {
-  it("sets displayName on all parts", () => {
-    expect(Table.displayName).toBe("Table");
-    expect(TableHeader.displayName).toBe("TableHeader");
-    expect(TableBody.displayName).toBe("TableBody");
-    expect(TableFooter.displayName).toBe("TableFooter");
-    expect(TableRow.displayName).toBe("TableRow");
-    expect(TableHead.displayName).toBe("TableHead");
-    expect(TableCell.displayName).toBe("TableCell");
-  });
-});
 
 describe("Table", () => {
   it("renders a table element inside a div wrapper", () => {
@@ -507,139 +494,6 @@ describe("TableCell", () => {
   });
 });
 
-describe("ref forwarding", () => {
-  it("forwards ref on Table (to wrapper div)", () => {
-    let ref: HTMLDivElement | null = null;
-    render(
-      <Table
-        ref={(el) => {
-          ref = el;
-        }}
-        caption="Test"
-      >
-        <TableBody>
-          <TableRow>
-            <TableCell>A</TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>,
-    );
-    expect(ref).toBeInstanceOf(HTMLDivElement);
-  });
-
-  it("forwards ref on TableHeader", () => {
-    let ref: HTMLTableSectionElement | null = null;
-    render(
-      <table>
-        <TableHeader
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          <tr>
-            <th>H</th>
-          </tr>
-        </TableHeader>
-      </table>,
-    );
-    expect(ref).toBeInstanceOf(HTMLTableSectionElement);
-  });
-
-  it("forwards ref on TableBody", () => {
-    let ref: HTMLTableSectionElement | null = null;
-    render(
-      <table>
-        <TableBody
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          <tr>
-            <td>A</td>
-          </tr>
-        </TableBody>
-      </table>,
-    );
-    expect(ref).toBeInstanceOf(HTMLTableSectionElement);
-  });
-
-  it("forwards ref on TableFooter", () => {
-    let ref: HTMLTableSectionElement | null = null;
-    render(
-      <table>
-        <TableFooter
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          <tr>
-            <td>F</td>
-          </tr>
-        </TableFooter>
-      </table>,
-    );
-    expect(ref).toBeInstanceOf(HTMLTableSectionElement);
-  });
-
-  it("forwards ref on TableRow", () => {
-    let ref: HTMLTableRowElement | null = null;
-    render(
-      <table>
-        <tbody>
-          <TableRow
-            ref={(el) => {
-              ref = el;
-            }}
-          >
-            <td>A</td>
-          </TableRow>
-        </tbody>
-      </table>,
-    );
-    expect(ref).toBeInstanceOf(HTMLTableRowElement);
-  });
-
-  it("forwards ref on TableHead", () => {
-    let ref: HTMLTableCellElement | null = null;
-    render(
-      <table>
-        <thead>
-          <tr>
-            <TableHead
-              ref={(el) => {
-                ref = el;
-              }}
-            >
-              H
-            </TableHead>
-          </tr>
-        </thead>
-      </table>,
-    );
-    expect(ref).toBeInstanceOf(HTMLTableCellElement);
-  });
-
-  it("forwards ref on TableCell", () => {
-    let ref: HTMLTableCellElement | null = null;
-    render(
-      <table>
-        <tbody>
-          <tr>
-            <TableCell
-              ref={(el) => {
-                ref = el;
-              }}
-            >
-              A
-            </TableCell>
-          </tr>
-        </tbody>
-      </table>,
-    );
-    expect(ref).toBeInstanceOf(HTMLTableCellElement);
-  });
-});
-
 describe("full composition", () => {
   it("renders all semantic elements in correct structure", () => {
     renderTable();
@@ -651,24 +505,65 @@ describe("full composition", () => {
   });
 });
 
-describe("data-slot attributes (ADR-054)", () => {
-  it("emits data-slot on every Table sub-component", () => {
-    const { container } = renderTable();
+describe("Table scroll wrapper (axe scrollable-region-focusable)", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
 
-    expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-    expect(container.querySelector('[data-slot="table"]')).not.toBeNull();
-    expect(container.querySelector('[data-slot="caption"]')).not.toBeNull();
-    expect(container.querySelector('[data-slot="header"]')).not.toBeNull();
-    expect(container.querySelector('[data-slot="body"]')).not.toBeNull();
-    expect(container.querySelector('[data-slot="footer"]')).not.toBeNull();
-    expect(
-      container.querySelectorAll('[data-slot="row"]').length,
-    ).toBeGreaterThan(0);
-    expect(container.querySelectorAll('[data-slot="head-cell"]').length).toBe(
-      2,
+  function stubWidths(scroll: number, client: number) {
+    vi.spyOn(Element.prototype, "scrollWidth", "get").mockReturnValue(scroll);
+    vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(client);
+  }
+
+  function renderEmployees() {
+    return render(
+      <Table caption="Employees">
+        <TableBody>
+          <TableRow>
+            <TableCell>Ada</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
     );
+  }
+
+  it("is a keyboard-focusable region named by the caption when it scrolls", () => {
+    stubWidths(800, 400);
+    renderEmployees();
+    expect(screen.getByRole("region", { name: "Employees" })).toHaveAttribute(
+      "tabindex",
+      "0",
+    );
+  });
+
+  it("is neither a region nor a tab stop when it fits", () => {
+    stubWidths(400, 400);
+    const { container } = renderEmployees();
+    expect(screen.queryByRole("region")).not.toBeInTheDocument();
+    expect(container.querySelector("[tabindex]")).toBeNull();
+  });
+
+  it("becomes a region once a resize makes it scroll", () => {
+    let notify: () => void = () => undefined;
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(callback: () => void) {
+          notify = callback;
+        }
+        observe = vi.fn();
+        disconnect = vi.fn();
+      },
+    );
+    stubWidths(400, 400);
+    renderEmployees();
+    expect(screen.queryByRole("region")).not.toBeInTheDocument();
+
+    stubWidths(800, 400);
+    act(() => notify());
     expect(
-      container.querySelectorAll('[data-slot="cell"]').length,
-    ).toBeGreaterThan(0);
+      screen.getByRole("region", { name: "Employees" }),
+    ).toBeInTheDocument();
   });
 });

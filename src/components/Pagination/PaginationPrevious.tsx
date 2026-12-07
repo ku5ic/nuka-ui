@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { composeRefs } from "@nuka/utils/slot";
+import { composeRefs } from "@nuka/utils/Slot";
 import { Button } from "@nuka/components/Button";
 import { Icon } from "@nuka/components/Icon";
 

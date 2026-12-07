@@ -9,7 +9,7 @@ Maintained by [@ku5ic](https://github.com/ku5ic). [Sponsor this project](https:/
 [![storybook](https://img.shields.io/badge/storybook-live-ff4785)](https://ku5ic.github.io/nuka-ui)
 [![stackblitz](https://img.shields.io/badge/stackblitz-try_it-1389fd)](https://stackblitz.com/github/ku5ic/nuka-ui)
 [![typescript](https://img.shields.io/badge/TypeScript-strict-3178c6)](./tsconfig.json)
-[![wcag](https://img.shields.io/badge/WCAG_2.2-AA-00857C)](./docs/DECISIONS.md)
+[![wcag](https://img.shields.io/badge/WCAG_2.2-AA-00857C)](./docs/adr/)
 
 ---
 
@@ -35,12 +35,12 @@ nuka-ui takes a different position. It is opinionated about the things that shou
 | Concern       | Tool                     |
 | ------------- | ------------------------ |
 | Framework     | React 19                 |
-| Language      | TypeScript 6 (strict)    |
+| Language      | TypeScript 7 (strict)    |
 | Styling       | Tailwind v4              |
 | Positioning   | Floating UI              |
 | Variants      | class-variance-authority |
 | Testing       | Vitest + Testing Library |
-| Documentation | Storybook 10             |
+| Documentation | Storybook 11             |
 | Build         | Vite 8                   |
 
 ---
@@ -61,7 +61,7 @@ Import the precompiled stylesheet once at your application entry point. All styl
 import "@nuka-ui/core/styles";
 ```
 
-If your project does not need dark mode or runtime theme switching, import the light-theme-only stylesheet instead. It scopes all tokens to `:root` and omits the `[data-theme]` selectors entirely:
+If your project does not need dark mode or runtime theme switching, import the light-theme-only stylesheet instead. It applies the light tokens at `:root` and omits the dark-theme overrides:
 
 ```tsx
 import "@nuka-ui/core/styles/root";
@@ -478,7 +478,7 @@ The tradeoff is bundle size. Every component's code ships to the client. For an 
 
 ## Architecture
 
-The key decisions that shaped this library are documented in [`docs/DECISIONS.md`](./docs/DECISIONS.md). Reading it gives you a clear picture of not just what was built, but why: which tradeoffs were accepted, which alternatives were considered, and which decisions are explicitly deferred.
+The key decisions that shaped this library are documented in [`docs/adr/`](./docs/adr/), one record per release. Reading them gives you a clear picture of not just what was built, but why: which tradeoffs were accepted, which alternatives were considered, and which decisions are explicitly deferred.
 
 For the full component inventory and build status, see [`docs/COMPONENTS.md`](./docs/COMPONENTS.md). For customization options, limitations, and the correct approach for each use case, see [`docs/CUSTOMIZATION.md`](./docs/CUSTOMIZATION.md).
 
@@ -497,25 +497,25 @@ Short version:
 
 ```bash
 # Install dependencies
-npm install
+pnpm install
 
 # Start Storybook
-npm run dev
+pnpm run dev
 
 # Run tests
-npm run test:watch
+pnpm run test:watch
 
 # Type check
-npm run typecheck
+pnpm run typecheck
 
 # Lint
-npm run lint
+pnpm run lint
 
 # Format
-npm run format
+pnpm run format
 
 # Build
-npm run build
+pnpm run build
 ```
 
 ---

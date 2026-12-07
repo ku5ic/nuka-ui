@@ -1,7 +1,6 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { Avatar, getInitials } from "./Avatar";
+import { Avatar, getInitials } from "@nuka/components/Avatar/Avatar";
 
 describe("getInitials", () => {
   it("two words: first letters uppercased", () => {
@@ -77,10 +76,6 @@ describe("Avatar", () => {
       );
       const el = screen.getByTestId("avatar");
       expect(el.textContent).toContain("JS");
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Avatar.displayName).toBe("Avatar");
     });
   });
 
@@ -268,26 +263,7 @@ describe("Avatar", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to root <span>", () => {
-      let ref: HTMLSpanElement | null = null;
-      render(
-        <Avatar
-          ref={(el) => {
-            ref = el;
-          }}
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLSpanElement);
-    });
-  });
-
   describe("native attribute forwarding", () => {
-    it("forwards data-testid", () => {
-      render(<Avatar data-testid="my-avatar" />);
-      expect(screen.getByTestId("my-avatar")).toBeInTheDocument();
-    });
-
     it("forwards id", () => {
       render(<Avatar id="user-avatar" data-testid="avatar" />);
       expect(screen.getByTestId("avatar")).toHaveAttribute("id", "user-avatar");

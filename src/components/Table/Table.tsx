@@ -1,6 +1,8 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
+import { composeRefs } from "@nuka/utils/Slot";
+import { useOverflow } from "@nuka/hooks/useOverflow";
 import { TableContext } from "@nuka/components/Table/Table.context";
 import type { TableContextValue } from "@nuka/components/Table/Table.context";
 import {
@@ -30,18 +32,30 @@ function Table({
     () => ({ variant: variant ?? "default" }),
     [variant],
   );
+  const captionId = React.useId();
+  const wrapperRef = React.useRef<HTMLDivElement>(null);
+  const scrolls = useOverflow(wrapperRef, "x");
 
   return (
     <TableContext value={contextValue}>
       <div
-        ref={ref}
+        ref={composeRefs(ref, wrapperRef)}
+        // Only a scrolling table needs a focusable region, so keyboard users
+        // can scroll it (WCAG 2.1.1); one that fits adds no tab stop.
+        {...(scrolls
+          ? { role: "region", "aria-labelledby": captionId, tabIndex: 0 }
+          : {})}
         data-slot="root"
         data-variant={variant}
-        className={cn(tableVariants({ variant }), className)}
+        className={cn(
+          tableVariants({ variant }),
+          "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--nuka-border-focus)",
+          className,
+        )}
         {...props}
       >
         <table data-slot="table" className="w-full border-collapse text-sm">
-          <caption data-slot="caption" className="sr-only">
+          <caption id={captionId} data-slot="caption" className="sr-only">
             {caption}
           </caption>
           {children}

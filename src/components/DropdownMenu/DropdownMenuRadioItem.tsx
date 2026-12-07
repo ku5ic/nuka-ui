@@ -1,7 +1,6 @@
 "use client";
-import * as React from "react";
-import { MenuRadioItemWithNav } from "@nuka/components/Menu/MenuContentBase";
-import type { MenuRadioItemWithNavProps } from "@nuka/components/Menu/MenuContentBase";
+import { MenuRadioItemWithNav } from "@nuka/components/Menu";
+import type { MenuRadioItemWithNavProps } from "@nuka/components/Menu";
 
 export type DropdownMenuRadioItemProps = MenuRadioItemWithNavProps;
 

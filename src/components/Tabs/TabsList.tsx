@@ -1,10 +1,10 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { composeRefs } from "@nuka/utils/slot";
-import { getActiveElement } from "@nuka/utils/get-active-element";
-import { getRovingIndex } from "@nuka/utils/roving-index";
-import type { RovingOrientation } from "@nuka/utils/roving-index";
+import { composeRefs } from "@nuka/utils/Slot";
+import { getActiveElement } from "@nuka/utils/getActiveElement";
+import { getRovingIndex } from "@nuka/utils/rovingIndex";
+import type { RovingOrientation } from "@nuka/utils/rovingIndex";
 import { useTabsContext } from "@nuka/components/Tabs/Tabs.context";
 import {
   tabsListVariants,

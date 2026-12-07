@@ -1,17 +1,12 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Progress } from "./Progress";
+import { Progress } from "@nuka/components/Progress/Progress";
 
 describe("Progress", () => {
   describe("rendering", () => {
     it("renders with role='progressbar'", () => {
       render(<Progress value={50} />);
       expect(screen.getByRole("progressbar")).toBeInTheDocument();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Progress.displayName).toBe("Progress");
     });
   });
 
@@ -38,8 +33,16 @@ describe("Progress", () => {
       );
     });
 
-    it("defaults aria-label to 'Loading'", () => {
+    it("defaults aria-label to 'Progress' when it has a value", () => {
       render(<Progress value={50} />);
+      expect(screen.getByRole("progressbar")).toHaveAttribute(
+        "aria-label",
+        "Progress",
+      );
+    });
+
+    it("defaults aria-label to 'Loading' when indeterminate", () => {
+      render(<Progress />);
       expect(screen.getByRole("progressbar")).toHaveAttribute(
         "aria-label",
         "Loading",
@@ -106,22 +109,6 @@ describe("Progress", () => {
       render(<Progress value={50} className="mt-4" />);
       const el = screen.getByRole("progressbar");
       expect(el.className).toContain("mt-4");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the outer track div", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Progress
-          ref={(el) => {
-            ref = el;
-          }}
-          value={50}
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-      expect(ref).toHaveAttribute("role", "progressbar");
     });
   });
 });

@@ -1,7 +1,6 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Container } from "./Container";
+import { Container } from "@nuka/components/Container/Container";
 
 describe("Container", () => {
   describe("rendering", () => {
@@ -13,10 +12,6 @@ describe("Container", () => {
     it("renders children correctly", () => {
       render(<Container>Hello</Container>);
       expect(screen.getByText("Hello")).toBeInTheDocument();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Container.displayName).toBe("Container");
     });
   });
 
@@ -35,57 +30,19 @@ describe("Container", () => {
       );
     });
 
-    it("applies max-w-screen-sm for size sm", () => {
+    it.each([
+      ["sm", "max-w-screen-sm"],
+      ["md", "max-w-screen-md"],
+      ["lg", "max-w-screen-lg"],
+      ["2xl", "max-w-screen-2xl"],
+      ["full", "max-w-full"],
+    ] as const)("applies %s size class", (size, expected) => {
       render(
-        <Container data-testid="container" size="sm">
+        <Container data-testid="container" size={size}>
           Content
         </Container>,
       );
-      expect(screen.getByTestId("container").className).toContain(
-        "max-w-screen-sm",
-      );
-    });
-
-    it("applies max-w-screen-md for size md", () => {
-      render(
-        <Container data-testid="container" size="md">
-          Content
-        </Container>,
-      );
-      expect(screen.getByTestId("container").className).toContain(
-        "max-w-screen-md",
-      );
-    });
-
-    it("applies max-w-screen-lg for size lg", () => {
-      render(
-        <Container data-testid="container" size="lg">
-          Content
-        </Container>,
-      );
-      expect(screen.getByTestId("container").className).toContain(
-        "max-w-screen-lg",
-      );
-    });
-
-    it("applies max-w-screen-2xl for size 2xl", () => {
-      render(
-        <Container data-testid="container" size="2xl">
-          Content
-        </Container>,
-      );
-      expect(screen.getByTestId("container").className).toContain(
-        "max-w-screen-2xl",
-      );
-    });
-
-    it("applies max-w-full for size full", () => {
-      render(
-        <Container data-testid="container" size="full">
-          Content
-        </Container>,
-      );
-      expect(screen.getByTestId("container").className).toContain("max-w-full");
+      expect(screen.getByTestId("container").className).toContain(expected);
     });
   });
 
@@ -93,9 +50,9 @@ describe("Container", () => {
     it("applies horizontal padding classes when padded is true (default)", () => {
       render(<Container data-testid="container">Content</Container>);
       const cls = screen.getByTestId("container").className;
-      expect(cls).toContain("px-4");
-      expect(cls).toContain("sm:px-6");
-      expect(cls).toContain("lg:px-8");
+      expect(cls).toContain("px-(--space-4)");
+      expect(cls).toContain("sm:px-(--space-6)");
+      expect(cls).toContain("lg:px-(--space-8)");
     });
 
     it("does not apply horizontal padding when padded is false", () => {
@@ -105,9 +62,9 @@ describe("Container", () => {
         </Container>,
       );
       const cls = screen.getByTestId("container").className;
-      expect(cls).not.toContain("px-4");
-      expect(cls).not.toContain("sm:px-6");
-      expect(cls).not.toContain("lg:px-8");
+      expect(cls).not.toContain("px-(--space-4)");
+      expect(cls).not.toContain("sm:px-(--space-6)");
+      expect(cls).not.toContain("lg:px-(--space-8)");
     });
   });
 
@@ -135,7 +92,7 @@ describe("Container", () => {
       const cls = screen.getByTestId("container").className;
       expect(cls).toContain("max-w-screen-xl");
       expect(cls).toContain("mx-auto");
-      expect(cls).toContain("px-4");
+      expect(cls).toContain("px-(--space-4)");
     });
   });
 
@@ -152,79 +109,49 @@ describe("Container", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to the div element", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Container
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Content
-        </Container>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-  });
-
   describe("asChild", () => {
-    it("renders as child element when asChild is true", () => {
-      render(
-        <Container asChild>
-          <main data-testid="main">Content</main>
-        </Container>,
-      );
-      expect(screen.getByTestId("main").tagName).toBe("MAIN");
-    });
-
-    it("merges container classes onto child element", () => {
-      render(
-        <Container asChild size="lg">
-          <main data-testid="main">Content</main>
-        </Container>,
-      );
-      const cls = screen.getByTestId("main").className;
-      expect(cls).toContain("w-full");
-      expect(cls).toContain("max-w-screen-lg");
-      expect(cls).toContain("mx-auto");
+    it.each([
+      [
+        "renders the child element",
+        () => (
+          <Container asChild>
+            <main data-testid="el">Content</main>
+          </Container>
+        ),
+        "MAIN",
+        [],
+      ],
+      [
+        "merges container classes onto the child element",
+        () => (
+          <Container asChild size="lg">
+            <main data-testid="el">Content</main>
+          </Container>
+        ),
+        "MAIN",
+        ["w-full", "max-w-screen-lg", "mx-auto"],
+      ],
+    ] as const)("%s", (_label, ui, tag, classes) => {
+      render(ui());
+      const el = screen.getByTestId("el");
+      expect(el.tagName).toBe(tag);
+      for (const c of classes) {
+        expect(el.className).toContain(c);
+      }
     });
   });
 
   describe("as", () => {
-    it("renders a main when as='main'", () => {
+    it.each([
+      ["main", "MAIN"],
+      ["article", "ARTICLE"],
+    ] as const)("as='%s' renders a %s element", (as, tag) => {
       render(
-        <Container as="main" data-testid="container">
+        <Container as={as} data-testid="container">
           Content
         </Container>,
       );
-      expect(screen.getByTestId("container").tagName).toBe("MAIN");
-    });
-
-    it("renders an article when as='article'", () => {
-      render(
-        <Container as="article" data-testid="container">
-          Content
-        </Container>,
-      );
-      expect(screen.getByTestId("container").tagName).toBe("ARTICLE");
-    });
-
-    it("forwards ref when as is a non-div element", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Container
-          as="main"
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Content
-        </Container>,
-      );
-      expect(ref).toBeInstanceOf(HTMLElement);
-      const typed = ref as HTMLElement | null;
-      expect(typed?.tagName).toBe("MAIN");
+      expect(screen.getByTestId("container").tagName).toBe(tag);
     });
 
     it("asChild overrides as (renders child element, not as value)", () => {

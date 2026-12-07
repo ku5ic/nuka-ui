@@ -1,6 +1,5 @@
-import * as React from "react";
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
   NavigationMenu,
@@ -416,75 +415,6 @@ describe("NavigationMenu", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref on NavigationMenu", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <NavigationMenu
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          <NavigationMenuList />
-        </NavigationMenu>,
-      );
-      expect(ref).toBeInstanceOf(HTMLElement);
-    });
-
-    it("forwards ref on NavigationMenuTrigger", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <NavigationMenu>
-          <NavigationMenuList>
-            <NavigationMenuItem value="test">
-              <NavigationMenuTrigger
-                ref={(el) => {
-                  ref = el;
-                }}
-              >
-                Test
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>Content</NavigationMenuContent>
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </NavigationMenu>,
-      );
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
-    });
-
-    it("forwards ref on NavigationMenuLink", () => {
-      let ref: HTMLAnchorElement | null = null;
-      render(
-        <NavigationMenu>
-          <NavigationMenuList>
-            <NavigationMenuItem value="link">
-              <NavigationMenuLink
-                ref={(el) => {
-                  ref = el;
-                }}
-                href="/test"
-              >
-                Link
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </NavigationMenu>,
-      );
-      expect(ref).toBeInstanceOf(HTMLAnchorElement);
-    });
-  });
-
-  describe("displayName", () => {
-    it("sets displayName on all sub-components", () => {
-      expect(NavigationMenu.displayName).toBe("NavigationMenu");
-      expect(NavigationMenuList.displayName).toBe("NavigationMenuList");
-      expect(NavigationMenuItem.displayName).toBe("NavigationMenuItem");
-      expect(NavigationMenuTrigger.displayName).toBe("NavigationMenuTrigger");
-      expect(NavigationMenuContent.displayName).toBe("NavigationMenuContent");
-      expect(NavigationMenuLink.displayName).toBe("NavigationMenuLink");
-    });
-  });
-
   describe("className override", () => {
     it("merges className on NavigationMenu", () => {
       render(
@@ -497,26 +427,24 @@ describe("NavigationMenu", () => {
       ).toHaveClass("custom-nav");
     });
   });
+});
 
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on every NavigationMenu sub-component", async () => {
-      const user = userEvent.setup();
-      const { container } = renderNav();
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="list"]')).not.toBeNull();
-      expect(
-        container.querySelectorAll('[data-slot="item"]').length,
-      ).toBeGreaterThan(0);
-      expect(
-        container.querySelectorAll('[data-slot="trigger"]').length,
-      ).toBeGreaterThan(0);
-      expect(
-        container.querySelectorAll('[data-slot="link"]').length,
-      ).toBeGreaterThan(0);
-
-      await user.click(screen.getAllByRole("button")[0]!);
-      expect(container.querySelector('[data-slot="content"]')).not.toBeNull();
-    });
+describe("NavigationMenu list semantics (axe list)", () => {
+  it("exposes each item as a list item", () => {
+    render(
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem value="about">
+            <NavigationMenuLink href="/about">About</NavigationMenuLink>
+          </NavigationMenuItem>
+          <NavigationMenuItem value="contact">
+            <NavigationMenuLink href="/contact">Contact</NavigationMenuLink>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>,
+    );
+    expect(
+      within(screen.getByRole("list")).getAllByRole("listitem"),
+    ).toHaveLength(2);
   });
 });

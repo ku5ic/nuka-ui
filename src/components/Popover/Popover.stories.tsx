@@ -370,7 +370,7 @@ export const UserMenu: Story = {
     <button
       type="button"
       className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-(--nuka-accent-bg) text-xs font-medium text-(--nuka-text-inverse)"
-      aria-label="User menu"
+      aria-label="User menu for JD"
     >
       JD
     </button>
@@ -416,7 +416,7 @@ export const UserMenu: Story = {
         <button
           type="button"
           className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-(--nuka-accent-bg) text-xs font-medium text-(--nuka-text-inverse)"
-          aria-label="User menu"
+          aria-label="User menu for JD"
         >
           JD
         </button>

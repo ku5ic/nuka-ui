@@ -13,7 +13,7 @@ Every interactive primitive must present a pointer target of at least 24×24 CSS
    - `Switch`: track uses `h-6` (sm), `h-7` (md), `h-8` (lg).
    - `Slider`: wrapper uses `min-h-[24px]`; the native `<input type="range">` overlays the wrapper with `absolute inset-0 w-full h-full`.
    - `Button`, `Input`, `SelectTrigger`, `Textarea`: padding + line-height produce ≥32 px at every size.
-2. **Regression test**: [`tests/a11y/touch-targets.test.tsx`](../tests/a11y/touch-targets.test.tsx) renders every interactive primitive at every size variant and asserts the computed effective height via a className→pixel map. jsdom does not compute CSS layout; className inspection substitutes for real measurement.
+2. **Regression test**: [`tests/a11y/touchTargets.test.tsx`](../tests/a11y/touchTargets.test.tsx) renders every interactive primitive at every size variant and asserts the computed effective height via a className→pixel map. jsdom does not compute CSS layout; className inspection substitutes for real measurement.
 3. **Lint rule**: `nuka/no-sub-touch-target-sizes` flags Tailwind classes that would produce <24 px when applied as a `<Component>.variants.ts` variant value. Scope is narrow by design: it does not inspect base class arrays (sub-element dimensions live there legitimately) or compound variants.
 
 ### WCAG 2.5.5 AAA (44×44)
@@ -27,4 +27,4 @@ Cosmetic sub-elements inside a wrapper that already satisfies 24×24 (e.g. the C
 ## Further reading
 
 - [WCAG 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
-- [ADR-051](./DECISIONS.md) — the defense-in-depth enforcement of this invariant
+- [ADR 5](./adr/0005-release-1-1-4-generated-safelist-surface-focus-ring-touch-targets-typography-data-slot.md) — the defense-in-depth enforcement of this invariant

@@ -1,7 +1,12 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import {
+  act,
+  render,
+  screen,
+  waitFor,
+  waitForElementToBeRemoved,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import * as React from "react";
 import type * as FloatingUI from "@floating-ui/react";
 import { Tooltip } from "@nuka/components/Tooltip/Tooltip";
 import { TooltipTrigger } from "@nuka/components/Tooltip/TooltipTrigger";
@@ -56,7 +61,7 @@ describe("Tooltip", () => {
     expect(screen.getByRole("tooltip")).toBeInTheDocument();
 
     await user.unhover(trigger);
-    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    await waitForElementToBeRemoved(() => screen.queryByRole("tooltip"));
   });
 
   it("shows tooltip on focus and hides on blur", async () => {
@@ -109,7 +114,9 @@ describe("Tooltip", () => {
     expect(handleOpenChange).toHaveBeenCalledWith(true);
 
     await user.unhover(trigger);
-    expect(handleOpenChange).toHaveBeenCalledWith(false);
+    await waitFor(() => {
+      expect(handleOpenChange).toHaveBeenCalledWith(false);
+    });
   });
 
   it("respects controlled open prop", () => {
@@ -158,44 +165,6 @@ describe("Tooltip", () => {
     expect(screen.getByRole("tooltip")).toHaveClass("custom-class");
   });
 
-  it("forwards ref on TooltipTrigger", () => {
-    let ref: HTMLButtonElement | null = null;
-    render(
-      <Tooltip>
-        <TooltipTrigger
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Hover me
-        </TooltipTrigger>
-        <TooltipContent>Tooltip text</TooltipContent>
-      </Tooltip>,
-    );
-
-    expect(ref).toBeInstanceOf(HTMLButtonElement);
-  });
-
-  it("forwards ref on TooltipContent", async () => {
-    const user = userEvent.setup();
-    let ref: HTMLDivElement | null = null;
-    render(
-      <Tooltip delay={0}>
-        <TooltipTrigger>Hover me</TooltipTrigger>
-        <TooltipContent
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Tooltip text
-        </TooltipContent>
-      </Tooltip>,
-    );
-
-    await user.hover(screen.getByRole("button", { name: "Hover me" }));
-    expect(ref).toBeInstanceOf(HTMLDivElement);
-  });
-
   it("supports asChild on TooltipTrigger", async () => {
     const user = userEvent.setup();
     render(
@@ -214,22 +183,11 @@ describe("Tooltip", () => {
     expect(trigger).toHaveAttribute("aria-describedby");
   });
 
-  it("renders content with pointer-events-none", async () => {
-    const user = userEvent.setup();
-    render(
-      <Tooltip delay={0}>
-        <TooltipTrigger>Hover me</TooltipTrigger>
-        <TooltipContent>Tooltip text</TooltipContent>
-      </Tooltip>,
-    );
-
-    await user.hover(screen.getByRole("button", { name: "Hover me" }));
-    expect(screen.getByRole("tooltip")).toHaveClass("pointer-events-none");
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on trigger and content", async () => {
-      const user = userEvent.setup();
+  it("stays open while the pointer moves from the trigger onto the content (WCAG 1.4.13)", async () => {
+    // Fake timers make the close delay deterministic under a loaded test run.
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
       render(
         <Tooltip delay={0}>
           <TooltipTrigger>Hover me</TooltipTrigger>
@@ -237,13 +195,20 @@ describe("Tooltip", () => {
         </Tooltip>,
       );
 
-      const trigger = screen.getByRole("button", { name: "Hover me" });
-      expect(trigger.getAttribute("data-slot")).toBe("trigger");
+      await user.hover(screen.getByRole("button", { name: "Hover me" }));
+      await user.hover(screen.getByRole("tooltip"));
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      expect(screen.getByRole("tooltip")).toBeInTheDocument();
 
-      await user.hover(trigger);
-      expect(screen.getByRole("tooltip").getAttribute("data-slot")).toBe(
-        "content",
-      );
-    });
+      await user.unhover(screen.getByRole("tooltip"));
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

@@ -1,16 +1,8 @@
 "use client";
 import * as React from "react";
-import {
-  useFloating,
-  useDismiss,
-  useRole,
-  useInteractions,
-  offset,
-  flip,
-  shift,
-  autoUpdate,
-} from "@floating-ui/react";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
+import { useDismiss, useRole, useInteractions } from "@floating-ui/react";
+import { useFloatingPopover } from "@nuka/hooks/useFloatingPopover";
+import { useControllableState } from "@nuka/hooks/useControllableState";
 import { DatePickerContext } from "@nuka/components/DatePicker/DatePicker.context";
 import type { DatePickerContextValue } from "@nuka/components/DatePicker/DatePicker.context";
 import {
@@ -77,12 +69,11 @@ function DatePicker({
     [selectedDate, today, min, max],
   );
 
-  const { refs, floatingStyles, context } = useFloating({
+  const { refs, floatingStyles, context } = useFloatingPopover({
     open,
     onOpenChange: handleOpenChange,
     placement: "bottom-start",
-    middleware: [offset(8), flip(), shift({ padding: 8 })],
-    whileElementsMounted: autoUpdate,
+    offset: 8,
   });
 
   const dismiss = useDismiss(context);

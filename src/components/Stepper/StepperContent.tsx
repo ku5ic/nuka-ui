@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { useStepperContext } from "@nuka/components/Stepper/Stepper.context";
 
@@ -17,7 +17,7 @@ function StepperContent({ ref, className, ...props }: StepperContentProps) {
         "flex flex-col",
         orientation === "horizontal"
           ? "w-0 mt-(--space-1) items-center text-center"
-          : "flex-1 min-w-0 pt-(--space-0.5)",
+          : "flex-1 min-w-0 pt-(--space-0-5)",
         className,
       )}
       data-slot="content"

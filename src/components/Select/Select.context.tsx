@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import type { useFloating } from "@floating-ui/react";
 
 export interface SelectContextValue {
   open: boolean;
@@ -21,6 +22,14 @@ export interface SelectContextValue {
   getOptionRef: (value: string) => HTMLElement | null | undefined;
   isOptionDisabled: (value: string) => boolean;
   registerDisabledOption: (value: string, disabled: boolean) => void;
+  refs: ReturnType<typeof useFloating>["refs"];
+  floatingStyles: React.CSSProperties;
+  getReferenceProps: (
+    userProps?: React.HTMLProps<Element>,
+  ) => Record<string, unknown>;
+  getFloatingProps: (
+    userProps?: React.HTMLProps<HTMLElement>,
+  ) => Record<string, unknown>;
 }
 
 const SelectContext = React.createContext<SelectContextValue | undefined>(

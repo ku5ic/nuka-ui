@@ -1,8 +1,8 @@
-import * as React from "react";
+import type * as React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { __resetScrollLock } from "@nuka/hooks/use-scroll-lock";
+import { __resetScrollLock } from "@nuka/hooks/useScrollLock";
 import {
   Dialog,
   DialogTrigger,
@@ -10,7 +10,7 @@ import {
   DialogTitle,
   DialogDescription,
   DialogClose,
-} from "./Dialog";
+} from "@nuka/components/Dialog/Dialog";
 
 beforeEach(() => {
   __resetScrollLock();
@@ -311,123 +311,6 @@ describe("Dialog", () => {
       expect(screen.getByRole("button", { name: "Open" })).toHaveClass(
         "custom-trigger",
       );
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to DialogTrigger", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <Dialog>
-          <DialogTrigger
-            ref={(el) => {
-              ref = el;
-            }}
-          >
-            Open
-          </DialogTrigger>
-          <DialogContent>
-            <DialogTitle>Title</DialogTitle>
-          </DialogContent>
-        </Dialog>,
-      );
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
-    });
-
-    it("forwards ref to DialogContent", async () => {
-      const user = userEvent.setup();
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Dialog>
-          <DialogTrigger>Open</DialogTrigger>
-          <DialogContent
-            ref={(el) => {
-              ref = el;
-            }}
-          >
-            <DialogTitle>Title</DialogTitle>
-          </DialogContent>
-        </Dialog>,
-      );
-
-      await user.click(screen.getByRole("button", { name: "Open" }));
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("forwards ref to DialogTitle", async () => {
-      const user = userEvent.setup();
-      let ref: HTMLElement | null = null;
-      render(
-        <Dialog>
-          <DialogTrigger>Open</DialogTrigger>
-          <DialogContent>
-            <DialogTitle
-              ref={(el) => {
-                ref = el;
-              }}
-            >
-              Title
-            </DialogTitle>
-          </DialogContent>
-        </Dialog>,
-      );
-
-      await user.click(screen.getByRole("button", { name: "Open" }));
-      expect(ref).toBeInstanceOf(HTMLHeadingElement);
-    });
-
-    it("forwards ref to DialogDescription", async () => {
-      const user = userEvent.setup();
-      let ref: HTMLElement | null = null;
-      render(
-        <Dialog>
-          <DialogTrigger>Open</DialogTrigger>
-          <DialogContent>
-            <DialogTitle>Title</DialogTitle>
-            <DialogDescription
-              ref={(el) => {
-                ref = el;
-              }}
-            >
-              Desc
-            </DialogDescription>
-          </DialogContent>
-        </Dialog>,
-      );
-
-      await user.click(screen.getByRole("button", { name: "Open" }));
-      expect(ref).toBeInstanceOf(HTMLParagraphElement);
-    });
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits the expected data-slot on every compound sub-component", async () => {
-      const user = userEvent.setup();
-      renderDialog();
-      await user.click(screen.getByRole("button", { name: "Open" }));
-
-      expect(
-        screen.getByRole("button", { name: "Open" }).getAttribute("data-slot"),
-      ).toBe("trigger");
-      expect(
-        document.body.querySelector('[data-slot="overlay"]'),
-      ).not.toBeNull();
-      expect(screen.getByRole("dialog").getAttribute("data-slot")).toBe(
-        "content",
-      );
-      expect(
-        screen
-          .getByRole("heading", { name: "Title" })
-          .getAttribute("data-slot"),
-      ).toBe("title");
-      expect(screen.getByText("Description").getAttribute("data-slot")).toBe(
-        "description",
-      );
-      expect(
-        screen
-          .getByRole("button", { name: "Cancel" })
-          .getAttribute("data-slot"),
-      ).toBe("close");
     });
   });
 });

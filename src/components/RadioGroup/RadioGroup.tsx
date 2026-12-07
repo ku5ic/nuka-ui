@@ -1,9 +1,9 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { getRovingIndex } from "@nuka/utils/roving-index";
-import { useFormFieldProps } from "@nuka/hooks/use-form-field-props";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
+import { getRovingIndex } from "@nuka/utils/rovingIndex";
+import { useFormFieldProps } from "@nuka/hooks/useFormFieldProps";
+import { useControllableState } from "@nuka/hooks/useControllableState";
 import { RadioGroupContext } from "@nuka/components/RadioGroup/RadioGroup.context";
 import type { RadioGroupContextValue } from "@nuka/components/RadioGroup/RadioGroup.context";
 

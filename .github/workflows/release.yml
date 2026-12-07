@@ -4,13 +4,8 @@ on:
   push:
     branches: [main]
 
-# contents/pull-requests: required for Changesets to open PRs and create GitHub releases.
-# id-token: required for npm trusted publishing (OIDC). Without it the npm CLI cannot
-# request a short-lived OIDC token and silently falls back to token auth (or fails).
 permissions:
-  contents: write
-  pull-requests: write
-  id-token: write
+  contents: read
 
 # One release at a time; never cancel in-progress runs
 concurrency:
@@ -18,9 +13,62 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # The pnpm version lives here, not in a packageManager field. A pinned
+      # pnpm 12 writes a two-document lockfile that Dependabot alerts can't read.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12.26.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22.22"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Format check
+        run: pnpm run format:check
+
+      - name: Test
+        run: pnpm test
+
+      - name: Test ESLint plugin
+        run: pnpm run test:eslint-plugin
+
+      - name: Verify dist directives and public API
+        run: pnpm run test:dist
+
   release:
     name: Release
     runs-on: ubuntu-latest
+    needs: verify
+    # contents/pull-requests: required for Changesets to open PRs and create GitHub releases.
+    # id-token: required for npm trusted publishing (OIDC). Without it pnpm publish cannot
+    # request a short-lived OIDC token and falls back to token auth (or fails).
+    # The verify job runs the test toolchain without these scopes.
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -28,56 +76,36 @@ jobs:
           # Full history required for Changesets version detection
           fetch-depth: 0
 
+      # The pnpm version lives here, not in a packageManager field. A pinned
+      # pnpm 12 writes a two-document lockfile that Dependabot alerts can't read.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12.26.0
+
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: 22
-          cache: npm
+          node-version: "22.22"
+          cache: pnpm
           registry-url: "https://registry.npmjs.org"
 
-      # setup-node@v6 with Node 22 ships an npm older than 11.5.1, which is the floor
-      # for trusted publishing / OIDC detection. Pin a known-good version rather than
-      # @latest so a future npm release cannot change publish behavior without a commit.
-      - name: Update npm for OIDC support
-        run: npm install -g npm@11
-
       - name: Install dependencies
-        run: npm ci
-
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Format check
-        run: npm run format:check
-
-      - name: Test
-        run: npm test
-
-      - name: Test ESLint plugin
-        run: npm run test:eslint-plugin
-
-      - name: Verify dist directives and public API
-        run: npm run test:dist
+        run: pnpm install --frozen-lockfile
 
       - name: Build
-        run: npm run build
+        run: pnpm run build
 
       # NODE_AUTH_TOKEN is intentionally removed. With id-token: write above and a
-      # trusted publisher configured on npmjs.com, the npm CLI authenticates via OIDC
-      # and publishes provenance automatically. The action's github-token input
+      # trusted publisher configured on npmjs.com, changeset publish runs pnpm publish,
+      # which authenticates via OIDC. The action's github-token input
       # defaults to the workflow GITHUB_TOKEN for the version PR and GitHub release.
       - name: Create release PR or publish
         uses: changesets/action@v2
         with:
-          # version-script: regenerates package-lock.json after the bump so the lockfile
+          # version-script: regenerates pnpm-lock.yaml after the bump so the lockfile
           # never lags package.json (changeset version alone does not touch it).
-          version-script: npm run version
-          publish-script: npm run release
+          version-script: pnpm run version
+          publish-script: pnpm run release
           pr-title: "chore: version packages"
           commit-message: "chore: version packages"

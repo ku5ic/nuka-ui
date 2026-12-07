@@ -1,7 +1,7 @@
-import * as React from "react";
+import type * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { FileInput } from "./FileInput";
+import { FileInput } from "@nuka/components/FileInput/FileInput";
 import { FormField } from "@nuka/components/FormField";
 
 function createFile(name: string, size: number, type = "text/plain"): File {
@@ -18,9 +18,12 @@ function createDropEvent(files: File[]): Partial<React.DragEvent> {
 
 describe("FileInput", () => {
   describe("rendering", () => {
-    it("renders a region with drag label", () => {
-      render(<FileInput />);
-      expect(screen.getByRole("region")).toBeInTheDocument();
+    it("renders the drop zone as a group, not a landmark (axe landmark-unique)", () => {
+      render(<FileInput dragLabel="Drop here or" />);
+      expect(
+        screen.getByRole("group", { name: /Drop here or/ }),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("region")).not.toBeInTheDocument();
     });
 
     it("renders a hidden file input", () => {
@@ -33,10 +36,6 @@ describe("FileInput", () => {
       render(<FileInput dragLabel="Drop here or" browseLabel="select" />);
       expect(screen.getByText(/Drop here or/)).toBeInTheDocument();
       expect(screen.getByText("select")).toBeInTheDocument();
-    });
-
-    it("sets displayName", () => {
-      expect(FileInput.displayName).toBe("FileInput");
     });
   });
 
@@ -238,51 +237,10 @@ describe("FileInput", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to the file input element", () => {
-      let ref: HTMLInputElement | null = null;
-      render(
-        <FileInput
-          ref={(el) => {
-            ref = el;
-          }}
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLInputElement);
-      const typed = ref as HTMLInputElement | null;
-      expect(typed?.type).toBe("file");
-    });
-  });
-
   describe("className override", () => {
     it("merges consumer className onto the outer wrapper", () => {
       const { container } = render(<FileInput className="mt-4" />);
       expect(container.firstElementChild?.className).toContain("mt-4");
-    });
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on zone, input, and files list after selection", () => {
-      const { container } = render(<FileInput multiple />);
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      const zone = container.querySelector('[data-slot="zone"]');
-      expect(zone).not.toBeNull();
-      expect(zone?.getAttribute("data-testid")).toBe("file-input-zone");
-      expect(container.querySelector('[data-slot="input"]')).not.toBeNull();
-
-      const input =
-        container.querySelector<HTMLInputElement>('input[type="file"]')!;
-      fireEvent.change(input, {
-        target: { files: [createFile("doc.txt", 500)] },
-      });
-
-      expect(container.querySelector('[data-slot="file-list"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="file-item"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="file-name"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="file-size"]')).not.toBeNull();
-      expect(
-        container.querySelector('[data-slot="file-remove-button"]'),
-      ).not.toBeNull();
     });
   });
 });

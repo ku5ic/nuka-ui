@@ -1,3 +1,5 @@
+// Exceeds 200 lines: 20 compound variants (5 variants x 4 intents), each class
+// written out so Tailwind's scanner finds it.
 import { cva, type VariantProps } from "@nuka/utils/variants";
 
 export const buttonVariants = cva(
@@ -6,20 +8,24 @@ export const buttonVariants = cva(
     "font-[number:var(--font-weight-medium)] leading-none whitespace-nowrap",
     "rounded-(--radius-md)",
     "border",
-    "transition-colors duration-150",
+    "transition-colors duration-(--nuka-duration-quick)",
     "focus-visible:outline-2 focus-visible:outline-offset-2",
     "focus-visible:outline-(--nuka-border-focus)",
-    "disabled:pointer-events-none disabled:opacity-50",
+    "disabled:pointer-events-none",
     "cursor-pointer",
   ],
   {
     variants: {
       variant: {
-        primary: ["border-transparent"],
-        secondary: [],
-        outline: ["bg-transparent"],
-        ghost: ["bg-transparent", "border-transparent"],
+        primary: [
+          "border-transparent",
+          "disabled:bg-(--nuka-accent-bg-disabled) disabled:text-(--nuka-text-disabled)",
+        ],
+        secondary: ["disabled:opacity-50"],
+        outline: ["bg-transparent", "disabled:opacity-50"],
+        ghost: ["bg-transparent", "border-transparent", "disabled:opacity-50"],
         link: [
+          "disabled:opacity-50",
           "bg-transparent",
           "border-transparent",
           "underline-offset-4",
@@ -42,7 +48,7 @@ export const buttonVariants = cva(
     },
 
     // Manual matrix: includes `link` variant (5th axis) and per-cell hover/active
-    // states that intentCompoundVariants() does not cover. See ADR-001.
+    // states that intentCompoundVariants() does not cover. See ADR 2.
     compoundVariants: [
       {
         variant: "primary",

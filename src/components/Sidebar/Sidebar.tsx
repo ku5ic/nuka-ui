@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { useSidebarContext } from "@nuka/components/Sidebar/Sidebar.context";
 import {
@@ -43,7 +43,7 @@ function Sidebar({ ref, className, children, ...props }: SidebarProps) {
         "flex h-full flex-col",
         "border-r border-(--nuka-border-base)",
         "bg-(--nuka-bg-base)",
-        "transition-[width] duration-200 ease-in-out",
+        "transition-[width] duration-(--nuka-duration-base) ease-in-out",
         "motion-reduce:transition-none",
         "overflow-hidden shrink-0",
         // w-64 (256px) expanded, w-14 (56px) collapsed: layout-specific widths, no matching design tokens

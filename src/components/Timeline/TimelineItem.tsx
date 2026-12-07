@@ -3,7 +3,7 @@
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Text } from "@nuka/components/Text";
-import { textVariants } from "@nuka/components/Text/Text.variants";
+import { textVariants } from "@nuka/components/Text";
 import {
   resolveResponsiveClasses,
   textSizeClasses,

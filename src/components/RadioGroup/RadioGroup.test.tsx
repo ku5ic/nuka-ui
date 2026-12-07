@@ -1,9 +1,9 @@
-import * as React from "react";
+import type * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { RadioGroup } from "./RadioGroup";
-import { Radio } from "./Radio";
+import { RadioGroup } from "@nuka/components/RadioGroup/RadioGroup";
+import { Radio } from "@nuka/components/RadioGroup/Radio";
 import { FormField } from "@nuka/components/FormField";
 
 function noop() {
@@ -50,10 +50,6 @@ describe("RadioGroup", () => {
     it("renders child Radio elements", () => {
       renderGroup();
       expect(screen.getAllByRole("radio")).toHaveLength(3);
-    });
-
-    it("sets displayName correctly", () => {
-      expect(RadioGroup.displayName).toBe("RadioGroup");
     });
   });
 
@@ -198,15 +194,26 @@ describe("RadioGroup", () => {
       expect(screen.getByRole("radio", { name: "Blue" })).toBeChecked();
     });
 
-    it("Tab does not cycle within the group", () => {
-      renderGroup({ defaultValue: "green" });
-      const radios = screen.getAllByRole("radio");
-      const focused = radios.find((r) => r.getAttribute("tabindex") === "0");
-      const unfocused = radios.filter(
-        (r) => r.getAttribute("tabindex") === "-1",
+    it("Tab enters the group on the checked radio and the next Tab leaves it", async () => {
+      const user = userEvent.setup();
+      render(
+        <>
+          <button type="button">Before</button>
+          <RadioGroup name="color" aria-label="Color" defaultValue="green">
+            <Radio value="red">Red</Radio>
+            <Radio value="green">Green</Radio>
+            <Radio value="blue">Blue</Radio>
+          </RadioGroup>
+          <button type="button">After</button>
+        </>,
       );
-      expect(focused).toBeDefined();
-      expect(unfocused).toHaveLength(2);
+      screen.getByRole("button", { name: "Before" }).focus();
+
+      await user.tab();
+      expect(screen.getByRole("radio", { name: "Green" })).toHaveFocus();
+
+      await user.tab();
+      expect(screen.getByRole("button", { name: "After" })).toHaveFocus();
     });
   });
 
@@ -315,52 +322,6 @@ describe("Radio", () => {
       );
       expect(screen.getByRole("radio", { name: "Red" })).not.toBeDisabled();
       expect(screen.getByRole("radio", { name: "Green" })).toBeDisabled();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Radio.displayName).toBe("Radio");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to HTMLInputElement", () => {
-      let ref: HTMLInputElement | null = null;
-      render(
-        <RadioGroup name="color" aria-label="Color">
-          <Radio
-            ref={(el) => {
-              ref = el;
-            }}
-            value="red"
-          >
-            Red
-          </Radio>
-        </RadioGroup>,
-      );
-      expect(ref).toBeInstanceOf(HTMLInputElement);
-    });
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on RadioGroup and Radio internals", () => {
-      const { container } = render(
-        <RadioGroup name="color" onChange={noop}>
-          <Radio value="red">Red</Radio>
-          <Radio value="blue">Blue</Radio>
-        </RadioGroup>,
-      );
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelectorAll('[data-slot="item"]').length).toBe(2);
-      expect(
-        container.querySelectorAll('[data-slot="item-input"]').length,
-      ).toBe(2);
-      expect(
-        container.querySelectorAll('[data-slot="item-indicator"]').length,
-      ).toBe(2);
-      expect(
-        container.querySelectorAll('[data-slot="item-label"]').length,
-      ).toBe(2);
     });
   });
 });

@@ -9,57 +9,59 @@ semantic tokens. Primitives stay untouched unless you are building an entirely n
 
 ## Token-to-background contrast pairs
 
-Every token that carries a contrast obligation is listed below. Ratios come from inline
-comments in `src/styles/tokens.css`. Tokens without a documented ratio are marked
-"not verified".
+Every token that carries a contrast obligation is listed below, with the same ratios as
+the inline comments in `src/styles/tokens.css`. Ratios are WCAG 2 contrast after mapping
+each OKLCH color into sRGB. A `*` marks a pair with a color outside sRGB, which a
+wide-gamut display renders differently.
 
 ### Light theme
 
-| Token                 | Background                                                        | Ratio        | WCAG | Notes                                                                                          |
-| --------------------- | ----------------------------------------------------------------- | ------------ | ---- | ---------------------------------------------------------------------------------------------- |
-| `--nuka-accent-text`  | `--nuka-bg-base` (neutral-0)                                      | 7.74:1       | AAA  | accent-500 on white                                                                            |
-| `--nuka-accent-fg`    | `--nuka-accent-bg` (accent-500)                                   | 7.74:1       | AAA  | white on accent-500                                                                            |
-| `--nuka-success-fg`   | `--nuka-success-base` (success-300)                               | 5.51:1       | AA   | white on filled success surface                                                                |
-| `--nuka-warning-fg`   | `--nuka-warning-base` (warning-300)                               | 7.11:1       | AAA  | dark fg, amber cannot pass 4.5:1 with white                                                    |
-| `--nuka-danger-fg`    | `--nuka-danger-base` (danger-300)                                 | 4.65:1       | AA   | white on filled danger surface                                                                 |
-| `--nuka-info-fg`      | `--nuka-info-base` (info-300)                                     | 4.69:1       | AA   | white on filled info surface                                                                   |
-| `--nuka-text-base`    | `--nuka-bg-base`                                                  | not verified |      | neutral-900 on neutral-0                                                                       |
-| `--nuka-text-muted`   | `--nuka-bg-base`                                                  | not verified |      | neutral-600 on neutral-0                                                                       |
-| `--nuka-text-subtle`  | `--nuka-bg-base`                                                  | not verified |      | neutral-400 on neutral-0; intended for decorative/non-essential text only                      |
-| `--nuka-success-text` | `--nuka-success-bg`                                               | not verified |      | success-500 on success-100                                                                     |
-| `--nuka-warning-text` | `--nuka-warning-bg`                                               | not verified |      | warning-500 on warning-100                                                                     |
-| `--nuka-danger-text`  | `--nuka-danger-bg`                                                | not verified |      | danger-500 on danger-100                                                                       |
-| `--nuka-info-text`    | `--nuka-info-bg`                                                  | not verified |      | info-500 on info-100                                                                           |
-| `--nuka-border-focus` | `--nuka-bg-emphasis` (neutral-900) under `data-surface="inverse"` | ~6.9:1       | AA   | accent-400 on neutral-900; see [Surface-level token overrides](#surface-level-token-overrides) |
+| Token                 | Background                                                        | Ratio   | WCAG | Notes                                                                                          |
+| --------------------- | ----------------------------------------------------------------- | ------- | ---- | ---------------------------------------------------------------------------------------------- |
+| `--nuka-accent-text`  | `--nuka-bg-base` (neutral-0)                                      | 7.73:1  | AAA  | accent-500 on white                                                                            |
+| `--nuka-accent-fg`    | `--nuka-accent-bg` (accent-500)                                   | 7.73:1  | AAA  | white on accent-500                                                                            |
+| `--nuka-success-fg`   | `--nuka-success-base` (success-300)                               | 5.06:1* | AA   | white on filled success surface                                                                |
+| `--nuka-warning-fg`   | `--nuka-warning-base` (warning-300)                               | 7.27:1* | AAA  | dark fg, amber cannot pass 4.5:1 with white                                                    |
+| `--nuka-danger-fg`    | `--nuka-danger-base` (danger-300)                                 | 5.24:1  | AA   | white on filled danger surface                                                                 |
+| `--nuka-info-fg`      | `--nuka-info-base` (info-300)                                     | 5.00:1* | AA   | white on filled info surface                                                                   |
+| `--nuka-text-base`    | `--nuka-bg-base`                                                  | 18.13:1 | AAA  | neutral-900 on neutral-0                                                                       |
+| `--nuka-text-muted`   | `--nuka-bg-base`                                                  | 7.57:1  | AAA  | neutral-600 on neutral-0                                                                       |
+| `--nuka-text-subtle`  | `--nuka-bg-base`                                                  | 4.74:1  | AA   | neutral-500 on neutral-0                                                                       |
+| `--nuka-success-text` | `--nuka-success-bg`                                               | 7.84:1* | AAA  | success-500 on success-100                                                                     |
+| `--nuka-warning-text` | `--nuka-warning-bg`                                               | 5.52:1* | AA   | warning-500 on warning-100                                                                     |
+| `--nuka-danger-text`  | `--nuka-danger-bg`                                                | 7.28:1* | AAA  | danger-500 on danger-100                                                                       |
+| `--nuka-info-text`    | `--nuka-info-bg`                                                  | 7.37:1* | AAA  | info-500 on info-100                                                                           |
+| `--nuka-border-focus` | `--nuka-bg-emphasis` (neutral-900) under `data-surface="inverse"` | ~6.9:1  | AA   | accent-400 on neutral-900; see [Surface-level token overrides](#surface-level-token-overrides) |
 
 ### Dark theme
 
-| Token                 | Background                                                      | Ratio        | WCAG | Notes                                                                                    |
-| --------------------- | --------------------------------------------------------------- | ------------ | ---- | ---------------------------------------------------------------------------------------- |
-| `--nuka-accent-text`  | `--nuka-bg-muted` (38% L)                                       | 6.74:1       | AA   | accent-300; minimum across dark surfaces                                                 |
-| `--nuka-accent-fg`    | `--nuka-accent-bg` (accent-500)                                 | 7.74:1       | AAA  | same pairing as light                                                                    |
-| `--nuka-success-fg`   | `--nuka-success-base` (success-250)                             | 4.65:1       | AA   | dark fg on lighter surface                                                               |
-| `--nuka-warning-fg`   | `--nuka-warning-base` (warning-300)                             | 7.30:1       | AAA  | dark fg; valid on warning-base only, not warning-bg                                      |
-| `--nuka-danger-fg`    | `--nuka-danger-base` (danger-250)                               | 5.04:1       | AA   | dark fg on lighter surface                                                               |
-| `--nuka-info-fg`      | `--nuka-info-base` (info-300)                                   | not verified |      | dark fg on dark-mode info surface                                                        |
-| `--nuka-text-base`    | `--nuka-bg-base`                                                | not verified |      | neutral-150 on dark-base (30% L)                                                         |
-| `--nuka-text-muted`   | `--nuka-bg-base`                                                | not verified |      | 68% L on dark-base (30% L)                                                               |
-| `--nuka-text-subtle`  | `--nuka-bg-base`                                                | not verified |      | 46% L on dark-base (30% L)                                                               |
-| `--nuka-success-text` | `--nuka-success-bg`                                             | not verified |      | success-200 on success-600                                                               |
-| `--nuka-warning-text` | `--nuka-warning-bg`                                             | not verified |      | warning-200 on warning-600                                                               |
-| `--nuka-danger-text`  | `--nuka-danger-bg`                                              | not verified |      | danger-200 on danger-600                                                                 |
-| `--nuka-info-text`    | `--nuka-info-bg`                                                | not verified |      | info-200 on info-600                                                                     |
-| `--nuka-border-focus` | `--nuka-bg-emphasis` (neutral-0) under `data-surface="inverse"` | ~7.8:1       | AA   | accent-500 on white; see [Surface-level token overrides](#surface-level-token-overrides) |
+| Token                 | Background                                                      | Ratio    | WCAG | Notes                                                                                    |
+| --------------------- | --------------------------------------------------------------- | -------- | ---- | ---------------------------------------------------------------------------------------- |
+| `--nuka-accent-text`  | `--nuka-bg-muted` (38% L)                                       | 6.73:1   | AA   | accent-300; minimum across dark surfaces                                                 |
+| `--nuka-accent-fg`    | `--nuka-accent-bg` (accent-500)                                 | 7.73:1   | AAA  | same pairing as light                                                                    |
+| `--nuka-success-fg`   | `--nuka-success-base` (success-250)                             | 4.99:1   | AA   | dark fg on lighter surface                                                               |
+| `--nuka-warning-fg`   | `--nuka-warning-base` (warning-300)                             | 7.27:1*  | AAA  | dark fg; valid on warning-base only, not warning-bg                                      |
+| `--nuka-danger-fg`    | `--nuka-danger-base` (danger-250)                               | 4.53:1   | AA   | dark fg on lighter surface                                                               |
+| `--nuka-info-fg`      | `--nuka-info-base` (info-250)                                   | 5.37:1*  | AA   | dark fg on dark-mode info surface                                                        |
+| `--nuka-text-base`    | `--nuka-bg-base`                                                | 11.10:1  | AAA  | neutral-150 on dark-base (30% L)                                                         |
+| `--nuka-text-muted`   | `--nuka-bg-base`                                                | 4.63:1   | AA   | 76% L; minimum across dark surfaces (on bg-muted), 6.33:1 on dark-base                   |
+| `--nuka-text-subtle`  | `--nuka-bg-base`                                                | 4.75:1   | AA   | 68% L on dark-base (30% L)                                                               |
+| `--nuka-success-text` | `--nuka-success-bg`                                             | 8.50:1   | AAA  | success-200 on success-600                                                               |
+| `--nuka-warning-text` | `--nuka-warning-bg`                                             | 10.23:1* | AAA  | warning-200 on warning-600                                                               |
+| `--nuka-danger-text`  | `--nuka-danger-bg`                                              | 7.18:1*  | AAA  | danger-200 on danger-600                                                                 |
+| `--nuka-info-text`    | `--nuka-info-bg`                                                | 8.66:1*  | AAA  | info-200 on info-600                                                                     |
+| `--nuka-border-focus` | `--nuka-bg-emphasis` (neutral-0) under `data-surface="inverse"` | ~7.8:1   | AA   | accent-500 on white; see [Surface-level token overrides](#surface-level-token-overrides) |
 
 ### Primitive-level contrast notes
 
 These ratios are documented on the primitives themselves in `tokens.css`:
 
-| Primitive             | Pairing        | Ratio  | WCAG | Notes                            |
-| --------------------- | -------------- | ------ | ---- | -------------------------------- |
-| `--color-success-300` | neutral-950 on | 5.04:1 | AA   | dark-mode filled surface         |
-| `--color-danger-300`  | neutral-950 on | 4.59:1 | AA   | dark-mode filled surface         |
-| `--color-info-400`    | white on       | 4.69:1 | AA   | darkened from 55% L for contrast |
+| Primitive             | Pairing        | Ratio   | WCAG | Notes                                     |
+| --------------------- | -------------- | ------- | ---- | ----------------------------------------- |
+| `--color-success-250` | neutral-950 on | 4.99:1  | AA   | dark-mode filled surface                  |
+| `--color-danger-250`  | neutral-950 on | 4.53:1  | AA   | dark-mode filled surface                  |
+| `--color-info-250`    | neutral-950 on | 5.37:1* | AA   | dark-mode filled surface                  |
+| `--color-info-300`    | white on       | 5.00:1* | AA   | light filled surface, darkened from 55% L |
 
 ## Surface-level token overrides
 
@@ -103,7 +105,7 @@ inverse-on-root should nest:
       <div data-surface="inverse">...</div>
     </html>
 
-See [ADR-050](./DECISIONS.md) for the specificity reasoning and the alternatives
+See [ADR 5](./adr/0005-release-1-1-4-generated-safelist-surface-focus-ring-touch-targets-typography-data-slot.md) for the specificity reasoning and the alternatives
 that were considered.
 
 ### Tokens affected
@@ -126,21 +128,24 @@ These semantic tokens have no contrast obligation but are part of the themeable 
 
 ### Duration
 
-| Token                        | Default                      | Purpose               |
-| ---------------------------- | ---------------------------- | --------------------- |
-| `--nuka-duration-fast`       | `var(--duration-fast)`       | Micro-interactions    |
-| `--nuka-duration-base`       | `var(--duration-base)`       | Standard transitions  |
-| `--nuka-duration-slow`       | `var(--duration-slow)`       | Panel animations      |
-| `--nuka-duration-deliberate` | `var(--duration-deliberate)` | Full-page transitions |
+| Token                        | Default                      | Purpose                                         |
+| ---------------------------- | ---------------------------- | ----------------------------------------------- |
+| `--nuka-duration-instant`    | `var(--duration-instant)`    | Slider fill and thumb tracking (75 ms)          |
+| `--nuka-duration-fast`       | `var(--duration-fast)`       | Micro-interactions                              |
+| `--nuka-duration-quick`      | `var(--duration-quick)`      | Color and icon transitions on controls (150 ms) |
+| `--nuka-duration-base`       | `var(--duration-base)`       | Standard transitions                            |
+| `--nuka-duration-slow`       | `var(--duration-slow)`       | Panel animations                                |
+| `--nuka-duration-deliberate` | `var(--duration-deliberate)` | Full-page transitions                           |
 
 ### Z-index
 
-| Token               | Default             | Purpose             |
-| ------------------- | ------------------- | ------------------- |
-| `--nuka-z-header`   | `var(--z-header)`   | Sticky headers      |
-| `--nuka-z-dropdown` | `var(--z-dropdown)` | Menus, popovers     |
-| `--nuka-z-modal`    | `var(--z-modal)`    | Dialogs, sheets     |
-| `--nuka-z-toast`    | `var(--z-toast)`    | Toast notifications |
+| Token               | Default             | Purpose                                           |
+| ------------------- | ------------------- | ------------------------------------------------- |
+| `--nuka-z-header`   | `var(--z-header)`   | Sticky headers                                    |
+| `--nuka-z-dropdown` | `var(--z-dropdown)` | In-flow dropdowns (Nav submenu)                   |
+| `--nuka-z-modal`    | `var(--z-modal)`    | Dialogs, sheets                                   |
+| `--nuka-z-popover`  | `var(--z-popover)`  | Portaled overlays, above a dialog that opens them |
+| `--nuka-z-toast`    | `var(--z-toast)`    | Toast notifications                               |
 
 ### Input surfaces and borders
 
@@ -149,8 +154,8 @@ These semantic tokens have no contrast obligation but are part of the themeable 
 | `--nuka-input-bg`           | `var(--color-neutral-0)`   | `var(--color-neutral-dark-input)`          |
 | `--nuka-input-bg-disabled`  | `var(--color-neutral-100)` | `var(--color-neutral-800)`                 |
 | `--nuka-input-bg-readonly`  | `var(--color-neutral-50)`  | `var(--color-neutral-dark-input-readonly)` |
-| `--nuka-input-border`       | `var(--color-neutral-300)` | `var(--color-neutral-700)`                 |
-| `--nuka-input-border-hover` | `var(--color-neutral-400)` | `var(--color-neutral-500)`                 |
+| `--nuka-input-border`       | `var(--color-neutral-500)` | `var(--color-neutral-500)`                 |
+| `--nuka-input-border-hover` | `var(--color-neutral-600)` | `var(--color-neutral-400)`                 |
 
 ### Scrollbar
 

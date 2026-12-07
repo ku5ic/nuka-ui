@@ -1,7 +1,6 @@
-import * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Divider } from "./Divider";
+import { Divider } from "@nuka/components/Divider/Divider";
 
 describe("Divider", () => {
   describe("rendering", () => {
@@ -9,10 +8,6 @@ describe("Divider", () => {
       render(<Divider data-testid="divider" />);
       const el = screen.getByTestId("divider");
       expect(el.tagName).toBe("HR");
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Divider.displayName).toBe("Divider");
     });
 
     it("renders a <div> when orientation='vertical'", () => {

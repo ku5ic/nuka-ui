@@ -1,15 +1,12 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { composeRefs } from "@nuka/utils/slot";
-import { useMenuNavigation } from "@nuka/hooks/use-menu-navigation";
-import { Portal } from "@nuka/utils/portal";
+import { composeRefs } from "@nuka/utils/Slot";
+import { useMenuNavigation } from "@nuka/hooks/useMenuNavigation";
+import { Portal } from "@nuka/utils/Portal";
 import { useContextMenuContext } from "@nuka/components/ContextMenu/ContextMenu.context";
-import { menuContentVariants } from "@nuka/components/Menu/menuItemVariants";
-import {
-  MenuItemContext,
-  useAutoFocusFirstItem,
-} from "@nuka/components/Menu/MenuContentBase";
+import { menuContentVariants } from "@nuka/components/Menu";
+import { MenuItemContext, useAutoFocusFirstItem } from "@nuka/components/Menu";
 
 export interface ContextMenuContentProps extends React.HTMLAttributes<HTMLDivElement> {
   ref?: React.Ref<HTMLDivElement> | undefined;

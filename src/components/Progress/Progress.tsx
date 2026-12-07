@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import {
   progressTrackVariants,
@@ -34,7 +34,7 @@ function Progress({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={isIndeterminate ? undefined : value}
-      aria-label={label ?? "Loading"}
+      aria-label={label ?? (isIndeterminate ? "Loading" : "Progress")}
       className={cn(progressTrackVariants({ size }), className)}
       {...props}
     >

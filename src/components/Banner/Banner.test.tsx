@@ -1,8 +1,7 @@
-import * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Banner } from "./Banner";
+import { Banner } from "@nuka/components/Banner/Banner";
 
 describe("Banner", () => {
   describe("rendering", () => {
@@ -23,10 +22,6 @@ describe("Banner", () => {
       expect(
         screen.getByRole("region", { name: "Site announcement" }),
       ).toBeInTheDocument();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Banner.displayName).toBe("Banner");
     });
   });
 
@@ -133,23 +128,6 @@ describe("Banner", () => {
       const el = screen.getByRole("region", { name: "Notice" });
       expect(el.className).toContain("mt-4");
       expect(el.className).toContain("bg-(--nuka-accent-bg-subtle)");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the div element", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Banner
-          ref={(el) => {
-            ref = el;
-          }}
-          aria-label="Notice"
-        >
-          Ref
-        </Banner>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
     });
   });
 

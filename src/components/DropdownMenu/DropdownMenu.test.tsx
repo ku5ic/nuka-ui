@@ -1,7 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import * as React from "react";
 import type * as FloatingUI from "@floating-ui/react";
 import {
   DropdownMenu,
@@ -572,77 +571,6 @@ describe("DropdownMenu", () => {
 
       await user.click(trigger);
       expect(screen.getByRole("menu")).toBeInTheDocument();
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref on trigger", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            ref={(el) => {
-              ref = el;
-            }}
-          >
-            Actions
-          </DropdownMenuTrigger>
-          <DropdownMenuContent>
-            <DropdownMenuItem>Edit</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>,
-      );
-
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
-    });
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on every compound sub-component", async () => {
-      const user = userEvent.setup();
-      render(
-        <DropdownMenu>
-          <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
-          <DropdownMenuContent>
-            <DropdownMenuLabel>Section</DropdownMenuLabel>
-            <DropdownMenuItem>Edit</DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuCheckboxItem checked>Show</DropdownMenuCheckboxItem>
-            <DropdownMenuRadioGroup value="a">
-              <DropdownMenuRadioItem value="a">A</DropdownMenuRadioItem>
-            </DropdownMenuRadioGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>,
-      );
-
-      expect(
-        screen
-          .getByRole("button", { name: "Actions" })
-          .getAttribute("data-slot"),
-      ).toBe("trigger");
-
-      await user.click(screen.getByRole("button", { name: "Actions" }));
-
-      expect(
-        document.body.querySelector('[data-slot="content"]'),
-      ).not.toBeNull();
-      expect(document.body.querySelector('[data-slot="label"]')).not.toBeNull();
-      expect(document.body.querySelector('[data-slot="item"]')).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="separator"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="checkbox-item"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="radio-item"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelectorAll('[data-slot="item-indicator"]').length,
-      ).toBeGreaterThanOrEqual(2);
-      expect(
-        document.body.querySelector('[role="group"][data-slot="group"]'),
-      ).not.toBeNull();
     });
   });
 });

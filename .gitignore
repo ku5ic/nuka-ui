@@ -196,6 +196,7 @@ out
 /dist
 storybook-static
 coverage
+.vitest
 *.local
 stories/
 audit-report.md

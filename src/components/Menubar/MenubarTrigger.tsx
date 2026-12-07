@@ -1,7 +1,7 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { composeRefs } from "@nuka/utils/slot";
+import { composeRefs } from "@nuka/utils/Slot";
 import {
   useMenubarContext,
   useMenubarMenuContext,
@@ -80,7 +80,7 @@ function MenubarTrigger({
       aria-expanded={menu.open}
       className={cn(
         "inline-flex items-center justify-center",
-        "rounded-(--radius-sm) px-(--space-3) py-(--space-1.5)",
+        "rounded-(--radius-sm) px-(--space-3) py-(--space-1-5)",
         "text-sm font-[number:var(--font-weight-medium)]",
         "text-(--nuka-text-base)",
         "select-none cursor-default",

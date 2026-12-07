@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from "@nuka/utils/variants";
-import { fieldBaseClasses } from "@nuka/utils/field-base";
+import { fieldBaseClasses } from "@nuka/utils/fieldBase";
 
 export const textareaVariants = cva([...fieldBaseClasses, "resize-y"], {
   variants: {

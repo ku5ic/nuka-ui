@@ -1,9 +1,9 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { composeRefs } from "@nuka/utils/slot";
-import { Portal } from "@nuka/utils/portal";
-import { useFocusFirstInteractive } from "@nuka/hooks/use-focus-first-interactive";
+import { composeRefs } from "@nuka/utils/Slot";
+import { Portal } from "@nuka/utils/Portal";
+import { useFocusFirstInteractive } from "@nuka/hooks/useFocusFirstInteractive";
 import {
   NavigationMenuContentContext,
   useNavigationMenuContext,
@@ -50,9 +50,9 @@ function NavigationMenuContent({
         // values are standard DOM attributes and event handlers.
         {...floatingProps}
         className={cn(
-          "z-(--nuka-z-dropdown) min-w-48",
+          "z-(--nuka-z-popover) min-w-48",
           "rounded-(--radius-md) border border-(--nuka-border-base)",
-          "bg-(--nuka-bg-base) shadow-md",
+          "bg-(--nuka-bg-base) shadow-(--nuka-shadow-overlay)",
           "p-(--space-4)",
           "focus-visible:outline-none",
           itemCtx.open

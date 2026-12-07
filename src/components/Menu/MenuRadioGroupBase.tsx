@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { MenuRadioGroupContext } from "@nuka/components/Menu/Menu.context";
 
 export interface MenuRadioGroupBaseProps extends React.HTMLAttributes<HTMLDivElement> {
   ref?: React.Ref<HTMLDivElement> | undefined;
@@ -8,22 +9,6 @@ export interface MenuRadioGroupBaseProps extends React.HTMLAttributes<HTMLDivEle
   onValueChange?: (value: string) => void;
   "aria-label"?: string;
   "aria-labelledby"?: string;
-}
-
-const MenuRadioGroupContext = React.createContext<
-  | {
-      value: string;
-      onValueChange?: ((value: string) => void) | undefined;
-    }
-  | undefined
->(undefined);
-
-function useMenuRadioGroup() {
-  const ctx = React.use(MenuRadioGroupContext);
-  if (ctx === undefined) {
-    throw new Error("useMenuRadioGroup must be used within a MenuRadioGroup");
-  }
-  return ctx;
 }
 
 function MenuRadioGroupBase({
@@ -49,4 +34,4 @@ function MenuRadioGroupBase({
 
 MenuRadioGroupBase.displayName = "MenuRadioGroupBase";
 
-export { MenuRadioGroupBase, MenuRadioGroupContext, useMenuRadioGroup };
+export { MenuRadioGroupBase };

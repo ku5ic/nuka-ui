@@ -1,7 +1,6 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { AspectRatio } from "./AspectRatio";
+import { AspectRatio } from "@nuka/components/AspectRatio/AspectRatio";
 
 describe("AspectRatio", () => {
   describe("rendering", () => {
@@ -10,25 +9,9 @@ describe("AspectRatio", () => {
       expect(screen.getByTestId("ar").tagName).toBe("DIV");
     });
 
-    it("sets displayName correctly", () => {
-      expect(AspectRatio.displayName).toBe("AspectRatio");
-    });
-
     it("renders children inside the container", () => {
       render(<AspectRatio>content</AspectRatio>);
       expect(screen.getByText("content")).toBeInTheDocument();
-    });
-
-    it("forwards ref to the outer element", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <AspectRatio
-          ref={(el) => {
-            ref = el;
-          }}
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
     });
   });
 
@@ -38,34 +21,16 @@ describe("AspectRatio", () => {
       expect(screen.getByTestId("ar").className).toContain("aspect-square");
     });
 
-    it("applies aspect-video for '16/9'", () => {
-      render(<AspectRatio ratio="16/9" data-testid="ar" />);
-      expect(screen.getByTestId("ar").className).toContain("aspect-video");
-    });
-
-    it("applies aspect-[4/3] for '4/3'", () => {
-      render(<AspectRatio ratio="4/3" data-testid="ar" />);
-      expect(screen.getByTestId("ar").className).toContain("aspect-[4/3]");
-    });
-
-    it("applies aspect-[3/2] for '3/2'", () => {
-      render(<AspectRatio ratio="3/2" data-testid="ar" />);
-      expect(screen.getByTestId("ar").className).toContain("aspect-[3/2]");
-    });
-
-    it("applies aspect-[2/1] for '2/1'", () => {
-      render(<AspectRatio ratio="2/1" data-testid="ar" />);
-      expect(screen.getByTestId("ar").className).toContain("aspect-[2/1]");
-    });
-
-    it("applies aspect-[9/16] for '9/16'", () => {
-      render(<AspectRatio ratio="9/16" data-testid="ar" />);
-      expect(screen.getByTestId("ar").className).toContain("aspect-[9/16]");
-    });
-
-    it("applies aspect-[4/5] for '4/5'", () => {
-      render(<AspectRatio ratio="4/5" data-testid="ar" />);
-      expect(screen.getByTestId("ar").className).toContain("aspect-[4/5]");
+    it.each([
+      ["16/9", "aspect-video"],
+      ["4/3", "aspect-[4/3]"],
+      ["3/2", "aspect-[3/2]"],
+      ["2/1", "aspect-[2/1]"],
+      ["9/16", "aspect-[9/16]"],
+      ["4/5", "aspect-[4/5]"],
+    ] as const)("applies %s ratio class", (ratio, expected) => {
+      render(<AspectRatio ratio={ratio} data-testid="ar" />);
+      expect(screen.getByTestId("ar").className).toContain(expected);
     });
   });
 

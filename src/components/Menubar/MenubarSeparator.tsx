@@ -1,6 +1,6 @@
 "use client";
-import * as React from "react";
-import { MenuSeparatorBase } from "@nuka/components/Menu/MenuSeparatorBase";
+import type * as React from "react";
+import { MenuSeparatorBase } from "@nuka/components/Menu";
 
 export interface MenubarSeparatorProps extends React.HTMLAttributes<HTMLDivElement> {
   ref?: React.Ref<HTMLDivElement> | undefined;

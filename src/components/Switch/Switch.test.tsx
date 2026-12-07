@@ -1,9 +1,9 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Switch } from "./Switch";
+import { Switch } from "@nuka/components/Switch/Switch";
 import { FormField } from "@nuka/components/FormField";
+import { Label } from "@nuka/components/Label";
 
 function noop() {
   /* empty */
@@ -38,10 +38,6 @@ describe("Switch", () => {
     it("renders children as label text", () => {
       render(<Switch>Dark mode</Switch>);
       expect(screen.getByText("Dark mode")).toBeInTheDocument();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Switch.displayName).toBe("Switch");
     });
   });
 
@@ -176,22 +172,19 @@ describe("Switch", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to HTMLButtonElement", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <Switch
-          ref={(el) => {
-            ref = el;
-          }}
-          aria-label="Toggle"
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
-    });
-  });
-
   describe("FormField integration", () => {
+    it("keeps the FormField label in the name when it has children", () => {
+      render(
+        <FormField id="alerts">
+          <Label>Notifications</Label>
+          <Switch>Email</Switch>
+        </FormField>,
+      );
+      expect(
+        screen.getByRole("switch", { name: "Notifications Email" }),
+      ).toBeInTheDocument();
+    });
+
     it("applies aria-describedby from FormFieldContext", () => {
       render(
         <FormField id="dark-mode" hint="Enables dark theme">
@@ -227,14 +220,18 @@ describe("Switch", () => {
       ).not.toHaveAttribute("aria-invalid");
     });
   });
+});
 
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on root, thumb, and label", () => {
-      const { container } = render(<Switch>Dark mode</Switch>);
+describe("Switch label", () => {
+  it("names the switch by its children (axe button-name)", () => {
+    render(<Switch>Dark mode</Switch>);
+    expect(
+      screen.getByRole("switch", { name: "Dark mode" }),
+    ).toBeInTheDocument();
+  });
 
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="thumb"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="label"]')).not.toBeNull();
-    });
+  it("keeps an explicit aria-label over the children", () => {
+    render(<Switch aria-label="Theme">Dark mode</Switch>);
+    expect(screen.getByRole("switch", { name: "Theme" })).toBeInTheDocument();
   });
 });

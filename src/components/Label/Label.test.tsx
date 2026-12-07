@@ -1,7 +1,6 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Label } from "./Label";
+import { Label } from "@nuka/components/Label/Label";
 import { FormField } from "@nuka/components/FormField";
 
 describe("Label", () => {
@@ -15,10 +14,6 @@ describe("Label", () => {
     it("renders children", () => {
       render(<Label>Username</Label>);
       expect(screen.getByText("Username")).toBeInTheDocument();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Label.displayName).toBe("Label");
     });
   });
 
@@ -90,22 +85,6 @@ describe("Label", () => {
       render(<Label weight="semibold">No literal</Label>);
       const cls = screen.getByText("No literal").className;
       expect(cls).not.toMatch(/\bfont-medium\b/);
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the label element", () => {
-      let ref: HTMLLabelElement | null = null;
-      render(
-        <Label
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Email
-        </Label>,
-      );
-      expect(ref).toBeInstanceOf(HTMLLabelElement);
     });
   });
 

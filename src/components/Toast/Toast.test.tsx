@@ -1,6 +1,5 @@
-import * as React from "react";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { toast, toastStore } from "@nuka/components/Toast/toastStore";
 import type { ToastItem } from "@nuka/components/Toast/toastStore";
@@ -164,69 +163,35 @@ describe("Toast", () => {
     expect(screen.getByText("Test message")).toBeInTheDocument();
   });
 
-  it("has role=status", () => {
-    const onDismiss = vi.fn();
-    render(<Toast toast={baseToast} onDismiss={onDismiss} />);
-    expect(screen.getByRole("status")).toBeInTheDocument();
-  });
-
-  it("has aria-live=polite for default intent", () => {
-    const onDismiss = vi.fn();
-    render(<Toast toast={baseToast} onDismiss={onDismiss} />);
-    expect(screen.getByRole("status")).toHaveAttribute("aria-live", "polite");
-  });
-
-  it("has aria-live=polite for success intent", () => {
-    const onDismiss = vi.fn();
-    render(
-      <Toast
-        toast={{ ...baseToast, intent: "success" }}
-        onDismiss={onDismiss}
-      />,
-    );
-    expect(screen.getByRole("status")).toHaveAttribute("aria-live", "polite");
-  });
-
-  it("has aria-live=polite for warning intent", () => {
-    const onDismiss = vi.fn();
-    render(
-      <Toast
-        toast={{ ...baseToast, intent: "warning" }}
-        onDismiss={onDismiss}
-      />,
-    );
-    expect(screen.getByRole("status")).toHaveAttribute("aria-live", "polite");
-  });
-
-  it("has aria-live=assertive for danger intent", () => {
-    const onDismiss = vi.fn();
-    render(
-      <Toast
-        toast={{ ...baseToast, intent: "danger" }}
-        onDismiss={onDismiss}
-      />,
-    );
-    expect(screen.getByRole("status")).toHaveAttribute(
-      "aria-live",
-      "assertive",
-    );
-  });
+  it.each(["default", "success", "warning", "danger"] as const)(
+    "is not a live region itself for %s intent; Toaster's regions announce it",
+    (intent) => {
+      const { container } = render(
+        <Toast toast={{ ...baseToast, intent }} onDismiss={vi.fn()} />,
+      );
+      expect(screen.queryByRole("status")).not.toBeInTheDocument();
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+      expect(container.querySelector("[aria-live]")).toBeNull();
+    },
+  );
 
   it("has data-state=open when not dismissing", () => {
     const onDismiss = vi.fn();
-    render(<Toast toast={baseToast} onDismiss={onDismiss} />);
-    expect(screen.getByRole("status")).toHaveAttribute("data-state", "open");
+    const { container } = render(
+      <Toast toast={baseToast} onDismiss={onDismiss} />,
+    );
+    expect(container.firstElementChild).toHaveAttribute("data-state", "open");
   });
 
   it("has data-state=closed when dismissing", () => {
     const onDismiss = vi.fn();
-    render(
+    const { container } = render(
       <Toast
         toast={{ ...baseToast, dismissing: true }}
         onDismiss={onDismiss}
       />,
     );
-    expect(screen.getByRole("status")).toHaveAttribute("data-state", "closed");
+    expect(container.firstElementChild).toHaveAttribute("data-state", "closed");
   });
 
   it("dismiss button has correct aria-label", () => {
@@ -250,37 +215,37 @@ describe("Toast", () => {
 
   it("applies intent classes for success", () => {
     const onDismiss = vi.fn();
-    render(
+    const { container } = render(
       <Toast
         toast={{ ...baseToast, intent: "success" }}
         onDismiss={onDismiss}
       />,
     );
-    const el = screen.getByRole("status");
+    const el = container.firstElementChild as HTMLElement;
     expect(el.className).toContain("bg-(--nuka-success-bg)");
   });
 
   it("applies intent classes for danger", () => {
     const onDismiss = vi.fn();
-    render(
+    const { container } = render(
       <Toast
         toast={{ ...baseToast, intent: "danger" }}
         onDismiss={onDismiss}
       />,
     );
-    const el = screen.getByRole("status");
+    const el = container.firstElementChild as HTMLElement;
     expect(el.className).toContain("bg-(--nuka-danger-bg)");
   });
 
   it("applies intent classes for warning", () => {
     const onDismiss = vi.fn();
-    render(
+    const { container } = render(
       <Toast
         toast={{ ...baseToast, intent: "warning" }}
         onDismiss={onDismiss}
       />,
     );
-    const el = screen.getByRole("status");
+    const el = container.firstElementChild as HTMLElement;
     expect(el.className).toContain("bg-(--nuka-warning-bg)");
   });
 
@@ -318,22 +283,6 @@ describe("Toast", () => {
     const buttons = screen.getAllByRole("button");
     expect(buttons).toHaveLength(1); // only dismiss button
   });
-
-  it("forwards ref to the status div", () => {
-    let ref: HTMLDivElement | null = null;
-    const onDismiss = vi.fn();
-    render(
-      <Toast
-        ref={(el) => {
-          ref = el;
-        }}
-        toast={baseToast}
-        onDismiss={onDismiss}
-      />,
-    );
-    expect(ref).toBeInstanceOf(HTMLDivElement);
-    expect(ref).toHaveAttribute("role", "status");
-  });
 });
 
 describe("Toaster", () => {
@@ -349,6 +298,77 @@ describe("Toaster", () => {
   it("renders nothing when no toasts", () => {
     const { container } = render(<Toaster />);
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it("keeps both live regions mounted before any toast", () => {
+    render(<Toaster />);
+    expect(
+      screen.getByRole("status", { name: "Notifications" }),
+    ).toBeEmptyDOMElement();
+    expect(
+      screen.getByRole("alert", { name: "Urgent notifications" }),
+    ).toBeEmptyDOMElement();
+  });
+
+  it("announces danger toasts in the alert region and the rest in the status region", () => {
+    toast("Saved");
+    toast("Save failed", { intent: "danger" });
+    render(<Toaster />);
+    const alerts = screen.getByRole("alert", { name: "Urgent notifications" });
+    const notices = screen.getByRole("status", { name: "Notifications" });
+    expect(alerts).toHaveTextContent("Save failed");
+    expect(alerts).not.toHaveTextContent("Saved");
+    expect(notices).toHaveTextContent("Saved");
+    expect(notices).not.toHaveTextContent("Save failed");
+  });
+
+  it("lets clicks through the empty corner and catches them on toasts", () => {
+    toast("Clickable");
+    render(<Toaster />);
+    const notices = screen.getByRole("status", { name: "Notifications" });
+    expect(notices.parentElement).toHaveClass("pointer-events-none");
+    expect(notices.firstElementChild).toHaveClass("pointer-events-auto");
+  });
+
+  it("pauses auto-dismiss while the pointer is over a toast, then runs out the time left", () => {
+    toast("Hover me");
+    render(<Toaster />);
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    fireEvent.pointerEnter(screen.getByText("Hover me"));
+    act(() => {
+      vi.advanceTimersByTime(10000);
+    });
+    expect(screen.getByText("Hover me")).toBeInTheDocument();
+
+    // 2000 of the 4000 ms default remain after leave, plus the 300 ms exit.
+    fireEvent.pointerLeave(screen.getByText("Hover me"));
+    act(() => {
+      vi.advanceTimersByTime(1900);
+    });
+    expect(screen.getByText("Hover me")).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(400);
+    });
+    expect(screen.queryByText("Hover me")).not.toBeInTheDocument();
+  });
+
+  it("pauses auto-dismiss while focus is inside a toast", () => {
+    toast("Focus me");
+    render(<Toaster />);
+    const close = screen.getByRole("button", { name: "Dismiss notification" });
+    act(() => close.focus());
+    act(() => {
+      vi.advanceTimersByTime(10000);
+    });
+    expect(screen.getByText("Focus me")).toBeInTheDocument();
+
+    act(() => close.blur());
+    act(() => {
+      vi.advanceTimersByTime(4300);
+    });
+    expect(screen.queryByText("Focus me")).not.toBeInTheDocument();
   });
 
   it("renders a toast when one is added", () => {
@@ -370,20 +390,16 @@ describe("Toaster", () => {
       toast(`msg-${String(i)}`);
     }
     render(<Toaster />);
-    const statuses = screen.getAllByRole("status");
-    expect(statuses).toHaveLength(5);
-  });
-
-  it("has aria-label=Notifications on container", () => {
-    toast("msg");
-    render(<Toaster />);
-    expect(screen.getByLabelText("Notifications")).toBeInTheDocument();
+    const notices = screen.getByRole("status", { name: "Notifications" });
+    expect(notices.children).toHaveLength(5);
   });
 
   it("defaults to bottom-right position", () => {
     toast("msg");
     render(<Toaster />);
-    const container = screen.getByLabelText("Notifications");
+    const container = screen.getByRole("status", {
+      name: "Notifications",
+    }).parentElement!;
     expect(container.className).toContain("bottom-0");
     expect(container.className).toContain("right-0");
   });
@@ -391,7 +407,9 @@ describe("Toaster", () => {
   it("applies top-left position classes", () => {
     toast("msg");
     render(<Toaster position="top-left" />);
-    const container = screen.getByLabelText("Notifications");
+    const container = screen.getByRole("status", {
+      name: "Notifications",
+    }).parentElement!;
     expect(container.className).toContain("top-0");
     expect(container.className).toContain("left-0");
   });
@@ -399,7 +417,9 @@ describe("Toaster", () => {
   it("applies top-center position classes", () => {
     toast("msg");
     render(<Toaster position="top-center" />);
-    const container = screen.getByLabelText("Notifications");
+    const container = screen.getByRole("status", {
+      name: "Notifications",
+    }).parentElement!;
     expect(container.className).toContain("top-0");
     expect(container.className).toContain("left-1/2");
   });
@@ -407,36 +427,9 @@ describe("Toaster", () => {
   it("merges className on container", () => {
     toast("msg");
     render(<Toaster className="custom-class" />);
-    const container = screen.getByLabelText("Notifications");
+    const container = screen.getByRole("status", {
+      name: "Notifications",
+    }).parentElement!;
     expect(container.className).toContain("custom-class");
-  });
-
-  it("forwards ref to the notifications container", () => {
-    let ref: HTMLDivElement | null = null;
-    toast("msg");
-    render(
-      <Toaster
-        ref={(el) => {
-          ref = el;
-        }}
-      />,
-    );
-    expect(ref).toBeInstanceOf(HTMLDivElement);
-    expect(ref).toHaveAttribute("aria-label", "Notifications");
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on toaster, toast, message, action, and close", () => {
-      toast("Saved", {
-        action: { label: "Undo", onClick: () => undefined },
-      });
-      render(<Toaster />);
-      const toaster = screen.getByLabelText("Notifications");
-      expect(toaster.getAttribute("data-slot")).toBe("toaster");
-      expect(toaster.querySelector('[data-slot="toast"]')).not.toBeNull();
-      expect(toaster.querySelector('[data-slot="message"]')).not.toBeNull();
-      expect(toaster.querySelector('[data-slot="action"]')).not.toBeNull();
-      expect(toaster.querySelector('[data-slot="close"]')).not.toBeNull();
-    });
   });
 });

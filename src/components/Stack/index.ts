@@ -1,2 +1,2 @@
-export { Stack } from "./Stack";
-export type { StackProps } from "./Stack";
+export { Stack } from "@nuka/components/Stack/Stack";
+export type { StackProps } from "@nuka/components/Stack/Stack";

@@ -1,15 +1,15 @@
-export { Stepper } from "./Stepper";
-export type { StepperProps } from "./Stepper";
-export { StepperItem } from "./StepperItem";
-export type { StepperItemProps } from "./StepperItem";
-export { StepperIndicator } from "./StepperIndicator";
-export type { StepperIndicatorProps } from "./StepperIndicator";
-export { StepperContent } from "./StepperContent";
-export type { StepperContentProps } from "./StepperContent";
-export { StepperTitle } from "./StepperTitle";
-export type { StepperTitleProps } from "./StepperTitle";
-export { StepperDescription } from "./StepperDescription";
-export type { StepperDescriptionProps } from "./StepperDescription";
+export { Stepper } from "@nuka/components/Stepper/Stepper";
+export type { StepperProps } from "@nuka/components/Stepper/Stepper";
+export { StepperItem } from "@nuka/components/Stepper/StepperItem";
+export type { StepperItemProps } from "@nuka/components/Stepper/StepperItem";
+export { StepperIndicator } from "@nuka/components/Stepper/StepperIndicator";
+export type { StepperIndicatorProps } from "@nuka/components/Stepper/StepperIndicator";
+export { StepperContent } from "@nuka/components/Stepper/StepperContent";
+export type { StepperContentProps } from "@nuka/components/Stepper/StepperContent";
+export { StepperTitle } from "@nuka/components/Stepper/StepperTitle";
+export type { StepperTitleProps } from "@nuka/components/Stepper/StepperTitle";
+export { StepperDescription } from "@nuka/components/Stepper/StepperDescription";
+export type { StepperDescriptionProps } from "@nuka/components/Stepper/StepperDescription";
 export {
   StepperContext,
   useStepperContext,

@@ -1,21 +1,15 @@
 "use client";
-// > 200 lines: root orchestrates Floating UI, option registry, and context
-// value assembly; splitting further would scatter tightly coupled state.
 import * as React from "react";
 import {
-  useFloating,
   useClick,
   useDismiss,
   useInteractions,
-  offset,
-  flip,
-  shift,
   size,
-  autoUpdate,
 } from "@floating-ui/react";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
-import { useOptionRegistry } from "@nuka/hooks/use-option-registry";
-import { getActiveElement } from "@nuka/utils/get-active-element";
+import { useFloatingPopover } from "@nuka/hooks/useFloatingPopover";
+import { useControllableState } from "@nuka/hooks/useControllableState";
+import { useOptionRegistry } from "@nuka/hooks/useOptionRegistry";
+import { getActiveElement } from "@nuka/utils/getActiveElement";
 import { ComboboxContext } from "@nuka/components/Combobox/Combobox.context";
 import type {
   ComboboxProps,
@@ -87,14 +81,12 @@ function Combobox({
   }, [currentOpen]);
 
   // Floating UI: no useRole to avoid ARIA injection conflicts
-  const { refs, floatingStyles, context } = useFloating({
+  const { refs, floatingStyles, context } = useFloatingPopover({
     open: currentOpen,
     onOpenChange: handleOpenChange,
     placement: "bottom-start",
+    offset: 4,
     middleware: [
-      offset(4),
-      flip(),
-      shift({ padding: 8 }),
       size({
         apply({ rects, elements }) {
           Object.assign(elements.floating.style, {
@@ -103,7 +95,6 @@ function Combobox({
         },
       }),
     ],
-    whileElementsMounted: autoUpdate,
   });
 
   const click = useClick(context);
@@ -131,7 +122,6 @@ function Combobox({
   );
 
   const contextValue: ComboboxContextValue = React.useMemo(() => {
-    void registry.registryVersion;
     return {
       open: currentOpen,
       onOpenChange: handleOpenChange,

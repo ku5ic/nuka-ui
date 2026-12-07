@@ -137,7 +137,7 @@ module.exports = {
           setReason("imports from `@nuka/hooks`");
         } else if (src === "@floating-ui/react") {
           setReason("imports from `@floating-ui/react`");
-        } else if (src === "@nuka/utils/slot") {
+        } else if (src === "@nuka/utils/Slot") {
           for (const spec of node.specifiers) {
             if (
               spec.type === "ImportSpecifier" &&

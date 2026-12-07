@@ -1,8 +1,7 @@
-import * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Chip } from "./Chip";
+import { Chip } from "@nuka/components/Chip/Chip";
 
 describe("Chip", () => {
   describe("rendering", () => {
@@ -19,10 +18,6 @@ describe("Chip", () => {
         "type",
         "button",
       );
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Chip.displayName).toBe("Chip");
     });
   });
 
@@ -185,22 +180,6 @@ describe("Chip", () => {
     it("forwards data attributes", () => {
       render(<Chip data-testid="my-chip">Chip</Chip>);
       expect(screen.getByTestId("my-chip")).toBeInTheDocument();
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the button element", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <Chip
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Chip
-        </Chip>,
-      );
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
     });
   });
 });

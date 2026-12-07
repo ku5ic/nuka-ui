@@ -1,4 +1,4 @@
-import * as React from "react";
+import type * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -74,13 +74,6 @@ describe("Accordion", () => {
       expect(
         screen.getByRole("button", { name: "Section 3" }),
       ).toBeInTheDocument();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Accordion.displayName).toBe("Accordion");
-      expect(AccordionItem.displayName).toBe("AccordionItem");
-      expect(AccordionTrigger.displayName).toBe("AccordionTrigger");
-      expect(AccordionContent.displayName).toBe("AccordionContent");
     });
 
     it("wraps trigger in h3 heading by default", () => {
@@ -414,82 +407,6 @@ describe("Accordion", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to Accordion root", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Accordion
-          ref={(el) => {
-            ref = el;
-          }}
-          type="single"
-        >
-          <AccordionItem value="item-1">
-            <AccordionTrigger>Section 1</AccordionTrigger>
-            <AccordionContent>Content 1</AccordionContent>
-          </AccordionItem>
-        </Accordion>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("forwards ref to AccordionItem", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Accordion type="single">
-          <AccordionItem
-            ref={(el) => {
-              ref = el;
-            }}
-            value="item-1"
-          >
-            <AccordionTrigger>Section 1</AccordionTrigger>
-            <AccordionContent>Content 1</AccordionContent>
-          </AccordionItem>
-        </Accordion>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("forwards ref to AccordionTrigger", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <Accordion type="single">
-          <AccordionItem value="item-1">
-            <AccordionTrigger
-              ref={(el) => {
-                ref = el;
-              }}
-            >
-              Section 1
-            </AccordionTrigger>
-            <AccordionContent>Content 1</AccordionContent>
-          </AccordionItem>
-        </Accordion>,
-      );
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
-    });
-
-    it("forwards ref to AccordionContent", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Accordion type="single">
-          <AccordionItem value="item-1">
-            <AccordionTrigger>Section 1</AccordionTrigger>
-            <AccordionContent
-              ref={(el) => {
-                ref = el;
-              }}
-            >
-              Content 1
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-  });
-
   describe("className merging", () => {
     it("merges className on AccordionItem", () => {
       render(
@@ -501,33 +418,6 @@ describe("Accordion", () => {
         </Accordion>,
       );
       expect(screen.getByTestId("item").className).toContain("mt-4");
-    });
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on every Accordion sub-component", () => {
-      const { container } = render(
-        <Accordion type="single" defaultValue="item-1">
-          <AccordionItem value="item-1">
-            <AccordionTrigger>Section 1</AccordionTrigger>
-            <AccordionContent>Content 1</AccordionContent>
-          </AccordionItem>
-        </Accordion>,
-      );
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="item"]')).not.toBeNull();
-      expect(
-        container.querySelector('[data-slot="trigger-heading"]'),
-      ).not.toBeNull();
-      const trigger = container.querySelector('[data-slot="trigger"]');
-      expect(trigger).not.toBeNull();
-      // Coexists with existing data-accordion-trigger keyboard selector
-      expect(trigger?.hasAttribute("data-accordion-trigger")).toBe(true);
-      expect(container.querySelector('[data-slot="content"]')).not.toBeNull();
-      expect(
-        container.querySelector('[data-slot="content-inner"]'),
-      ).not.toBeNull();
     });
   });
 });

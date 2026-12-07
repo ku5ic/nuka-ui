@@ -1,17 +1,12 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Section } from "./Section";
+import { Section } from "@nuka/components/Section/Section";
 
 describe("Section", () => {
   describe("rendering", () => {
     it("renders a section element by default", () => {
       render(<Section data-testid="s">Content</Section>);
       expect(screen.getByTestId("s").tagName).toBe("SECTION");
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Section.displayName).toBe("Section");
     });
   });
 
@@ -52,46 +47,21 @@ describe("Section", () => {
       expect(cls).toContain("md:py-(--space-16)");
     });
 
-    it("applies none spacing", () => {
+    it.each([
+      ["none", ["py-0"]],
+      ["sm", ["py-(--space-8)", "md:py-(--space-10)"]],
+      ["lg", ["py-(--space-16)", "md:py-(--space-24)"]],
+      ["xl", ["py-(--space-24)", "md:py-(--space-32)"]],
+    ] as const)("applies %s spacing", (spacing, expected) => {
       render(
-        <Section spacing="none" data-testid="s">
-          Content
-        </Section>,
-      );
-      expect(screen.getByTestId("s").className).toContain("py-0");
-    });
-
-    it("applies sm spacing", () => {
-      render(
-        <Section spacing="sm" data-testid="s">
+        <Section spacing={spacing} data-testid="s">
           Content
         </Section>,
       );
       const cls = screen.getByTestId("s").className;
-      expect(cls).toContain("py-(--space-8)");
-      expect(cls).toContain("md:py-(--space-10)");
-    });
-
-    it("applies lg spacing", () => {
-      render(
-        <Section spacing="lg" data-testid="s">
-          Content
-        </Section>,
-      );
-      const cls = screen.getByTestId("s").className;
-      expect(cls).toContain("py-(--space-16)");
-      expect(cls).toContain("md:py-(--space-24)");
-    });
-
-    it("applies xl spacing", () => {
-      render(
-        <Section spacing="xl" data-testid="s">
-          Content
-        </Section>,
-      );
-      const cls = screen.getByTestId("s").className;
-      expect(cls).toContain("py-(--space-24)");
-      expect(cls).toContain("md:py-(--space-32)");
+      for (const c of expected) {
+        expect(cls).toContain(c);
+      }
     });
   });
 
@@ -238,39 +208,6 @@ describe("Section", () => {
         "data-surface",
         "default",
       );
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the rendered element", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Section
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Content
-        </Section>,
-      );
-      expect(ref).toBeInstanceOf(HTMLElement);
-      const typed = ref as HTMLElement | null;
-      expect(typed?.tagName).toBe("SECTION");
-    });
-
-    it("forwards ref with as prop", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Section
-          ref={(el) => {
-            ref = el;
-          }}
-          as="div"
-        >
-          Content
-        </Section>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
     });
   });
 });

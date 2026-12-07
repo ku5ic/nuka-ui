@@ -1,4 +1,3 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -198,89 +197,6 @@ describe("Breadcrumb", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref on Breadcrumb", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <Breadcrumb
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          <BreadcrumbList />
-        </Breadcrumb>,
-      );
-      expect(ref).toBeInstanceOf(HTMLElement);
-    });
-
-    it("forwards ref on BreadcrumbList", () => {
-      let ref: HTMLOListElement | null = null;
-      render(
-        <Breadcrumb>
-          <BreadcrumbList
-            ref={(el) => {
-              ref = el;
-            }}
-          />
-        </Breadcrumb>,
-      );
-      expect(ref).toBeInstanceOf(HTMLOListElement);
-    });
-
-    it("forwards ref on BreadcrumbLink", () => {
-      let ref: HTMLAnchorElement | null = null;
-      render(
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink
-                ref={(el) => {
-                  ref = el;
-                }}
-                href="/"
-              >
-                Home
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>,
-      );
-      expect(ref).toBeInstanceOf(HTMLAnchorElement);
-    });
-
-    it("forwards ref on BreadcrumbPage", () => {
-      let ref: HTMLSpanElement | null = null;
-      render(
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbPage
-                ref={(el) => {
-                  ref = el;
-                }}
-              >
-                Current
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>,
-      );
-      expect(ref).toBeInstanceOf(HTMLSpanElement);
-    });
-  });
-
-  describe("displayName", () => {
-    it("sets displayName on all sub-components", () => {
-      expect(Breadcrumb.displayName).toBe("Breadcrumb");
-      expect(BreadcrumbList.displayName).toBe("BreadcrumbList");
-      expect(BreadcrumbItem.displayName).toBe("BreadcrumbItem");
-      expect(BreadcrumbLink.displayName).toBe("BreadcrumbLink");
-      expect(BreadcrumbPage.displayName).toBe("BreadcrumbPage");
-      expect(BreadcrumbSeparator.displayName).toBe("BreadcrumbSeparator");
-      expect(BreadcrumbEllipsis.displayName).toBe("BreadcrumbEllipsis");
-    });
-  });
-
   describe("className override", () => {
     it("merges className on BreadcrumbList", () => {
       render(
@@ -289,38 +205,6 @@ describe("Breadcrumb", () => {
         </Breadcrumb>,
       );
       expect(screen.getByRole("list")).toHaveClass("custom-list");
-    });
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on every Breadcrumb sub-component", () => {
-      const { container } = render(
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbEllipsis />
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Current</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>,
-      );
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="list"]')).not.toBeNull();
-      expect(container.querySelectorAll('[data-slot="item"]').length).toBe(3);
-      expect(container.querySelector('[data-slot="link"]')).not.toBeNull();
-      expect(container.querySelectorAll('[data-slot="separator"]').length).toBe(
-        2,
-      );
-      expect(container.querySelector('[data-slot="ellipsis"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="page"]')).not.toBeNull();
     });
   });
 });

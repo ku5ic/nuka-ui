@@ -203,8 +203,8 @@ The emitted CSS is correct in every case. Each Heading outputs a distinct `font-
 ## References
 
 - [MDN font-weight](https://developer.mozilla.org/en-US/docs/Web/CSS/font-weight) - canonical scale and synthesis warnings
-- ADR-007 (Text polymorphism) - original `as` prop design
-- ADR-036 (Eyebrow) - original component ADR, pre-contract
-- ADR-046 (Semantic font family tokens) - family axis decisions
-- ADR-052 (Typography contract and nine-value weight scale) - this contract's initial adoption
+- ADR 2 (Text polymorphism) - original `as` prop design
+- ADR 3 (Eyebrow) - original component ADR, pre-contract
+- ADR 3 (Semantic font family tokens) - family axis decisions
+- ADR 5 (Typography contract and nine-value weight scale) - this contract's initial adoption
 - [CLAUDE.md](../CLAUDE.md) - repository conventions that this contract extends

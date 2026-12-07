@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { useSidebarContext } from "@nuka/components/Sidebar/Sidebar.context";
 
@@ -15,7 +15,8 @@ function SidebarInset({ ref, className, ...props }: SidebarInsetProps) {
       ref={ref}
       className={cn(
         "flex-1 overflow-auto",
-        !isMobile && "transition-[margin-left] duration-200 ease-in-out",
+        !isMobile &&
+          "transition-[margin-left] duration-(--nuka-duration-base) ease-in-out",
         !isMobile && "motion-reduce:transition-none",
         className,
       )}

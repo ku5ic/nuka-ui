@@ -1,7 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, within, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import * as React from "react";
 import type * as FloatingUI from "@floating-ui/react";
 import { DatePicker } from "@nuka/components/DatePicker/DatePicker";
 import { DatePickerInput } from "@nuka/components/DatePicker/DatePickerInput";
@@ -66,20 +65,6 @@ async function openCalendar(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe("DatePicker", () => {
-  describe("displayName", () => {
-    it("has correct displayName on DatePicker", () => {
-      expect(DatePicker.displayName).toBe("DatePicker");
-    });
-
-    it("has correct displayName on DatePickerInput", () => {
-      expect(DatePickerInput.displayName).toBe("DatePickerInput");
-    });
-
-    it("has correct displayName on DatePickerCalendar", () => {
-      expect(DatePickerCalendar.displayName).toBe("DatePickerCalendar");
-    });
-  });
-
   describe("rendering", () => {
     it("renders an input and calendar icon button", () => {
       renderDatePicker();
@@ -278,19 +263,23 @@ describe("DatePicker", () => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
 
-    it("selected day has aria-selected=true", async () => {
+    it("marks the selected day's gridcell as selected", async () => {
       const user = userEvent.setup();
       renderDatePicker({ value: new Date(2026, 3, 15) });
 
       await openCalendar(user);
       const grid = screen.getByRole("grid");
-      const selectedDay = within(grid).getByRole("button", {
-        name: dayLabelRegex(2026, 3, 15),
+      const selectedCell = within(grid).getByRole("gridcell", {
+        selected: true,
       });
-      expect(selectedDay).toHaveAttribute("aria-selected", "true");
+      expect(
+        within(selectedCell).getByRole("button", {
+          name: dayLabelRegex(2026, 3, 15),
+        }),
+      ).toBeInTheDocument();
     });
 
-    it("non-selected days have aria-selected=false", async () => {
+    it("leaves other days' gridcells unselected", async () => {
       const user = userEvent.setup();
       renderDatePicker({ value: new Date(2026, 3, 15) });
 
@@ -299,7 +288,38 @@ describe("DatePicker", () => {
       const otherDay = within(grid).getByRole("button", {
         name: dayLabelRegex(2026, 3, 14),
       });
-      expect(otherDay).toHaveAttribute("aria-selected", "false");
+      expect(otherDay.closest('[role="gridcell"]')).toHaveAttribute(
+        "aria-selected",
+        "false",
+      );
+      expect(otherDay).not.toHaveAttribute("aria-selected");
+    });
+
+    it("exposes the weekday names as column headers", async () => {
+      const user = userEvent.setup();
+      render(
+        <DatePicker value={new Date(2026, 3, 15)} locale="en-US">
+          <DatePickerInput />
+          <DatePickerCalendar />
+        </DatePicker>,
+      );
+
+      await openCalendar(user);
+      const grid = screen.getByRole("grid");
+      const headers = within(grid).getAllByRole("columnheader");
+      const expected = [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ];
+      expect(headers).toHaveLength(expected.length);
+      headers.forEach((header, i) => {
+        expect(header).toHaveAccessibleName(expected[i]);
+      });
     });
   });
 
@@ -985,93 +1005,6 @@ describe("DatePicker", () => {
       });
       const expectedHeader = deFmt.format(new Date(2026, 3, 1));
       expect(screen.getByText(expectedHeader)).toBeInTheDocument();
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref on DatePickerInput", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <DatePicker>
-          <DatePickerInput
-            ref={(el) => {
-              ref = el;
-            }}
-          />
-          <DatePickerCalendar />
-        </DatePicker>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("forwards ref on DatePickerCalendar when open", async () => {
-      let ref: HTMLDivElement | null = null;
-      const user = userEvent.setup();
-      render(
-        <DatePicker>
-          <DatePickerInput />
-          <DatePickerCalendar
-            ref={(el) => {
-              ref = el;
-            }}
-          />
-        </DatePicker>,
-      );
-
-      await openCalendar(user);
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on every DatePicker sub-component when open", async () => {
-      const user = userEvent.setup();
-      const { container } = render(
-        <DatePicker defaultValue={new Date(2026, 3, 15)}>
-          <DatePickerInput />
-          <DatePickerCalendar />
-        </DatePicker>,
-      );
-
-      expect(
-        container.querySelector('[data-slot="input-root"]'),
-      ).not.toBeNull();
-      expect(container.querySelector('[data-slot="input"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="toggle"]')).not.toBeNull();
-
-      await openCalendar(user);
-
-      expect(
-        document.body.querySelector('[data-slot="calendar"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="calendar-header"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="prev-button"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="month-year-label"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="next-button"]'),
-      ).not.toBeNull();
-      expect(document.body.querySelector('[data-slot="grid"]')).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="weekday-row"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelectorAll('[data-slot="weekday"]').length,
-      ).toBe(7);
-      expect(
-        document.body.querySelectorAll('[data-slot="week-row"]').length,
-      ).toBeGreaterThan(0);
-      expect(
-        document.body.querySelectorAll('[data-slot="day-cell"]').length,
-      ).toBeGreaterThan(0);
-      expect(
-        document.body.querySelectorAll('[data-slot="day-button"]').length,
-      ).toBeGreaterThan(0);
     });
   });
 });

@@ -27,6 +27,7 @@ updates:
       typescript:
         patterns:
           - "typescript"
+          - "typescript7"
           - "@typescript-eslint/*"
       eslint:
         patterns:

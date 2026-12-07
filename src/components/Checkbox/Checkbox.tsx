@@ -1,7 +1,7 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { useFormFieldProps } from "@nuka/hooks/use-form-field-props";
+import { useFormFieldProps } from "@nuka/hooks/useFormFieldProps";
 import { Text } from "@nuka/components/Text";
 import {
   checkboxWrapperVariants,
@@ -68,7 +68,7 @@ function Checkbox({
         data-slot="indicator"
       >
         <svg
-          className="hidden size-full p-0.5"
+          className="hidden size-full p-(--space-0-5)"
           viewBox="0 0 16 16"
           fill="none"
           stroke="currentColor"

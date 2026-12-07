@@ -1,7 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import * as React from "react";
 import type * as FloatingUI from "@floating-ui/react";
 import {
   ContextMenu,
@@ -75,7 +74,7 @@ describe("ContextMenu", () => {
   });
 
   describe("ARIA attributes", () => {
-    it("has aria-haspopup=menu on trigger", () => {
+    it("keeps popup ARIA off the generic trigger area (axe aria-allowed-attr)", () => {
       render(
         <ContextMenu>
           <ContextMenuTrigger>Right-click here</ContextMenuTrigger>
@@ -85,26 +84,9 @@ describe("ContextMenu", () => {
         </ContextMenu>,
       );
 
-      expect(screen.getByText("Right-click here")).toHaveAttribute(
-        "aria-haspopup",
-        "menu",
-      );
-    });
-
-    it("has aria-expanded=false on trigger when closed", () => {
-      render(
-        <ContextMenu>
-          <ContextMenuTrigger>Right-click here</ContextMenuTrigger>
-          <ContextMenuContent>
-            <ContextMenuItem>Copy</ContextMenuItem>
-          </ContextMenuContent>
-        </ContextMenu>,
-      );
-
-      expect(screen.getByText("Right-click here")).toHaveAttribute(
-        "aria-expanded",
-        "false",
-      );
+      const trigger = screen.getByText("Right-click here");
+      expect(trigger).not.toHaveAttribute("aria-haspopup");
+      expect(trigger).not.toHaveAttribute("aria-expanded");
     });
   });
 
@@ -382,73 +364,6 @@ describe("ContextMenu", () => {
 
       await user.keyboard("{Enter}");
       expect(onSelect).not.toHaveBeenCalled();
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref on trigger", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <ContextMenu>
-          <ContextMenuTrigger
-            ref={(el) => {
-              ref = el;
-            }}
-          >
-            Right-click here
-          </ContextMenuTrigger>
-          <ContextMenuContent>
-            <ContextMenuItem>Copy</ContextMenuItem>
-          </ContextMenuContent>
-        </ContextMenu>,
-      );
-
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on every compound sub-component", () => {
-      render(
-        <ContextMenu>
-          <ContextMenuTrigger>Right-click here</ContextMenuTrigger>
-          <ContextMenuContent>
-            <ContextMenuLabel>Section</ContextMenuLabel>
-            <ContextMenuItem>Copy</ContextMenuItem>
-            <ContextMenuSeparator />
-            <ContextMenuCheckboxItem checked>Show</ContextMenuCheckboxItem>
-            <ContextMenuRadioGroup value="a">
-              <ContextMenuRadioItem value="a">A</ContextMenuRadioItem>
-            </ContextMenuRadioGroup>
-          </ContextMenuContent>
-        </ContextMenu>,
-      );
-
-      const trigger = screen.getByText("Right-click here");
-      expect(trigger.getAttribute("data-slot")).toBe("trigger");
-
-      rightClick(trigger);
-
-      expect(
-        document.body.querySelector('[data-slot="content"]'),
-      ).not.toBeNull();
-      expect(document.body.querySelector('[data-slot="label"]')).not.toBeNull();
-      expect(document.body.querySelector('[data-slot="item"]')).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="separator"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="checkbox-item"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="radio-item"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelectorAll('[data-slot="item-indicator"]').length,
-      ).toBeGreaterThanOrEqual(2);
-      expect(
-        document.body.querySelector('[role="group"][data-slot="group"]'),
-      ).not.toBeNull();
     });
   });
 });

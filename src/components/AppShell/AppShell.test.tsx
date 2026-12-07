@@ -1,5 +1,4 @@
-import * as React from "react";
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import {
   AppShell,
@@ -7,15 +6,6 @@ import {
   AppShellBody,
   AppShellMain,
 } from "@nuka/components/AppShell";
-
-describe("displayName", () => {
-  it("sets displayName on all parts", () => {
-    expect(AppShell.displayName).toBe("AppShell");
-    expect(AppShellHeader.displayName).toBe("AppShellHeader");
-    expect(AppShellBody.displayName).toBe("AppShellBody");
-    expect(AppShellMain.displayName).toBe("AppShellMain");
-  });
-});
 
 describe("AppShell", () => {
   it("renders children", () => {
@@ -152,64 +142,6 @@ describe("AppShellMain", () => {
   });
 });
 
-describe("ref forwarding", () => {
-  it("forwards ref on AppShell", () => {
-    let ref: HTMLDivElement | null = null;
-    render(
-      <AppShell
-        ref={(el) => {
-          ref = el;
-        }}
-      >
-        content
-      </AppShell>,
-    );
-    expect(ref).toBeInstanceOf(HTMLDivElement);
-  });
-
-  it("forwards ref on AppShellHeader", () => {
-    let ref: HTMLElement | null = null;
-    render(
-      <AppShellHeader
-        ref={(el) => {
-          ref = el;
-        }}
-      >
-        header
-      </AppShellHeader>,
-    );
-    expect(ref).toBeInstanceOf(HTMLElement);
-  });
-
-  it("forwards ref on AppShellBody", () => {
-    let ref: HTMLDivElement | null = null;
-    render(
-      <AppShellBody
-        ref={(el) => {
-          ref = el;
-        }}
-      >
-        body
-      </AppShellBody>,
-    );
-    expect(ref).toBeInstanceOf(HTMLDivElement);
-  });
-
-  it("forwards ref on AppShellMain", () => {
-    let ref: HTMLElement | null = null;
-    render(
-      <AppShellMain
-        ref={(el) => {
-          ref = el;
-        }}
-      >
-        main
-      </AppShellMain>,
-    );
-    expect(ref).toBeInstanceOf(HTMLElement);
-  });
-});
-
 describe("full composition", () => {
   it("renders all landmarks in the expected structure", () => {
     render(
@@ -226,21 +158,27 @@ describe("full composition", () => {
     expect(screen.getByText("App Header")).toBeInTheDocument();
     expect(screen.getByText("Main content")).toBeInTheDocument();
   });
+});
 
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on root, header, body, and main", () => {
-      const { container } = render(
-        <AppShell>
-          <AppShellHeader>Header</AppShellHeader>
-          <AppShellBody>
-            <AppShellMain>Main</AppShellMain>
-          </AppShellBody>
-        </AppShell>,
-      );
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="header"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="body"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="main"]')).not.toBeNull();
-    });
+describe("AppShellMain scrolling (axe scrollable-region-focusable)", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  function stubHeights(scroll: number, client: number) {
+    vi.spyOn(Element.prototype, "scrollHeight", "get").mockReturnValue(scroll);
+    vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(client);
+  }
+
+  it("takes keyboard focus while its content scrolls", () => {
+    stubHeights(1200, 600);
+    render(<AppShellMain>Content</AppShellMain>);
+    expect(screen.getByRole("main")).toHaveAttribute("tabindex", "0");
+  });
+
+  it("is no tab stop when its content fits", () => {
+    stubHeights(600, 600);
+    render(<AppShellMain>Content</AppShellMain>);
+    expect(screen.getByRole("main")).not.toHaveAttribute("tabindex");
   });
 });

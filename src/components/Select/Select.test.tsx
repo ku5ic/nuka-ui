@@ -1,14 +1,15 @@
-import * as React from "react";
+import type * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Select } from "./Select";
-import { SelectTrigger } from "./SelectTrigger";
-import { SelectContent } from "./SelectContent";
-import { SelectItem } from "./SelectItem";
-import { SelectSeparator } from "./SelectSeparator";
+import { Select } from "@nuka/components/Select/Select";
+import { SelectTrigger } from "@nuka/components/Select/SelectTrigger";
+import { SelectContent } from "@nuka/components/Select/SelectContent";
+import { SelectItem } from "@nuka/components/Select/SelectItem";
 import { FormField } from "@nuka/components/FormField";
 import { Label } from "@nuka/components/Label";
+import { Dialog, DialogContent, DialogTitle } from "@nuka/components/Dialog";
+import { Sheet, SheetContent, SheetTitle } from "@nuka/components/Sheet";
 
 function renderSelect(
   props: {
@@ -507,105 +508,141 @@ describe("Select", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to the trigger button element", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <Select>
-          <SelectTrigger
-            ref={(el) => {
-              ref = el;
-            }}
-            placeholder="Choose"
-          />
-          <SelectContent>
-            <SelectItem value="a">Option A</SelectItem>
-          </SelectContent>
-        </Select>,
-      );
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
-    });
-
-    it("forwards ref to the root wrapper div", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Select
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          <SelectTrigger placeholder="Choose" />
-          <SelectContent>
-            <SelectItem value="a">Option A</SelectItem>
-          </SelectContent>
-        </Select>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("forwards ref on SelectSeparator", async () => {
-      const user = userEvent.setup();
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Select>
-          <SelectTrigger placeholder="Choose" />
-          <SelectContent>
-            <SelectItem value="a">Option A</SelectItem>
-            <SelectSeparator
-              ref={(el) => {
-                ref = el;
-              }}
-            />
-            <SelectItem value="b">Option B</SelectItem>
-          </SelectContent>
-        </Select>,
-      );
-      await user.click(screen.getByRole("combobox"));
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-      expect(ref).toHaveAttribute("role", "separator");
-    });
-  });
-
   describe("disabled state", () => {
     it("disables trigger when Select disabled prop is true", () => {
       renderSelect({ disabled: true });
       expect(screen.getByRole("combobox")).toBeDisabled();
     });
   });
+});
 
-  describe("displayName", () => {
-    it("sets displayName on all subcomponents", () => {
-      expect(Select.displayName).toBe("Select");
-      expect(SelectTrigger.displayName).toBe("SelectTrigger");
-      expect(SelectContent.displayName).toBe("SelectContent");
-      expect(SelectItem.displayName).toBe("SelectItem");
-    });
+describe("Select active option (WCAG 2.4.7)", () => {
+  it("outlines the highlighted option", async () => {
+    const user = userEvent.setup();
+    renderSelect();
+    const trigger = screen.getByRole("combobox");
+    trigger.focus();
+    await user.keyboard("{ArrowDown}");
+    const activeId = trigger.getAttribute("aria-activedescendant");
+    expect(document.getElementById(activeId ?? "")?.className).toContain(
+      "outline-(--nuka-border-focus)",
+    );
+  });
+});
+
+describe("Select content portal", () => {
+  it("renders the listbox outside an overflow-hidden parent", async () => {
+    const user = userEvent.setup();
+    render(
+      <div data-testid="clip" style={{ overflow: "hidden" }}>
+        <Select>
+          <SelectTrigger placeholder="Choose" />
+          <SelectContent>
+            <SelectItem value="a">Option A</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>,
+    );
+    await user.click(screen.getByRole("combobox"));
+    const listbox = screen.getByRole("listbox");
+    expect(screen.getByTestId("clip")).not.toContainElement(listbox);
   });
 
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on every compound sub-component", async () => {
+  it.each([
+    [
+      "Dialog",
+      (select: React.ReactNode) => (
+        <Dialog defaultOpen>
+          <DialogContent>
+            <DialogTitle>Edit</DialogTitle>
+            {select}
+          </DialogContent>
+        </Dialog>
+      ),
+    ],
+    [
+      "Sheet",
+      (select: React.ReactNode) => (
+        <Sheet defaultOpen>
+          <SheetContent>
+            <SheetTitle>Edit</SheetTitle>
+            {select}
+          </SheetContent>
+        </Sheet>
+      ),
+    ],
+  ])(
+    "keeps the listbox inside an open %s's aria-modal subtree",
+    async (_name, wrap) => {
       const user = userEvent.setup();
-      const { container } = render(
-        <Select>
-          <SelectTrigger placeholder="Pick" />
-          <SelectContent>
-            <SelectItem value="a">A</SelectItem>
-            <SelectSeparator />
-            <SelectItem value="b">B</SelectItem>
-          </SelectContent>
-        </Select>,
+      render(
+        wrap(
+          <Select>
+            <SelectTrigger placeholder="Choose" />
+            <SelectContent>
+              <SelectItem value="a">Option A</SelectItem>
+            </SelectContent>
+          </Select>,
+        ),
       );
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(screen.getByRole("combobox").getAttribute("data-slot")).toBe(
-        "trigger",
-      );
-
       await user.click(screen.getByRole("combobox"));
+      expect(screen.getByRole("dialog")).toContainElement(
+        screen.getByRole("listbox"),
+      );
+    },
+  );
 
-      expect(container.querySelector('[data-slot="content"]')).not.toBeNull();
-      expect(container.querySelectorAll('[data-slot="item"]').length).toBe(2);
-      expect(container.querySelector('[data-slot="separator"]')).not.toBeNull();
-    });
+  it("closes only the listbox, not the Dialog around it, on Escape", async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>Edit</DialogTitle>
+          <Select>
+            <SelectTrigger placeholder="Choose" />
+            <SelectContent>
+              <SelectItem value="a">Option A</SelectItem>
+            </SelectContent>
+          </Select>
+        </DialogContent>
+      </Dialog>,
+    );
+    await user.click(screen.getByRole("combobox"));
+    expect(screen.getByRole("combobox")).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    await user.keyboard("{Escape}");
+    expect(screen.getByRole("combobox")).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("stacks the listbox on the popover layer, above modals", async () => {
+    const user = userEvent.setup();
+    renderSelect();
+    await user.click(screen.getByRole("combobox"));
+    expect(screen.getByRole("listbox")).toHaveClass("z-(--nuka-z-popover)");
+  });
+
+  it("closes when the user presses outside the select", async () => {
+    const user = userEvent.setup();
+    render(
+      <div>
+        <button type="button">Elsewhere</button>
+        <Select>
+          <SelectTrigger placeholder="Choose" />
+          <SelectContent>
+            <SelectItem value="a">Option A</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>,
+    );
+    await user.click(screen.getByRole("combobox"));
+    expect(screen.getByRole("listbox")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Elsewhere" }));
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
   });
 });

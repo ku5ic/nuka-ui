@@ -1,7 +1,7 @@
 "use client";
 
-import * as React from "react";
-import { Slot } from "@nuka/utils/slot";
+import type * as React from "react";
+import { Slot } from "@nuka/utils/Slot";
 import { Button } from "@nuka/components/Button";
 
 export interface PaginationLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {

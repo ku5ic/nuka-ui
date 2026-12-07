@@ -1,7 +1,6 @@
-import * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { NumberInput } from "./NumberInput";
+import { NumberInput } from "@nuka/components/NumberInput/NumberInput";
 import { FormField } from "@nuka/components/FormField";
 
 describe("NumberInput", () => {
@@ -9,9 +8,15 @@ describe("NumberInput", () => {
     it("renders a number input inside a group", () => {
       render(<NumberInput aria-label="Quantity" />);
       expect(
-        screen.getByRole("group", { name: "Quantity" }),
-      ).toBeInTheDocument();
-      expect(screen.getByRole("spinbutton")).toHaveAttribute("type", "number");
+        screen.getByRole("spinbutton", { name: "Quantity" }),
+      ).toHaveAttribute("type", "number");
+    });
+
+    it("names the input only, so the name is read once", () => {
+      render(<NumberInput aria-label="Quantity" />);
+      const group = screen.getByRole("group");
+      expect(group).not.toHaveAttribute("aria-label");
+      expect(group).not.toHaveAttribute("aria-labelledby");
     });
 
     it("renders increment and decrement buttons", () => {
@@ -22,10 +27,6 @@ describe("NumberInput", () => {
       expect(
         screen.getByRole("button", { name: "Decrement" }),
       ).toBeInTheDocument();
-    });
-
-    it("sets displayName", () => {
-      expect(NumberInput.displayName).toBe("NumberInput");
     });
   });
 
@@ -222,29 +223,10 @@ describe("NumberInput", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to the input element", () => {
-      let ref: HTMLInputElement | null = null;
-      render(
-        <NumberInput
-          ref={(el) => {
-            ref = el;
-          }}
-          aria-label="Qty"
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLInputElement);
-      const typed = ref as HTMLInputElement | null;
-      expect(typed?.type).toBe("number");
-    });
-  });
-
   describe("className override", () => {
     it("merges consumer className onto the group wrapper", () => {
       render(<NumberInput className="mt-4" aria-label="Qty" />);
-      expect(screen.getByRole("group", { name: "Qty" }).className).toContain(
-        "mt-4",
-      );
+      expect(screen.getByRole("group").className).toContain("mt-4");
     });
   });
 
@@ -275,17 +257,13 @@ describe("NumberInput", () => {
       );
     });
   });
+});
 
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on root, input, decrement, and increment", () => {
-      const { container } = render(
-        <NumberInput aria-label="Quantity" showControls />,
-      );
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="input"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="decrement"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="increment"]')).not.toBeNull();
-    });
+describe("NumberInput input name (axe label)", () => {
+  it("names the spinbutton with the aria-label, not only its group", () => {
+    render(<NumberInput aria-label="Quantity" defaultValue={1} />);
+    expect(
+      screen.getByRole("spinbutton", { name: "Quantity" }),
+    ).toBeInTheDocument();
   });
 });

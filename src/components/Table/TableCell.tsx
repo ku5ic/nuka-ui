@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { useTableContext } from "@nuka/components/Table/Table.context";
 

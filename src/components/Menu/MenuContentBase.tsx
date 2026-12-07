@@ -1,37 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { composeRefs } from "@nuka/utils/slot";
+import { composeRefs } from "@nuka/utils/Slot";
 import { MenuItemBase } from "@nuka/components/Menu/MenuItemBase";
 import type { MenuItemBaseProps } from "@nuka/components/Menu/MenuItemBase";
 import { MenuCheckboxItemBase } from "@nuka/components/Menu/MenuCheckboxItemBase";
 import type { MenuCheckboxItemBaseProps } from "@nuka/components/Menu/MenuCheckboxItemBase";
 import { MenuRadioItemBase } from "@nuka/components/Menu/MenuRadioItemBase";
 import type { MenuRadioItemBaseProps } from "@nuka/components/Menu/MenuRadioItemBase";
-
-export interface MenuItemContextValue {
-  getItemProps: (index: number) => {
-    tabIndex: number;
-    ref: (el: HTMLElement | null) => void;
-    onKeyDown: (e: React.KeyboardEvent) => void;
-  };
-  indexRef: React.RefObject<number>;
-  close: () => void;
-  onArrowLeft?: (() => void) | undefined;
-  onArrowRight?: (() => void) | undefined;
-}
-
-const MenuItemContext = React.createContext<MenuItemContextValue | undefined>(
-  undefined,
-);
-
-function useMenuItemContext(): MenuItemContextValue {
-  const ctx = React.use(MenuItemContext);
-  if (ctx === undefined) {
-    throw new Error("Menu item must be used within a MenuContent component");
-  }
-  return ctx;
-}
+import { useMenuItemContext } from "@nuka/components/Menu/Menu.context";
+import type { MenuItemContextValue } from "@nuka/components/Menu/Menu.context";
 
 export function useAutoFocusFirstItem(
   open: boolean,
@@ -165,10 +143,4 @@ function MenuRadioItemWithNav({
 
 MenuRadioItemWithNav.displayName = "MenuRadioItemWithNav";
 
-export {
-  MenuItemContext,
-  useMenuItemContext,
-  MenuItemWithNav,
-  MenuCheckboxItemWithNav,
-  MenuRadioItemWithNav,
-};
+export { MenuItemWithNav, MenuCheckboxItemWithNav, MenuRadioItemWithNav };

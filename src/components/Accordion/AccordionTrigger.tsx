@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Icon } from "@nuka/components/Icon";
 import { CollapsibleTrigger } from "@nuka/components/Collapsible";
@@ -35,7 +35,7 @@ function AccordionTrigger({
           "text-[length:var(--font-size-sm)]",
           "font-[number:var(--font-weight-medium)]",
           "text-(--nuka-text-base)",
-          "transition-colors duration-150",
+          "transition-colors duration-(--nuka-duration-quick)",
           "hover:underline",
           "focus-visible:outline-2 focus-visible:outline-offset-2",
           "focus-visible:outline-(--nuka-border-focus)",
@@ -48,7 +48,7 @@ function AccordionTrigger({
         <Icon
           size="sm"
           className={cn(
-            "transition-transform duration-200",
+            "transition-transform duration-(--nuka-duration-base)",
             open && "rotate-180",
           )}
         >

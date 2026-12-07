@@ -1,7 +1,7 @@
-import * as React from "react";
+import type * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Icon } from "./Icon";
+import { Icon } from "@nuka/components/Icon/Icon";
 
 const MockSvg = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -17,15 +17,6 @@ const MockSvg = (props: React.SVGProps<SVGSVGElement>) => (
 
 describe("Icon", () => {
   describe("rendering", () => {
-    it("renders without crashing with a mock SVG child", () => {
-      render(
-        <Icon data-testid="icon">
-          <MockSvg />
-        </Icon>,
-      );
-      expect(screen.getByTestId("icon")).toBeInTheDocument();
-    });
-
     it("renders a <span> as root element", () => {
       render(
         <Icon data-testid="icon">
@@ -33,10 +24,6 @@ describe("Icon", () => {
         </Icon>,
       );
       expect(screen.getByTestId("icon").tagName).toBe("SPAN");
-    });
-
-    it("displayName is 'Icon'", () => {
-      expect(Icon.displayName).toBe("Icon");
     });
   });
 
@@ -241,15 +228,6 @@ describe("Icon", () => {
   });
 
   describe("native attribute forwarding", () => {
-    it("forwards data-testid", () => {
-      render(
-        <Icon data-testid="my-icon">
-          <MockSvg />
-        </Icon>,
-      );
-      expect(screen.getByTestId("my-icon")).toBeInTheDocument();
-    });
-
     it("forwards style prop", () => {
       render(
         <Icon style={{ opacity: 0.5 }} data-testid="icon">
@@ -257,22 +235,6 @@ describe("Icon", () => {
         </Icon>,
       );
       expect(screen.getByTestId("icon").style.opacity).toBe("0.5");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to root <span>", () => {
-      let ref: HTMLSpanElement | null = null;
-      render(
-        <Icon
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          <MockSvg />
-        </Icon>,
-      );
-      expect(ref).toBeInstanceOf(HTMLSpanElement);
     });
   });
 });

@@ -1,11 +1,11 @@
-export { Collapsible } from "./Collapsible";
-export type { CollapsibleProps } from "./Collapsible";
-export { CollapsibleTrigger } from "./CollapsibleTrigger";
-export type { CollapsibleTriggerProps } from "./CollapsibleTrigger";
-export { CollapsibleContent } from "./CollapsibleContent";
-export type { CollapsibleContentProps } from "./CollapsibleContent";
+export { Collapsible } from "@nuka/components/Collapsible/Collapsible";
+export type { CollapsibleProps } from "@nuka/components/Collapsible/Collapsible";
+export { CollapsibleTrigger } from "@nuka/components/Collapsible/CollapsibleTrigger";
+export type { CollapsibleTriggerProps } from "@nuka/components/Collapsible/CollapsibleTrigger";
+export { CollapsibleContent } from "@nuka/components/Collapsible/CollapsibleContent";
+export type { CollapsibleContentProps } from "@nuka/components/Collapsible/CollapsibleContent";
 export {
   CollapsibleContext,
   useCollapsibleContext,
-} from "./Collapsible.context";
-export type { CollapsibleContextValue } from "./Collapsible.context";
+} from "@nuka/components/Collapsible/Collapsible.context";
+export type { CollapsibleContextValue } from "@nuka/components/Collapsible/Collapsible.context";

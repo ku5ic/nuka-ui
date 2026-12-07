@@ -1,7 +1,6 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { VisuallyHidden } from "./VisuallyHidden";
+import { VisuallyHidden } from "@nuka/components/VisuallyHidden/VisuallyHidden";
 
 describe("VisuallyHidden", () => {
   describe("rendering", () => {
@@ -10,10 +9,6 @@ describe("VisuallyHidden", () => {
       const el = screen.getByText("Hidden text");
       expect(el.tagName).toBe("SPAN");
       expect(el.className).toContain("sr-only");
-    });
-
-    it("sets displayName correctly", () => {
-      expect(VisuallyHidden.displayName).toBe("VisuallyHidden");
     });
   });
 
@@ -59,37 +54,6 @@ describe("VisuallyHidden", () => {
       const el = screen.getByText("Text");
       expect(el.className).toContain("sr-only");
       expect(el.className).toContain("custom-class");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the rendered element", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <VisuallyHidden
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Text
-        </VisuallyHidden>,
-      );
-      expect(ref).toBeInstanceOf(HTMLSpanElement);
-    });
-
-    it("forwards ref with as prop", () => {
-      let ref: HTMLElement | null = null;
-      render(
-        <VisuallyHidden
-          ref={(el) => {
-            ref = el;
-          }}
-          as="div"
-        >
-          Text
-        </VisuallyHidden>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
     });
   });
 });

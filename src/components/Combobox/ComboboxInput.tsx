@@ -2,11 +2,14 @@
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Icon } from "@nuka/components/Icon";
-import { getRovingIndex } from "@nuka/utils/roving-index";
-import { scrollIntoViewSafe } from "@nuka/utils/scroll-into-view-safe";
+import { getRovingIndex } from "@nuka/utils/rovingIndex";
+import { scrollIntoViewSafe } from "@nuka/utils/scrollIntoViewSafe";
 import type { ComboboxInputProps } from "@nuka/components/Combobox/Combobox.types";
 import { useComboboxContext } from "@nuka/components/Combobox/Combobox.context";
 import { getNavigableOptions } from "@nuka/components/Combobox/Combobox.utils";
+
+// Accessible name when the consumer gives none (WCAG 4.1.2); a placeholder is not a name.
+const DEFAULT_LABEL = "Search";
 
 function ComboboxInput({ ref, className, ...props }: ComboboxInputProps) {
   const ctx = useComboboxContext();
@@ -104,6 +107,7 @@ function ComboboxInput({ ref, className, ...props }: ComboboxInputProps) {
       className={cn(
         "flex items-center gap-(--space-2) px-(--space-3)",
         "border-b border-(--nuka-border-base)",
+        "focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-(--nuka-border-focus)",
       )}
     >
       <Icon size="sm" color="muted">
@@ -124,6 +128,10 @@ function ComboboxInput({ ref, className, ...props }: ComboboxInputProps) {
         ref={composedRef}
         id={ctx.inputId}
         data-slot="input"
+        aria-label={
+          props["aria-label"] ??
+          (props["aria-labelledby"] == null ? DEFAULT_LABEL : undefined)
+        }
         role="combobox"
         aria-autocomplete="list"
         aria-expanded={ctx.open}

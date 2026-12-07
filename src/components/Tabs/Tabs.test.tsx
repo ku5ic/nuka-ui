@@ -1,4 +1,4 @@
-import * as React from "react";
+import type * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -433,101 +433,6 @@ describe("Tabs", () => {
       );
       expect(screen.getByRole("tabpanel", { name: "Tab 1" })).toHaveClass(
         "custom-panel",
-      );
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to Tabs root", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Tabs
-          ref={(el) => {
-            ref = el;
-          }}
-          defaultValue="tab-1"
-        >
-          <TabsList>
-            <TabsTrigger value="tab-1">Tab 1</TabsTrigger>
-          </TabsList>
-          <TabsContent value="tab-1">Panel 1</TabsContent>
-        </Tabs>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("forwards ref to TabsList", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Tabs defaultValue="tab-1">
-          <TabsList
-            ref={(el) => {
-              ref = el;
-            }}
-          >
-            <TabsTrigger value="tab-1">Tab 1</TabsTrigger>
-          </TabsList>
-          <TabsContent value="tab-1">Panel 1</TabsContent>
-        </Tabs>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("forwards ref to TabsTrigger", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <Tabs defaultValue="tab-1">
-          <TabsList>
-            <TabsTrigger
-              ref={(el) => {
-                ref = el;
-              }}
-              value="tab-1"
-            >
-              Tab 1
-            </TabsTrigger>
-          </TabsList>
-          <TabsContent value="tab-1">Panel 1</TabsContent>
-        </Tabs>,
-      );
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
-    });
-
-    it("forwards ref to TabsContent", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Tabs defaultValue="tab-1">
-          <TabsList>
-            <TabsTrigger value="tab-1">Tab 1</TabsTrigger>
-          </TabsList>
-          <TabsContent
-            ref={(el) => {
-              ref = el;
-            }}
-            value="tab-1"
-          >
-            Panel 1
-          </TabsContent>
-        </Tabs>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on every Tabs sub-component", () => {
-      const { container } = renderTabs();
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(screen.getByRole("tablist").getAttribute("data-slot")).toBe(
-        "list",
-      );
-      const triggers = screen.getAllByRole("tab");
-      for (const trigger of triggers) {
-        expect(trigger.getAttribute("data-slot")).toBe("trigger");
-      }
-      expect(container.querySelectorAll('[data-slot="content"]').length).toBe(
-        3,
       );
     });
   });

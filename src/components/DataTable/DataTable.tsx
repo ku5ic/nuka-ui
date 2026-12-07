@@ -1,4 +1,6 @@
 "use client";
+// Exceeds 200 lines: one generic component whose sorting, filtering, paging and
+// table markup all read the same column and row state.
 import * as React from "react";
 import { Input } from "@nuka/components/Input";
 import { EmptyState } from "@nuka/components/EmptyState";
@@ -20,6 +22,10 @@ import {
   PaginationEllipsis,
 } from "@nuka/components/Pagination";
 import type { SortDirection } from "@nuka/components/Table";
+import {
+  getPageNumbers,
+  compareText,
+} from "@nuka/components/DataTable/DataTable.utils";
 
 export interface DataTableColumn<TRow> {
   key: keyof TRow & string;
@@ -37,17 +43,6 @@ export interface DataTableProps<TRow extends object> {
   filterable?: boolean;
   filterPlaceholder?: string;
   emptyMessage?: string;
-}
-
-function getPageNumbers(currentPage: number, totalPages: number): number[] {
-  const pageSet = new Set<number>();
-  pageSet.add(1);
-  pageSet.add(totalPages);
-  pageSet.add(currentPage);
-  if (currentPage - 1 >= 1) pageSet.add(currentPage - 1);
-  if (currentPage + 1 <= totalPages) pageSet.add(currentPage + 1);
-
-  return Array.from(pageSet).sort((a, b) => a - b);
 }
 
 // DataTable is a generic function component. React.forwardRef does not support
@@ -112,7 +107,7 @@ function DataTable<TRow extends object>({
     return [...filteredData].sort((a, b) => {
       const aVal = String(a[sort.key as keyof TRow] ?? "");
       const bVal = String(b[sort.key as keyof TRow] ?? "");
-      const cmp = aVal.localeCompare(bVal);
+      const cmp = compareText(aVal, bVal);
       return sort.direction === "desc" ? -cmp : cmp;
     });
   }, [filteredData, sort]);

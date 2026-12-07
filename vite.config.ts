@@ -9,6 +9,9 @@ import { defineConfig } from "vite";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
+const DARK_THEME_RULE =
+  /(?:\/\*[^*]*\*+(?:[^/*][^*]*\*+)*\/\s*)?\[data-theme="dark"\][^{]*\{[^}]*\}\s*/g;
+
 const assetFileNames = (assetInfo: { names: string[] }) => {
   const name = assetInfo.names[0];
   if (name?.endsWith(".css")) return "bundle.css";
@@ -64,10 +67,8 @@ export default defineConfig({
           "utf-8",
         );
 
-        const root = readFileSync(
-          resolve(__dirname, "src/styles/root.css"),
-          "utf-8",
-        );
+        // Single-theme stylesheet: tokens.css without its dark-theme rules and their lead comments.
+        const root = tokens.replace(DARK_THEME_RULE, "");
         writeFileSync(
           resolve(__dirname, "dist/styles-root.css"),
           ["/* @nuka-ui/core styles/root */", compiled, root, animations]
@@ -76,14 +77,20 @@ export default defineConfig({
           "utf-8",
         );
 
-        const tailwind = readFileSync(
-          resolve(__dirname, "src/styles/sources.css"),
+        const theme = readFileSync(
+          resolve(__dirname, "src/styles/theme.css"),
           "utf-8",
         );
 
+        // sources.css resolves from src/styles/ but ships at dist/, which mirrors src/.
+        const sources = readFileSync(
+          resolve(__dirname, "src/styles/sources.css"),
+          "utf-8",
+        ).replaceAll('"../', '"./');
+
         writeFileSync(
           resolve(__dirname, "dist/tailwind.css"),
-          tailwind,
+          [theme, sources].join("\n"),
           "utf-8",
         );
       },

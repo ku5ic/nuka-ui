@@ -1,9 +1,10 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { DismissButton } from "@nuka/utils/dismiss-button";
+import { DismissButton } from "@nuka/utils/DismissButton";
 import { Button } from "@nuka/components/Button";
 import { Text } from "@nuka/components/Text";
+import { toastStore } from "@nuka/components/Toast/toastStore";
 import type { ToastItem } from "@nuka/components/Toast/toastStore";
 import { toastVariants } from "@nuka/components/Toast/Toast.variants";
 
@@ -14,15 +15,42 @@ export interface ToastProps {
 }
 
 function Toast({ ref, toast: toastItem, onDismiss }: ToastProps) {
+  const hoveredRef = React.useRef(false);
+  const focusedRef = React.useRef(false);
+
+  const syncTimer = () => {
+    // Auto-dismiss waits while the pointer or focus is inside (WCAG 2.2.1).
+    if (hoveredRef.current || focusedRef.current)
+      toastStore.pause(toastItem.id);
+    else toastStore.resume(toastItem.id);
+  };
+
   return (
     <div
       ref={ref}
-      role="status"
-      aria-live={toastItem.intent === "danger" ? "assertive" : "polite"}
-      aria-atomic="true"
+      onPointerEnter={() => {
+        hoveredRef.current = true;
+        syncTimer();
+      }}
+      onPointerLeave={() => {
+        hoveredRef.current = false;
+        syncTimer();
+      }}
+      onFocus={() => {
+        focusedRef.current = true;
+        syncTimer();
+      }}
+      onBlur={(event) => {
+        if (event.currentTarget.contains(event.relatedTarget)) return;
+        focusedRef.current = false;
+        syncTimer();
+      }}
       data-slot="toast"
       data-state={toastItem.dismissing ? "closed" : "open"}
-      className={cn(toastVariants({ intent: toastItem.intent }))}
+      className={cn(
+        toastVariants({ intent: toastItem.intent }),
+        "pointer-events-auto",
+      )}
     >
       <Text
         as="div"

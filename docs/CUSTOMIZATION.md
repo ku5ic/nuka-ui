@@ -122,7 +122,9 @@ This is different from accent token overrides, which are set on `[data-theme]` s
   --radius-lg: 0.375rem;
   --radius-full: 9999px;
 
+  --space-0-5: 0.125rem;
   --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
@@ -174,7 +176,7 @@ for you, so the wrapper is only needed when you build a custom dark surface
 outside the Section component.
 
 See [THEMING.md](./THEMING.md#surface-level-token-overrides) for the full list of
-accepted values and the cascade semantics, and [ADR-050](./DECISIONS.md) for the
+accepted values and the cascade semantics, and [ADR 5](./adr/0005-release-1-1-4-generated-safelist-surface-focus-ring-touch-targets-typography-data-slot.md) for the
 design decision.
 
 ### Changing scrollbar appearance
@@ -630,7 +632,7 @@ nuka-ui does not ship a `ThemeProvider` or `useTheme` hook. Switching themes is 
 
 Every compound component in nuka-ui emits a `data-slot="<name>"` attribute on every nameable internal DOM element. This gives you a stable CSS selector to target parts that are not independently exported as sub-components (Dialog's overlay, Timeline's marker, Select's listbox), without depending on class names or DOM structure.
 
-Slot names are kebab-case and describe the role of the part, not its implementation (`overlay`, `indicator`, `connector`). They are part of the public API: a rename is a breaking change. The full naming table lives in ADR-054.
+Slot names are kebab-case and describe the role of the part, not its implementation (`overlay`, `indicator`, `connector`). They are part of the public API: a rename is a breaking change. The full naming table lives in ADR 5.
 
 ### Plain CSS
 
@@ -688,7 +690,7 @@ When two compound components on the same page share a slot name (every `trigger`
 
 ### Limits
 
-Slots attach to rendered DOM only. `ScrollArea` scrollbar and thumb are CSS-only pseudo-elements (see ADR-040) and do not carry `data-slot`. `SplitLayout` main and side are consumer-supplied children; nuka-ui does not attribute them for you.
+Slots attach to rendered DOM only. `ScrollArea` scrollbar and thumb are CSS-only pseudo-elements (see ADR 3) and do not carry `data-slot`. `SplitLayout` main and side are consumer-supplied children; nuka-ui does not attribute them for you.
 
 Single-part components (Button, Badge, Text, Heading, and similar primitives) do not emit `data-slot` because the root element is the whole component. Target those components directly via class name.
 

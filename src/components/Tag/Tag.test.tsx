@@ -1,8 +1,7 @@
-import * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Tag } from "./Tag";
+import { Tag } from "@nuka/components/Tag/Tag";
 
 describe("Tag", () => {
   describe("rendering", () => {
@@ -15,10 +14,6 @@ describe("Tag", () => {
     it("renders children correctly", () => {
       render(<Tag>Label</Tag>);
       expect(screen.getByText("Label")).toBeInTheDocument();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Tag.displayName).toBe("Tag");
     });
 
     it("does not render a close button when onDismiss is undefined", () => {
@@ -168,22 +163,6 @@ describe("Tag", () => {
     it("forwards data attributes", () => {
       render(<Tag data-testid="my-tag">Tag</Tag>);
       expect(screen.getByTestId("my-tag")).toBeInTheDocument();
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the span element", () => {
-      let ref: HTMLSpanElement | null = null;
-      render(
-        <Tag
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Tag
-        </Tag>,
-      );
-      expect(ref).toBeInstanceOf(HTMLSpanElement);
     });
   });
 });

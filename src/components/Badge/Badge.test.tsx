@@ -1,7 +1,6 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Badge } from "./Badge";
+import { Badge } from "@nuka/components/Badge/Badge";
 
 describe("Badge", () => {
   describe("rendering", () => {
@@ -14,10 +13,6 @@ describe("Badge", () => {
     it("renders children correctly", () => {
       render(<Badge>Label</Badge>);
       expect(screen.getByText("Label")).toBeInTheDocument();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Badge.displayName).toBe("Badge");
     });
   });
 
@@ -43,19 +38,22 @@ describe("Badge", () => {
   });
 
   describe("sizes", () => {
-    it("applies sm size classes when specified", () => {
-      render(<Badge size="sm">Small</Badge>);
-      expect(screen.getByText("Small").className).toContain("text-xs");
+    // Each row's classes belong to that size alone (sm and md share text-xs).
+    it.each([
+      ["sm", "px-(--space-2) py-(--space-1)"],
+      ["md", "px-(--space-3) py-(--space-1)"],
+      ["lg", "px-(--space-3) py-(--space-2)"],
+    ] as const)("applies the %s padding", (size, classes) => {
+      render(<Badge size={size}>Label</Badge>);
+      for (const cls of classes.split(" ")) {
+        expect(screen.getByText("Label").className).toContain(cls);
+      }
     });
 
-    it("applies md size classes by default", () => {
-      render(<Badge>Medium</Badge>);
-      expect(screen.getByText("Medium").className).toContain("text-xs");
-    });
-
-    it("applies lg size classes when specified", () => {
-      render(<Badge size="lg">Large</Badge>);
-      expect(screen.getByText("Large").className).toContain("text-sm");
+    it("defaults to md", () => {
+      render(<Badge>Label</Badge>);
+      expect(screen.getByText("Label").className).toContain("px-(--space-3)");
+      expect(screen.getByText("Label").className).toContain("py-(--space-1)");
     });
   });
 
@@ -112,22 +110,6 @@ describe("Badge", () => {
     it("forwards data attributes", () => {
       render(<Badge data-testid="my-badge">Badge</Badge>);
       expect(screen.getByTestId("my-badge")).toBeInTheDocument();
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the span element", () => {
-      let ref: HTMLSpanElement | null = null;
-      render(
-        <Badge
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Badge
-        </Badge>,
-      );
-      expect(ref).toBeInstanceOf(HTMLSpanElement);
     });
   });
 

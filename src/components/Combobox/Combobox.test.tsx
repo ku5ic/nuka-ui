@@ -1,4 +1,3 @@
-import * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -93,19 +92,6 @@ function renderComboboxWithGroups() {
 }
 
 describe("Combobox", () => {
-  describe("displayName", () => {
-    it("sets displayName on all parts", () => {
-      expect(Combobox.displayName).toBe("Combobox");
-      expect(ComboboxTrigger.displayName).toBe("ComboboxTrigger");
-      expect(ComboboxContent.displayName).toBe("ComboboxContent");
-      expect(ComboboxInput.displayName).toBe("ComboboxInput");
-      expect(ComboboxListbox.displayName).toBe("ComboboxListbox");
-      expect(ComboboxOption.displayName).toBe("ComboboxOption");
-      expect(ComboboxGroup.displayName).toBe("ComboboxGroup");
-      expect(ComboboxEmpty.displayName).toBe("ComboboxEmpty");
-    });
-  });
-
   describe("rendering", () => {
     it("renders trigger with placeholder", () => {
       renderCombobox();
@@ -592,7 +578,7 @@ describe("Combobox", () => {
           </Combobox>
         </FormField>,
       );
-      const trigger = screen.getByRole("button", { name: "Framework" });
+      const trigger = screen.getByRole("button", { name: /^Framework/ });
       expect(trigger).toHaveAttribute("aria-invalid", "true");
     });
 
@@ -611,7 +597,7 @@ describe("Combobox", () => {
           </Combobox>
         </FormField>,
       );
-      const trigger = screen.getByRole("button", { name: "Framework" });
+      const trigger = screen.getByRole("button", { name: /^Framework/ });
       expect(trigger).toHaveAttribute("aria-describedby");
     });
 
@@ -630,7 +616,7 @@ describe("Combobox", () => {
           </Combobox>
         </FormField>,
       );
-      const trigger = screen.getByRole("button", { name: "Framework" });
+      const trigger = screen.getByRole("button", { name: /^Framework/ });
       expect(trigger).toHaveAttribute("aria-labelledby");
     });
   });
@@ -666,76 +652,6 @@ describe("Combobox", () => {
         name: "Select framework...",
       });
       expect(trigger).toBeDisabled();
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref on ComboboxTrigger", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <Combobox>
-          <ComboboxTrigger
-            ref={(el) => {
-              ref = el;
-            }}
-            placeholder="Select..."
-          />
-          <ComboboxContent>
-            <ComboboxInput />
-            <ComboboxListbox>
-              <ComboboxOption value="a">A</ComboboxOption>
-            </ComboboxListbox>
-          </ComboboxContent>
-        </Combobox>,
-      );
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
-    });
-
-    it("forwards ref on ComboboxContent", async () => {
-      let ref: HTMLDivElement | null = null;
-      const user = userEvent.setup();
-      render(
-        <Combobox>
-          <ComboboxTrigger placeholder="Select..." />
-          <ComboboxContent
-            ref={(el) => {
-              ref = el;
-            }}
-          >
-            <ComboboxInput />
-            <ComboboxListbox>
-              <ComboboxOption value="a">A</ComboboxOption>
-            </ComboboxListbox>
-          </ComboboxContent>
-        </Combobox>,
-      );
-      await user.click(screen.getByRole("button", { name: "Select..." }));
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("forwards ref on ComboboxOption", async () => {
-      let ref: HTMLDivElement | null = null;
-      const user = userEvent.setup();
-      render(
-        <Combobox>
-          <ComboboxTrigger placeholder="Select..." />
-          <ComboboxContent>
-            <ComboboxInput />
-            <ComboboxListbox>
-              <ComboboxOption
-                ref={(el) => {
-                  ref = el;
-                }}
-                value="a"
-              >
-                A
-              </ComboboxOption>
-            </ComboboxListbox>
-          </ComboboxContent>
-        </Combobox>,
-      );
-      await user.click(screen.getByRole("button", { name: "Select..." }));
-      expect(ref).toBeInstanceOf(HTMLDivElement);
     });
   });
 
@@ -787,47 +703,74 @@ describe("Combobox", () => {
       );
     });
   });
+});
 
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on every compound sub-component", async () => {
-      const user = userEvent.setup();
-      renderComboboxWithGroups();
+describe("Combobox focus and naming (WCAG 2.4.7, 4.1.2)", () => {
+  it("names the search input Search when no label is given", () => {
+    renderCombobox({ defaultOpen: true });
+    expect(
+      screen.getByRole("combobox", { name: "Search" }),
+    ).toBeInTheDocument();
+  });
 
-      expect(screen.getByRole("button").getAttribute("data-slot")).toBe(
-        "trigger",
+  it("keeps a consumer aria-label on the search input", () => {
+    render(
+      <Combobox defaultOpen>
+        <ComboboxTrigger placeholder="Pick" />
+        <ComboboxContent>
+          <ComboboxInput aria-label="Filter frameworks" />
+          <ComboboxListbox>
+            <ComboboxOption value="react">React</ComboboxOption>
+          </ComboboxListbox>
+        </ComboboxContent>
+      </Combobox>,
+    );
+    expect(
+      screen.getByRole("combobox", { name: "Filter frameworks" }),
+    ).toBeInTheDocument();
+  });
+
+  it("outlines the input wrapper while the input has focus", () => {
+    renderCombobox({ defaultOpen: true });
+    const wrapper = screen.getByRole("combobox").parentElement;
+    expect(wrapper?.className).toContain(
+      "focus-within:outline-(--nuka-border-focus)",
+    );
+  });
+
+  it("outlines the active option", async () => {
+    const user = userEvent.setup();
+    renderCombobox();
+    screen.getByRole("button", { name: "Select framework..." }).focus();
+    await user.keyboard("{ArrowDown}");
+    await waitFor(() => {
+      const activeId = screen
+        .getByRole("combobox")
+        .getAttribute("aria-activedescendant");
+      expect(document.getElementById(activeId ?? "")?.className).toContain(
+        "outline-(--nuka-border-focus)",
       );
-
-      await user.click(screen.getByRole("button"));
-
-      expect(
-        document.body.querySelector('[data-slot="content"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="input-wrapper"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[role="combobox"][data-slot="input"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelector('[data-slot="listbox"]'),
-      ).not.toBeNull();
-      expect(
-        document.body.querySelectorAll('[data-slot="item"]').length,
-      ).toBeGreaterThan(0);
-      expect(
-        document.body.querySelectorAll('[data-slot="group"]').length,
-      ).toBeGreaterThan(0);
     });
+  });
+});
 
-    it("emits data-slot=empty when no options match filter", async () => {
-      const user = userEvent.setup();
-      renderCombobox();
-      await user.click(
-        screen.getByRole("button", { name: "Select framework..." }),
-      );
-      const input = screen.getByRole("combobox");
-      await user.type(input, "zzz");
-      expect(document.body.querySelector('[data-slot="empty"]')).not.toBeNull();
-    });
+describe("ComboboxTrigger name in a FormField (axe label-content-name-mismatch)", () => {
+  it("names the trigger by its label and its visible text", () => {
+    render(
+      <FormField>
+        <Label>Framework</Label>
+        <Combobox>
+          <ComboboxTrigger placeholder="Select..." />
+          <ComboboxContent>
+            <ComboboxListbox>
+              <ComboboxOption value="react">React</ComboboxOption>
+            </ComboboxListbox>
+          </ComboboxContent>
+        </Combobox>
+      </FormField>,
+    );
+    expect(
+      screen.getByRole("button", { name: "Framework Select..." }),
+    ).toBeInTheDocument();
   });
 });

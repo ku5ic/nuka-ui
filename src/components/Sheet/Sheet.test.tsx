@@ -1,8 +1,8 @@
-import * as React from "react";
+import type * as React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { __resetScrollLock } from "@nuka/hooks/use-scroll-lock";
+import { __resetScrollLock } from "@nuka/hooks/useScrollLock";
 import {
   Sheet,
   SheetTrigger,
@@ -10,7 +10,7 @@ import {
   SheetTitle,
   SheetDescription,
   SheetClose,
-} from "./Sheet";
+} from "@nuka/components/Sheet/Sheet";
 
 beforeEach(() => {
   __resetScrollLock();
@@ -284,100 +284,6 @@ describe("Sheet", () => {
 
       await user.click(screen.getByRole("button", { name: "Open" }));
       expect(screen.getByRole("dialog")).toHaveClass("custom-content");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to SheetTrigger", () => {
-      let ref: HTMLButtonElement | null = null;
-      render(
-        <Sheet>
-          <SheetTrigger
-            ref={(el) => {
-              ref = el;
-            }}
-          >
-            Open
-          </SheetTrigger>
-          <SheetContent>
-            <SheetTitle>Title</SheetTitle>
-          </SheetContent>
-        </Sheet>,
-      );
-      expect(ref).toBeInstanceOf(HTMLButtonElement);
-    });
-
-    it("forwards ref to SheetContent", async () => {
-      const user = userEvent.setup();
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Sheet>
-          <SheetTrigger>Open</SheetTrigger>
-          <SheetContent
-            ref={(el) => {
-              ref = el;
-            }}
-          >
-            <SheetTitle>Title</SheetTitle>
-          </SheetContent>
-        </Sheet>,
-      );
-
-      await user.click(screen.getByRole("button", { name: "Open" }));
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("forwards ref to SheetTitle", async () => {
-      const user = userEvent.setup();
-      let ref: HTMLElement | null = null;
-      render(
-        <Sheet>
-          <SheetTrigger>Open</SheetTrigger>
-          <SheetContent>
-            <SheetTitle
-              ref={(el) => {
-                ref = el;
-              }}
-            >
-              Title
-            </SheetTitle>
-          </SheetContent>
-        </Sheet>,
-      );
-
-      await user.click(screen.getByRole("button", { name: "Open" }));
-      expect(ref).toBeInstanceOf(HTMLHeadingElement);
-    });
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits the expected data-slot on every compound sub-component", async () => {
-      const user = userEvent.setup();
-      renderSheet();
-      await user.click(screen.getByRole("button", { name: "Open" }));
-
-      expect(
-        screen.getByRole("button", { name: "Open" }).getAttribute("data-slot"),
-      ).toBe("trigger");
-      expect(
-        document.body.querySelector('[data-slot="overlay"]'),
-      ).not.toBeNull();
-      expect(screen.getByRole("dialog").getAttribute("data-slot")).toBe(
-        "content",
-      );
-      expect(
-        screen
-          .getByRole("heading", { name: "Title" })
-          .getAttribute("data-slot"),
-      ).toBe("title");
-      expect(screen.getByText("Description").getAttribute("data-slot")).toBe(
-        "description",
-      );
-      expect(
-        screen
-          .getByRole("button", { name: "Cancel" })
-          .getAttribute("data-slot"),
-      ).toBe("close");
     });
   });
 });

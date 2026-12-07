@@ -1,4 +1,4 @@
-export { FormField } from "./FormField";
-export type { FormFieldProps } from "./FormField";
-export { FormFieldContext, useFormField } from "./FormField.context";
-export type { FormFieldContextValue } from "./FormField.context";
+export { FormField } from "@nuka/components/FormField/FormField";
+export type { FormFieldProps } from "@nuka/components/FormField/FormField";
+export { FormFieldContext, useFormField } from "@nuka/context/formFieldContext";
+export type { FormFieldContextValue } from "@nuka/context/formFieldContext";

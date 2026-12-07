@@ -2,8 +2,8 @@
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Icon } from "@nuka/components/Icon";
-import { useFormField } from "@nuka/components/FormField";
-import { useFormFieldProps } from "@nuka/hooks/use-form-field-props";
+import { useFormField } from "@nuka/context/formFieldContext";
+import { useFormFieldProps } from "@nuka/hooks/useFormFieldProps";
 import { comboboxTriggerVariants } from "@nuka/components/Combobox/Combobox.variants";
 import type { ComboboxTriggerProps } from "@nuka/components/Combobox/Combobox.types";
 import { useComboboxContext } from "@nuka/components/Combobox/Combobox.context";
@@ -30,8 +30,12 @@ function ComboboxTrigger({
 
   const resolvedDisabled = disabledProp ?? ctx.disabled;
 
+  // A FormField label plus the visible value, so the name includes the
+  // text sighted users see (axe label-content-name-mismatch).
+  const valueId = React.useId();
   const ariaLabelledBy =
-    props["aria-labelledby"] ?? (formCtx.labelId || undefined);
+    props["aria-labelledby"] ??
+    (formCtx.labelId ? `${formCtx.labelId} ${valueId}` : undefined);
 
   const displayLabel =
     ctx.value !== undefined ? ctx.getOptionLabel(ctx.value) : undefined;
@@ -123,6 +127,7 @@ function ComboboxTrigger({
       )}
     >
       <span
+        id={valueId}
         className={cn(
           "truncate",
           displayLabel === undefined && "text-(--nuka-text-muted)",
@@ -134,7 +139,7 @@ function ComboboxTrigger({
         size="sm"
         color="muted"
         className={cn(
-          "transition-transform duration-150",
+          "transition-transform duration-(--nuka-duration-quick)",
           ctx.open && "rotate-180",
         )}
       >

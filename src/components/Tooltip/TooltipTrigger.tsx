@@ -1,6 +1,6 @@
 "use client";
-import * as React from "react";
-import { Slot, composeRefs } from "@nuka/utils/slot";
+import type * as React from "react";
+import { Slot, composeRefs } from "@nuka/utils/Slot";
 import { useTooltipContext } from "@nuka/components/Tooltip/Tooltip.context";
 
 export interface TooltipTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

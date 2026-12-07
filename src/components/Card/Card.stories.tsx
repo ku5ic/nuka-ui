@@ -362,7 +362,7 @@ export const ProductCard: Story = {
               justifyContent: "center",
             }}
           >
-            <Text color="subtle">Image placeholder</Text>
+            <Text color="muted">Image placeholder</Text>
           </div>
           <Stack direction="column" gap="xs">
             <Text weight="semibold">Wireless Headphones</Text>

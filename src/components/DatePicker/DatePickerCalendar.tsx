@@ -1,20 +1,19 @@
 "use client";
-// Exceeds 200 lines: calendar grid JSX is inseparable from the hooks that feed it.
-// Hook calls, Intl formatters, memos, and selectDay/navigateToDate callbacks all
-// close over the same display state and cannot be moved to a sibling file.
+// Exceeds 200 lines: the Intl formatters, memos, and selectDay/navigateToDate
+// callbacks close over one display state; the day cell is in DatePickerCalendarDay.
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { composeRefs } from "@nuka/utils/slot";
-import { Portal } from "@nuka/utils/portal";
+import { composeRefs } from "@nuka/utils/Slot";
+import { Portal } from "@nuka/utils/Portal";
 import { Button } from "@nuka/components/Button";
 import { Icon } from "@nuka/components/Icon";
 import { Text } from "@nuka/components/Text";
 import { useDatePickerContext } from "@nuka/components/DatePicker/DatePicker.context";
 import {
-  isSameDay,
   isDateDisabled,
   buildMonthGrid,
 } from "@nuka/components/DatePicker/DatePicker.utils";
+import { DatePickerCalendarDay } from "@nuka/components/DatePicker/DatePickerCalendarDay";
 import {
   useCalendarNavigation,
   useCalendarFocus,
@@ -146,8 +145,8 @@ function DatePickerCalendar({
         data-slot="calendar"
         {...floatingProps}
         className={cn(
-          "z-(--nuka-z-dropdown) rounded-(--radius-md) border border-(--nuka-border-base)",
-          "bg-(--nuka-bg-base) shadow-md p-(--space-3)",
+          "z-(--nuka-z-popover) rounded-(--radius-md) border border-(--nuka-border-base)",
+          "bg-(--nuka-bg-base) shadow-(--nuka-shadow-overlay) p-(--space-3)",
           "focus-visible:outline-none",
           className,
         )}
@@ -219,13 +218,14 @@ function DatePickerCalendar({
         >
           <div
             role="row"
-            aria-hidden="true"
             className="grid grid-cols-7 mb-(--space-1)"
             data-slot="weekday-row"
           >
             {weekdayLabels.map((day) => (
               <abbr
                 key={day.short}
+                role="columnheader"
+                aria-label={day.long}
                 title={day.long}
                 className="flex items-center justify-center text-xs text-(--nuka-text-muted) no-underline py-(--space-1)"
                 data-slot="weekday"
@@ -257,44 +257,15 @@ function DatePickerCalendar({
                 }
 
                 const date = new Date(displayedYear, displayedMonth, day);
-                const disabled = isDateDisabled(date, ctx.min, ctx.max);
-                const isSelected =
-                  ctx.selectedDate !== undefined &&
-                  isSameDay(date, ctx.selectedDate);
-                const isFocused = isSameDay(date, ctx.focusedDate);
-                const isToday = isSameDay(date, today);
-                const dayLabel = labelFormatter.format(date);
-
                 return (
-                  <div role="gridcell" key={day} data-slot="day-cell">
-                    <button
-                      ref={isFocused ? focusedDayRef : undefined}
-                      type="button"
-                      tabIndex={isFocused ? 0 : -1}
-                      aria-label={dayLabel}
-                      aria-selected={isSelected}
-                      aria-disabled={disabled || undefined}
-                      disabled={disabled}
-                      onClick={() => selectDay(date)}
-                      data-slot="day-button"
-                      className={cn(
-                        "flex items-center justify-center size-9 rounded-(--radius-md) text-sm",
-                        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--nuka-border-focus)",
-                        "cursor-pointer",
-                        isSelected &&
-                          "bg-(--nuka-accent-bg) text-(--nuka-accent-fg)",
-                        !isSelected &&
-                          !disabled &&
-                          "hover:bg-(--nuka-bg-muted)",
-                        isToday &&
-                          !isSelected &&
-                          "ring-1 ring-(--nuka-border-strong)",
-                        disabled && "opacity-50 cursor-default",
-                      )}
-                    >
-                      {day}
-                    </button>
-                  </div>
+                  <DatePickerCalendarDay
+                    key={day}
+                    date={date}
+                    today={today}
+                    label={labelFormatter.format(date)}
+                    focusedDayRef={focusedDayRef}
+                    onSelect={selectDay}
+                  />
                 );
               })}
             </div>

@@ -2,12 +2,10 @@
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Icon } from "@nuka/components/Icon";
-import { useFormFieldProps } from "@nuka/hooks/use-form-field-props";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
-import {
-  inputVariants,
-  type InputVariantProps,
-} from "@nuka/components/Input/Input.variants";
+import { useFormFieldProps } from "@nuka/hooks/useFormFieldProps";
+import { useControllableState } from "@nuka/hooks/useControllableState";
+import { inputVariants, type InputVariantProps } from "@nuka/components/Input";
+import { clamp } from "@nuka/components/NumberInput/NumberInput.utils";
 
 export interface NumberInputProps
   extends
@@ -26,13 +24,6 @@ export interface NumberInputProps
   showControls?: boolean;
   incrementLabel?: string;
   decrementLabel?: string;
-}
-
-function clamp(value: number, min?: number, max?: number): number {
-  let clamped = value;
-  if (min !== undefined && clamped < min) clamped = min;
-  if (max !== undefined && clamped > max) clamped = max;
-  return clamped;
 }
 
 function NumberInput({
@@ -166,8 +157,6 @@ function NumberInput({
   return (
     <div
       role="group"
-      aria-label={ariaLabel}
-      aria-labelledby={ariaLabelledBy}
       className={cn("inline-flex items-stretch", className)}
       data-slot="root"
     >
@@ -189,6 +178,8 @@ function NumberInput({
           "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
           !showControls && "rounded-(--radius-md)",
         )}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
         aria-invalid={ariaInvalid}
         aria-describedby={field.ariaDescribedBy}
         aria-required={field.ariaRequired}

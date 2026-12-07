@@ -1,11 +1,12 @@
 "use client";
+// Exceeds 200 lines: Accordion dispatches to its single and multiple variants,
+// which share the root's keyboard handling and context and are never used alone.
 import * as React from "react";
-import { composeRefs } from "@nuka/utils/slot";
-import { getActiveElement } from "@nuka/utils/get-active-element";
-import { getRovingIndex } from "@nuka/utils/roving-index";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
+import { composeRefs } from "@nuka/utils/Slot";
+import { useControllableState } from "@nuka/hooks/useControllableState";
 import { AccordionContext } from "@nuka/components/Accordion/Accordion.context";
 import type { HeadingLevel } from "@nuka/components/Accordion/Accordion.context";
+import { handleKeyboardNavigation } from "@nuka/components/Accordion/Accordion.utils";
 
 interface AccordionSingleProps extends React.HTMLAttributes<HTMLDivElement> {
   ref?: React.Ref<HTMLDivElement> | undefined;
@@ -28,32 +29,6 @@ interface AccordionMultipleProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export type AccordionProps = AccordionSingleProps | AccordionMultipleProps;
-
-const TRIGGER_SELECTOR = "button[data-accordion-trigger]";
-
-function handleKeyboardNavigation(
-  e: React.KeyboardEvent<HTMLDivElement>,
-  rootRef: React.RefObject<HTMLDivElement | null>,
-) {
-  const triggers = rootRef.current?.querySelectorAll(TRIGGER_SELECTOR);
-  if (!triggers || triggers.length === 0) return;
-
-  const active = getActiveElement();
-  const items = Array.from(triggers) as HTMLButtonElement[];
-  const currentIndex = items.indexOf(active as HTMLButtonElement);
-  if (currentIndex === -1) return;
-
-  const nextIndex = getRovingIndex(
-    e.key,
-    currentIndex,
-    items.length,
-    "vertical",
-  );
-  if (nextIndex === undefined) return;
-
-  e.preventDefault();
-  items[nextIndex]?.focus();
-}
 
 function Accordion(props: AccordionProps) {
   const {

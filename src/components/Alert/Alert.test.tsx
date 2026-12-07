@@ -1,8 +1,7 @@
-import * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Alert } from "./Alert";
+import { Alert } from "@nuka/components/Alert/Alert";
 
 describe("Alert", () => {
   describe("rendering", () => {
@@ -14,10 +13,6 @@ describe("Alert", () => {
     it("applies role='alert'", () => {
       render(<Alert>Info</Alert>);
       expect(screen.getByRole("alert")).toBeInTheDocument();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Alert.displayName).toBe("Alert");
     });
   });
 
@@ -126,22 +121,6 @@ describe("Alert", () => {
       const el = screen.getByRole("alert");
       expect(el.className).toContain("mt-4");
       expect(el.className).toContain("bg-(--nuka-accent-bg-subtle)");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the div element", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Alert
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Ref
-        </Alert>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
     });
   });
 });

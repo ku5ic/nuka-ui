@@ -73,6 +73,35 @@ export default defineConfig(
     },
   },
   {
+    files: ["src/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}"],
+    rules: {
+      "nuka/filename-case": "error",
+      // CLAUDE.md: the @nuka/* alias everywhere, no relative imports.
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "^\\.{1,2}/",
+              message: "Import through the @nuka/* alias (CLAUDE.md).",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: [
+      "**/*.test.{ts,tsx}",
+      "**/*.stories.tsx",
+      "src/utils/tailwindSafelist.ts",
+    ],
+    rules: {
+      "nuka/file-size": "error",
+    },
+  },
+  {
     ignores: [
       "dist/**",
       "coverage/**",

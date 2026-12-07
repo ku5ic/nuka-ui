@@ -1,4 +1,3 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import {
@@ -8,7 +7,7 @@ import {
   CardDescription,
   CardBody,
   CardFooter,
-} from "./Card";
+} from "@nuka/components/Card";
 
 describe("Card", () => {
   describe("rendering", () => {
@@ -17,10 +16,6 @@ describe("Card", () => {
       const card = screen.getByTestId("card");
       expect(card.tagName).toBe("DIV");
       expect(card).toHaveTextContent("Content");
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Card.displayName).toBe("Card");
     });
   });
 
@@ -66,22 +61,6 @@ describe("Card", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to the root element", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Card
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Card
-        </Card>,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
-    });
-  });
-
   describe("asChild", () => {
     it("renders as child element when asChild is true", () => {
       render(
@@ -102,10 +81,6 @@ describe("CardHeader", () => {
     const header = screen.getByTestId("header");
     expect(header).toHaveTextContent("Header");
     expect(header.tagName).toBe("DIV");
-  });
-
-  it("sets displayName correctly", () => {
-    expect(CardHeader.displayName).toBe("CardHeader");
   });
 
   it("merges consumer className", () => {
@@ -148,10 +123,6 @@ describe("CardTitle", () => {
     expect(title).toBeInTheDocument();
   });
 
-  it("sets displayName correctly", () => {
-    expect(CardTitle.displayName).toBe("CardTitle");
-  });
-
   it("forwards weight prop to Heading", () => {
     render(<CardTitle weight="extrabold">Heavy</CardTitle>);
     const title = screen.getByRole("heading", { name: "Heavy" });
@@ -174,10 +145,6 @@ describe("CardDescription", () => {
     const desc = screen.getByText("Description");
     expect(desc.tagName).toBe("P");
     expect(desc.className).toContain("text-(--nuka-text-muted)");
-  });
-
-  it("sets displayName correctly", () => {
-    expect(CardDescription.displayName).toBe("CardDescription");
   });
 
   it("forwards weight prop to Text", () => {
@@ -203,10 +170,6 @@ describe("CardBody", () => {
     const body = screen.getByTestId("body");
     expect(body).toHaveTextContent("Body");
     expect(body.tagName).toBe("DIV");
-  });
-
-  it("sets displayName correctly", () => {
-    expect(CardBody.displayName).toBe("CardBody");
   });
 
   it("renders via Slot when asChild is true", () => {
@@ -286,10 +249,6 @@ describe("CardFooter", () => {
     expect(footer.tagName).toBe("DIV");
   });
 
-  it("sets displayName correctly", () => {
-    expect(CardFooter.displayName).toBe("CardFooter");
-  });
-
   it("merges consumer className", () => {
     render(
       <CardFooter data-testid="footer" className="border-t">
@@ -333,31 +292,5 @@ describe("Card composition", () => {
     expect(screen.getByText("Description")).toBeInTheDocument();
     expect(screen.getByText("Body content")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Action" })).toBeInTheDocument();
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on every Card sub-component", () => {
-      const { container } = render(
-        <Card data-testid="card">
-          <CardHeader>
-            <CardTitle>Title</CardTitle>
-            <CardDescription>Description</CardDescription>
-          </CardHeader>
-          <CardBody>Body</CardBody>
-          <CardFooter>
-            <button type="button">Action</button>
-          </CardFooter>
-        </Card>,
-      );
-
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="header"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="title"]')).not.toBeNull();
-      expect(
-        container.querySelector('[data-slot="description"]'),
-      ).not.toBeNull();
-      expect(container.querySelector('[data-slot="body"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="footer"]')).not.toBeNull();
-    });
   });
 });

@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { composeRefs } from "@nuka/utils/slot";
+import { composeRefs } from "@nuka/utils/Slot";
 import { Text } from "@nuka/components/Text";
 import { useRadioGroup } from "@nuka/components/RadioGroup/RadioGroup.context";
 import {

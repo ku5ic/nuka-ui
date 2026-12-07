@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Icon } from "@nuka/components/Icon";
 import { useSidebarContext } from "@nuka/components/Sidebar/Sidebar.context";
@@ -81,7 +81,7 @@ function SidebarTrigger({ ref, className, ...props }: SidebarTriggerProps) {
         "w-8 h-8 rounded-(--radius-md)",
         "text-(--nuka-text-muted)",
         "hover:bg-(--nuka-bg-muted) hover:text-(--nuka-text-base)",
-        "transition-colors duration-150",
+        "transition-colors duration-(--nuka-duration-quick)",
         "focus-visible:outline-2 focus-visible:outline-offset-2",
         "focus-visible:outline-(--nuka-border-focus)",
         className,

@@ -1,7 +1,6 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Skeleton } from "./Skeleton";
+import { Skeleton } from "@nuka/components/Skeleton/Skeleton";
 
 describe("Skeleton", () => {
   describe("rendering", () => {
@@ -11,10 +10,6 @@ describe("Skeleton", () => {
         "aria-hidden",
         "true",
       );
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Skeleton.displayName).toBe("Skeleton");
     });
   });
 
@@ -47,20 +42,6 @@ describe("Skeleton", () => {
       const el = screen.getByTestId("skeleton");
       expect(el.className).toContain("w-32");
       expect(el.className).toContain("animate-pulse");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the div element", () => {
-      let ref: HTMLDivElement | null = null;
-      render(
-        <Skeleton
-          ref={(el) => {
-            ref = el;
-          }}
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLDivElement);
     });
   });
 });

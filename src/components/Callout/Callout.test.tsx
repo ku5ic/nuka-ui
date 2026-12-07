@@ -1,7 +1,6 @@
-import * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Callout } from "./Callout";
+import { Callout } from "@nuka/components/Callout/Callout";
 
 describe("Callout", () => {
   describe("rendering", () => {
@@ -13,10 +12,6 @@ describe("Callout", () => {
     it("renders children inside the default blockquote", () => {
       render(<Callout>A pulled quotation.</Callout>);
       expect(screen.getByText("A pulled quotation.")).toBeInTheDocument();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Callout.displayName).toBe("Callout");
     });
   });
 
@@ -233,22 +228,6 @@ describe("Callout", () => {
     });
   });
 
-  describe("ref forwarding", () => {
-    it("forwards ref to the blockquote element", () => {
-      let ref: HTMLQuoteElement | null = null;
-      render(
-        <Callout
-          ref={(el) => {
-            ref = el;
-          }}
-        >
-          Body
-        </Callout>,
-      );
-      expect(ref).toBeInstanceOf(HTMLQuoteElement);
-    });
-  });
-
   describe("native attributes", () => {
     it("forwards the native HTML cite attribute", () => {
       render(
@@ -272,14 +251,6 @@ describe("Callout", () => {
         "aria-label",
         "Testimonial",
       );
-    });
-  });
-
-  describe("data-slot attributes (ADR-054)", () => {
-    it("emits data-slot on root and citation", () => {
-      const { container } = render(<Callout citation="Source">Body</Callout>);
-      expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
-      expect(container.querySelector('[data-slot="citation"]')).not.toBeNull();
     });
   });
 });

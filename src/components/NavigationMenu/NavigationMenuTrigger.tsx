@@ -1,7 +1,7 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { composeRefs } from "@nuka/utils/slot";
+import { composeRefs } from "@nuka/utils/Slot";
 import { Icon } from "@nuka/components/Icon";
 import {
   useNavigationMenuContext,
@@ -111,7 +111,7 @@ function NavigationMenuTrigger({
       <Icon
         size="sm"
         className={cn(
-          "transition-transform duration-200",
+          "transition-transform duration-(--nuka-duration-base)",
           itemCtx.open && "rotate-180",
         )}
       >

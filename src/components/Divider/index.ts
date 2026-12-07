@@ -1,2 +1,5 @@
-export { Divider } from "./Divider";
-export type { DividerProps, DividerVariantProps } from "./Divider";
+export { Divider } from "@nuka/components/Divider/Divider";
+export type {
+  DividerProps,
+  DividerVariantProps,
+} from "@nuka/components/Divider/Divider";

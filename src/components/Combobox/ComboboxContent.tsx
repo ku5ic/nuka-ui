@@ -1,7 +1,6 @@
 "use client";
-import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { Portal } from "@nuka/utils/portal";
+import { Portal } from "@nuka/utils/Portal";
 import type { ComboboxContentProps } from "@nuka/components/Combobox/Combobox.types";
 import { useComboboxContext } from "@nuka/components/Combobox/Combobox.context";
 
@@ -31,7 +30,7 @@ function ComboboxContent({ ref, className, children }: ComboboxContentProps) {
         data-slot="content"
         {...ctx.getFloatingProps()}
         className={cn(
-          "z-(--nuka-z-dropdown)",
+          "z-(--nuka-z-popover)",
           "bg-(--nuka-bg-base)",
           "border border-(--nuka-border-base)",
           "rounded-(--radius-md)",

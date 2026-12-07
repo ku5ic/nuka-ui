@@ -1,9 +1,9 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { Portal } from "@nuka/utils/portal";
-import { composeRefs } from "@nuka/utils/slot";
-import { useFocusFirstInteractive } from "@nuka/hooks/use-focus-first-interactive";
+import { Portal } from "@nuka/utils/Portal";
+import { composeRefs } from "@nuka/utils/Slot";
+import { useFocusFirstInteractive } from "@nuka/hooks/useFocusFirstInteractive";
 import { usePopoverContext } from "@nuka/components/Popover/Popover.context";
 
 export interface PopoverContentProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -58,8 +58,8 @@ function PopoverContent({
         // values are standard DOM attributes and event handlers.
         {...floatingProps}
         className={cn(
-          "z-(--nuka-z-dropdown) rounded-(--radius-md) border border-(--nuka-border-base)",
-          "bg-(--nuka-bg-base) shadow-md p-(--space-4)",
+          "z-(--nuka-z-popover) rounded-(--radius-md) border border-(--nuka-border-base)",
+          "bg-(--nuka-bg-base) shadow-(--nuka-shadow-overlay) p-(--space-4)",
           "focus-visible:outline-none",
           className,
         )}

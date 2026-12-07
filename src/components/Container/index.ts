@@ -1,2 +1,5 @@
-export { Container } from "./Container";
-export type { ContainerProps, ContainerSize } from "./Container";
+export { Container } from "@nuka/components/Container/Container";
+export type {
+  ContainerProps,
+  ContainerSize,
+} from "@nuka/components/Container/Container";

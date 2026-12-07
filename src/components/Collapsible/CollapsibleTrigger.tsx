@@ -1,6 +1,6 @@
 "use client";
-import * as React from "react";
-import { Slot } from "@nuka/utils/slot";
+import type * as React from "react";
+import { Slot } from "@nuka/utils/Slot";
 import { useCollapsibleContext } from "@nuka/components/Collapsible/Collapsible.context";
 
 export interface CollapsibleTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
 
 export interface BreadcrumbListProps extends React.OlHTMLAttributes<HTMLOListElement> {
@@ -13,7 +13,7 @@ function BreadcrumbList({ ref, className, ...props }: BreadcrumbListProps) {
       ref={ref}
       role="list"
       className={cn(
-        "flex items-center gap-(--space-1.5)",
+        "flex items-center gap-(--space-1-5)",
         "flex-wrap",
         "list-none",
         "text-sm text-(--nuka-text-muted)",

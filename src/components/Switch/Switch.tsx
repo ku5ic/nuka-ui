@@ -1,9 +1,10 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { useFormFieldProps } from "@nuka/hooks/use-form-field-props";
+import { useFormFieldProps } from "@nuka/hooks/useFormFieldProps";
+import { useFormField } from "@nuka/context/formFieldContext";
 import { Text } from "@nuka/components/Text";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
+import { useControllableState } from "@nuka/hooks/useControllableState";
 import {
   switchVariants,
   switchThumbVariants,
@@ -51,6 +52,15 @@ function Switch({
     setChecked(!isChecked);
   };
 
+  const formCtx = useFormField();
+  const labelId = React.useId();
+  // aria-labelledby outranks <label for>, so the FormField label joins it.
+  const ownLabel = formCtx.labelId ? `${formCtx.labelId} ${labelId}` : labelId;
+  const labelledBy =
+    children && props["aria-label"] == null
+      ? (props["aria-labelledby"] ?? ownLabel)
+      : props["aria-labelledby"];
+
   // Translation distance per size: track width - thumb width - 2*border.
   // sm 40 - 16 - 4 = 20 -> translate-x-5 (but translate-x-4 preserves prior
   // visual). md 48 - 20 - 4 = 24. lg 56 - 24 - 4 = 28.
@@ -78,6 +88,7 @@ function Switch({
         data-slot="root"
         onClick={handleClick}
         {...props}
+        aria-labelledby={labelledBy}
       >
         <span
           aria-hidden="true"
@@ -86,7 +97,7 @@ function Switch({
         />
       </button>
       {children && (
-        <Text as="span" size="sm" data-slot="label">
+        <Text as="span" id={labelId} size="sm" data-slot="label">
           {children}
         </Text>
       )}

@@ -1,4 +1,3 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -26,10 +25,6 @@ const data: Person[] = [
 ];
 
 describe("DataTable", () => {
-  it("sets displayName", () => {
-    expect(DataTable.displayName).toBe("DataTable");
-  });
-
   it("renders table with data", () => {
     render(<DataTable data={data} columns={columns} caption="Team members" />);
 

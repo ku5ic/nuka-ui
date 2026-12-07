@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { Portal } from "@nuka/utils/portal";
+import { Portal } from "@nuka/utils/Portal";
 import { toast, toastStore } from "@nuka/components/Toast/toastStore";
 import type { ToastItem } from "@nuka/components/Toast/toastStore";
 import { Toast } from "@nuka/components/Toast/Toast";
@@ -39,25 +39,37 @@ function Toaster({ ref, position = "bottom-right", className }: ToasterProps) {
   );
 
   const visibleToasts = toasts.filter((t) => t.visible);
+  const alerts = visibleToasts.filter((t) => t.intent === "danger");
+  const notices = visibleToasts.filter((t) => t.intent !== "danger");
+  const regionClasses = "flex flex-col [align-items:inherit] gap-(--space-2)";
 
-  if (visibleToasts.length === 0) return null;
-
+  // Both regions stay mounted while empty: screen readers announce text added
+  // to an existing live region, not a live region inserted with its text.
   return (
     <Portal>
       <div
         ref={ref}
-        role="region"
-        aria-label="Notifications"
         data-slot="toaster"
         className={cn(
-          "fixed z-(--nuka-z-toast) flex flex-col gap-(--space-2) p-(--space-4)",
+          "pointer-events-none fixed z-(--nuka-z-toast) flex flex-col p-(--space-4)",
           positionClasses[position],
           className,
         )}
       >
-        {visibleToasts.map((t) => (
-          <Toast key={t.id} toast={t} onDismiss={toast.dismiss} />
-        ))}
+        <div
+          role="alert"
+          aria-label="Urgent notifications"
+          className={cn(regionClasses, "not-empty:mb-(--space-2)")}
+        >
+          {alerts.map((t) => (
+            <Toast key={t.id} toast={t} onDismiss={toast.dismiss} />
+          ))}
+        </div>
+        <div role="status" aria-label="Notifications" className={regionClasses}>
+          {notices.map((t) => (
+            <Toast key={t.id} toast={t} onDismiss={toast.dismiss} />
+          ))}
+        </div>
       </div>
     </Portal>
   );

@@ -1,14 +1,17 @@
-export { toast } from "./toastStore";
+export { toast } from "@nuka/components/Toast/toastStore";
 export type {
   ToastItem,
   ToastIntent,
   ToastOptions,
   ToastAction,
-} from "./toastStore";
+} from "@nuka/components/Toast/toastStore";
 
-export { Toast } from "./Toast";
+export { Toast } from "@nuka/components/Toast/Toast";
 export { toastVariants } from "@nuka/components/Toast/Toast.variants";
-export type { ToastProps } from "./Toast";
+export type { ToastProps } from "@nuka/components/Toast/Toast";
 
-export { Toaster } from "./Toaster";
-export type { ToasterProps, ToasterPosition } from "./Toaster";
+export { Toaster } from "@nuka/components/Toast/Toaster";
+export type {
+  ToasterProps,
+  ToasterPosition,
+} from "@nuka/components/Toast/Toaster";

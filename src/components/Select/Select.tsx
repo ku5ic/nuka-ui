@@ -1,8 +1,10 @@
 "use client";
 import * as React from "react";
-import { useControllableState } from "@nuka/hooks/use-controllable-state";
-import { useOptionRegistry } from "@nuka/hooks/use-option-registry";
-import { composeRefs } from "@nuka/utils/slot";
+import { useControllableState } from "@nuka/hooks/useControllableState";
+import { useOptionRegistry } from "@nuka/hooks/useOptionRegistry";
+import { composeRefs } from "@nuka/utils/Slot";
+import { useDismiss, useInteractions, size } from "@floating-ui/react";
+import { useFloatingPopover } from "@nuka/hooks/useFloatingPopover";
 import { SelectContext } from "@nuka/components/Select/Select.context";
 import type { SelectContextValue } from "@nuka/components/Select/Select.context";
 
@@ -61,28 +63,27 @@ function Select({
     [setOpen],
   );
 
-  // TODO: extract to useOutsideClick or migrate to Floating UI useDismiss
-  // when SelectContent moves to Portal rendering (deferred from audit batch 2).
-  // Close on outside click. Manual listener because Select uses absolute
-  // positioning (ADR-013), not Floating UI. A Portal + useFloating refactor
-  // would unify this with useDismiss but requires rearchitecting SelectContent.
-  React.useEffect(() => {
-    if (!currentOpen) return;
-
-    const handleMouseDown = (e: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
-        handleOpenChange(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleMouseDown);
-    return () => {
-      document.removeEventListener("mousedown", handleMouseDown);
-    };
-  }, [currentOpen, handleOpenChange]);
+  // The listbox renders in a Portal, so an overflow or stacking context on an
+  // ancestor can't clip it; it matches the trigger's width.
+  const { refs, floatingStyles, context } = useFloatingPopover({
+    open: currentOpen,
+    onOpenChange: handleOpenChange,
+    placement: "bottom-start",
+    offset: 4,
+    middleware: [
+      size({
+        apply({ rects, elements }) {
+          Object.assign(elements.floating.style, {
+            width: `${String(rects.reference.width)}px`,
+          });
+        },
+      }),
+    ],
+  });
+  const dismiss = useDismiss(context);
+  const { getReferenceProps, getFloatingProps } = useInteractions([dismiss]);
 
   const contextValue: SelectContextValue = React.useMemo(() => {
-    void registry.registryVersion;
     return {
       open: currentOpen,
       value: currentValue,
@@ -99,6 +100,10 @@ function Select({
       getOptionRef: registry.getOptionRef,
       isOptionDisabled: registry.isOptionDisabled,
       registerDisabledOption: registry.registerDisabledOption,
+      refs,
+      floatingStyles,
+      getReferenceProps,
+      getFloatingProps,
     };
   }, [
     currentOpen,
@@ -109,6 +114,10 @@ function Select({
     handleOpenChange,
     handleValueChange,
     registry,
+    refs,
+    floatingStyles,
+    getReferenceProps,
+    getFloatingProps,
   ]);
 
   return (

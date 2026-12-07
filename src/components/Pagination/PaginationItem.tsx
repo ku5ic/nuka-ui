@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type * as React from "react";
 
 export interface PaginationItemProps extends React.LiHTMLAttributes<HTMLLIElement> {
   ref?: React.Ref<HTMLLIElement> | undefined;

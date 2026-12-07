@@ -1,2 +1,2 @@
-export { SplitLayout } from "./SplitLayout";
-export type { SplitLayoutProps } from "./SplitLayout";
+export { SplitLayout } from "@nuka/components/SplitLayout/SplitLayout";
+export type { SplitLayoutProps } from "@nuka/components/SplitLayout/SplitLayout";

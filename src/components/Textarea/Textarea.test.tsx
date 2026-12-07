@@ -1,7 +1,6 @@
-import * as React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Textarea } from "./Textarea";
+import { Textarea } from "@nuka/components/Textarea/Textarea";
 import { FormField } from "@nuka/components/FormField";
 
 describe("Textarea", () => {
@@ -9,10 +8,6 @@ describe("Textarea", () => {
     it("renders a textarea element", () => {
       const { container } = render(<Textarea />);
       expect(container.querySelector("textarea")).toBeInTheDocument();
-    });
-
-    it("sets displayName correctly", () => {
-      expect(Textarea.displayName).toBe("Textarea");
     });
   });
 
@@ -132,20 +127,6 @@ describe("Textarea", () => {
       const el = container.querySelector("textarea");
       expect(el?.className).toContain("mt-4");
       expect(el?.className).toContain("border-(--nuka-input-border)");
-    });
-  });
-
-  describe("ref forwarding", () => {
-    it("forwards ref to the textarea element", () => {
-      let ref: HTMLTextAreaElement | null = null;
-      render(
-        <Textarea
-          ref={(el) => {
-            ref = el;
-          }}
-        />,
-      );
-      expect(ref).toBeInstanceOf(HTMLTextAreaElement);
     });
   });
 

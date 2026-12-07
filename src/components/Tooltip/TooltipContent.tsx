@@ -1,8 +1,8 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
-import { Portal } from "@nuka/utils/portal";
-import { composeRefs } from "@nuka/utils/slot";
+import { Portal } from "@nuka/utils/Portal";
+import { composeRefs } from "@nuka/utils/Slot";
 import { useTooltipContext } from "@nuka/components/Tooltip/Tooltip.context";
 
 export interface TooltipContentProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -27,9 +27,9 @@ function TooltipContent({ ref, className, ...props }: TooltipContentProps) {
         // values are standard DOM attributes and event handlers.
         {...floatingProps}
         className={cn(
-          "z-(--nuka-z-dropdown) max-w-xs rounded-(--radius-md) px-(--space-2) py-(--space-1)",
+          "z-(--nuka-z-popover) max-w-xs rounded-(--radius-md) px-(--space-2) py-(--space-1)",
           "text-xs bg-(--nuka-bg-emphasis) text-(--nuka-text-inverse)",
-          "shadow-md pointer-events-none",
+          "shadow-(--nuka-shadow-overlay)",
           className,
         )}
       />

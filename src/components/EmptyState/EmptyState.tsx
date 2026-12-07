@@ -1,9 +1,9 @@
 "use client";
 
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Text } from "@nuka/components/Text";
-import type { TextVariantProps } from "@nuka/components/Text/Text.variants";
+import type { TextVariantProps } from "@nuka/components/Text";
 
 export interface EmptyStateProps extends React.HTMLAttributes<HTMLDivElement> {
   ref?: React.Ref<HTMLDivElement> | undefined;

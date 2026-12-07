@@ -1,7 +1,7 @@
 "use client";
 
-import * as React from "react";
-import { Slot } from "@nuka/utils/slot";
+import type * as React from "react";
+import { Slot } from "@nuka/utils/Slot";
 import { cn } from "@nuka/utils/cn";
 import type { LayoutElement } from "@nuka/utils/polymorphic";
 
@@ -53,7 +53,7 @@ function Container({
         "w-full",
         sizeClasses[size],
         centered && "mx-auto",
-        padded && "px-4 sm:px-6 lg:px-8",
+        padded && "px-(--space-4) sm:px-(--space-6) lg:px-(--space-8)",
         className,
       )}
       {...props}

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Slot } from "@nuka/utils/slot";
+import { Slot } from "@nuka/utils/Slot";
 import { cn } from "@nuka/utils/cn";
 import { resolveResponsiveClasses, gapClasses } from "@nuka/utils/responsive";
 import type { Responsive, GapScale } from "@nuka/utils/responsive";
