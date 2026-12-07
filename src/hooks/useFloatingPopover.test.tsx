@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from "vitest";
-import { render } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import * as FloatingUI from "@floating-ui/react";
+import type { Middleware } from "@floating-ui/react";
 import { useFloatingPopover } from "@nuka/hooks/useFloatingPopover";
+import type { UseFloatingPopoverOptions } from "@nuka/hooks/useFloatingPopover";
 
 vi.mock("@floating-ui/react", async () => {
   const actual = await vi.importActual<typeof FloatingUI>("@floating-ui/react");
@@ -11,13 +13,17 @@ vi.mock("@floating-ui/react", async () => {
   };
 });
 
-function Harness({ open }: { open: boolean }) {
+type HarnessProps = Pick<UseFloatingPopoverOptions, "open"> &
+  Partial<Pick<UseFloatingPopoverOptions, "strategy" | "middleware">>;
+
+function Harness(props: HarnessProps) {
   const { refs, floatingStyles } = useFloatingPopover({
-    open,
     onOpenChange: () => undefined,
     placement: "bottom-start",
     offset: 4,
+    ...props,
   });
+  const { open } = props;
   return (
     <>
       <button
@@ -48,5 +54,28 @@ describe("useFloatingPopover", () => {
 
     rerender(<Harness open />);
     expect(FloatingUI.autoUpdate).toHaveBeenCalledTimes(1);
+  });
+
+  it("positions absolutely unless a strategy is passed", () => {
+    const { rerender } = render(<Harness open={false} />);
+    expect(screen.getByText("Panel")).toHaveStyle({ position: "absolute" });
+
+    rerender(<Harness open={false} strategy="fixed" />);
+    expect(screen.getByText("Panel")).toHaveStyle({ position: "fixed" });
+  });
+
+  it("runs caller middleware after offset, flip and shift", async () => {
+    let ranBefore: string[] = [];
+    const probe: Middleware = {
+      name: "probe",
+      fn(state) {
+        ranBefore = Object.keys(state.middlewareData);
+        return {};
+      },
+    };
+    render(<Harness open={false} middleware={[probe]} />);
+    await waitFor(() => {
+      expect(ranBefore).toEqual(["offset", "flip", "shift"]);
+    });
   });
 });

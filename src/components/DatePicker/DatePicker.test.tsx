@@ -297,11 +297,29 @@ describe("DatePicker", () => {
 
     it("exposes the weekday names as column headers", async () => {
       const user = userEvent.setup();
-      renderDatePicker({ value: new Date(2026, 3, 15) });
+      render(
+        <DatePicker value={new Date(2026, 3, 15)} locale="en-US">
+          <DatePickerInput />
+          <DatePickerCalendar />
+        </DatePicker>,
+      );
 
       await openCalendar(user);
       const grid = screen.getByRole("grid");
-      expect(within(grid).getAllByRole("columnheader")).toHaveLength(7);
+      const headers = within(grid).getAllByRole("columnheader");
+      const expected = [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ];
+      expect(headers).toHaveLength(expected.length);
+      headers.forEach((header, i) => {
+        expect(header).toHaveAccessibleName(expected[i]);
+      });
     });
   });
 

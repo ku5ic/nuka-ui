@@ -339,18 +339,26 @@ describe("Toaster", () => {
     ).toHaveAttribute("aria-live", "polite");
   });
 
-  it("pauses auto-dismiss while the pointer is over a toast", () => {
+  it("pauses auto-dismiss while the pointer is over a toast, then runs out the time left", () => {
     toast("Hover me");
     render(<Toaster />);
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
     fireEvent.pointerEnter(screen.getByRole("status"));
     act(() => {
       vi.advanceTimersByTime(10000);
     });
     expect(screen.getByText("Hover me")).toBeInTheDocument();
 
+    // 2000 of the 4000 ms default remain after leave, plus the 300 ms exit.
     fireEvent.pointerLeave(screen.getByRole("status"));
     act(() => {
-      vi.advanceTimersByTime(4300);
+      vi.advanceTimersByTime(1900);
+    });
+    expect(screen.getByText("Hover me")).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(400);
     });
     expect(screen.queryByText("Hover me")).not.toBeInTheDocument();
   });
