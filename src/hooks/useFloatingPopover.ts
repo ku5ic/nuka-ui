@@ -24,7 +24,8 @@ export interface UseFloatingPopoverOptions {
 }
 
 // The positioning every nuka-ui overlay shares: offset, flip, shift with an
-// 8px viewport padding, and autoUpdate while mounted.
+// 8px viewport padding, and autoUpdate while open. Select keeps its listbox
+// mounted when closed, so gating on mount alone would track it forever.
 function useFloatingPopover({
   open,
   onOpenChange,
@@ -44,7 +45,7 @@ function useFloatingPopover({
       shift({ padding: 8 }),
       ...middleware,
     ],
-    whileElementsMounted: autoUpdate,
+    ...(open ? { whileElementsMounted: autoUpdate } : {}),
   });
 }
 
