@@ -61,7 +61,7 @@ Import the precompiled stylesheet once at your application entry point. All styl
 import "@nuka-ui/core/styles";
 ```
 
-If your project does not need dark mode or runtime theme switching, import the light-theme-only stylesheet instead. It scopes all tokens to `:root` and omits the `[data-theme]` selectors entirely:
+If your project does not need dark mode or runtime theme switching, import the light-theme-only stylesheet instead. It applies the light tokens at `:root` and omits the dark-theme overrides:
 
 ```tsx
 import "@nuka-ui/core/styles/root";
