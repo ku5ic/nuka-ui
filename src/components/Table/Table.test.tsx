@@ -1,5 +1,5 @@
-import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { afterEach, describe, it, expect, vi } from "vitest";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
   Table,
@@ -506,8 +506,18 @@ describe("full composition", () => {
 });
 
 describe("Table scroll wrapper (axe scrollable-region-focusable)", () => {
-  it("is a keyboard-focusable region named by the caption", () => {
-    render(
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  function stubWidths(scroll: number, client: number) {
+    vi.spyOn(Element.prototype, "scrollWidth", "get").mockReturnValue(scroll);
+    vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(client);
+  }
+
+  function renderEmployees() {
+    return render(
       <Table caption="Employees">
         <TableBody>
           <TableRow>
@@ -516,9 +526,44 @@ describe("Table scroll wrapper (axe scrollable-region-focusable)", () => {
         </TableBody>
       </Table>,
     );
+  }
+
+  it("is a keyboard-focusable region named by the caption when it scrolls", () => {
+    stubWidths(800, 400);
+    renderEmployees();
     expect(screen.getByRole("region", { name: "Employees" })).toHaveAttribute(
       "tabindex",
       "0",
     );
+  });
+
+  it("is neither a region nor a tab stop when it fits", () => {
+    stubWidths(400, 400);
+    const { container } = renderEmployees();
+    expect(screen.queryByRole("region")).not.toBeInTheDocument();
+    expect(container.querySelector("[tabindex]")).toBeNull();
+  });
+
+  it("becomes a region once a resize makes it scroll", () => {
+    let notify: () => void = () => undefined;
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(callback: () => void) {
+          notify = callback;
+        }
+        observe = vi.fn();
+        disconnect = vi.fn();
+      },
+    );
+    stubWidths(400, 400);
+    renderEmployees();
+    expect(screen.queryByRole("region")).not.toBeInTheDocument();
+
+    stubWidths(800, 400);
+    act(() => notify());
+    expect(
+      screen.getByRole("region", { name: "Employees" }),
+    ).toBeInTheDocument();
   });
 });

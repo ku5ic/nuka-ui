@@ -1,6 +1,8 @@
 "use client";
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
+import { composeRefs } from "@nuka/utils/Slot";
+import { useHorizontalOverflow } from "@nuka/hooks/useHorizontalOverflow";
 import { TableContext } from "@nuka/components/Table/Table.context";
 import type { TableContextValue } from "@nuka/components/Table/Table.context";
 import {
@@ -31,15 +33,18 @@ function Table({
     [variant],
   );
   const captionId = React.useId();
+  const wrapperRef = React.useRef<HTMLDivElement>(null);
+  const scrolls = useHorizontalOverflow(wrapperRef);
 
   return (
     <TableContext value={contextValue}>
       <div
-        ref={ref}
-        // A focusable region lets keyboard users scroll a wide table (WCAG 2.1.1).
-        role="region"
-        aria-labelledby={captionId}
-        tabIndex={0}
+        ref={composeRefs(ref, wrapperRef)}
+        // Only a scrolling table needs a focusable region, so keyboard users
+        // can scroll it (WCAG 2.1.1); one that fits adds no tab stop.
+        {...(scrolls
+          ? { role: "region", "aria-labelledby": captionId, tabIndex: 0 }
+          : {})}
         data-slot="root"
         data-variant={variant}
         className={cn(
