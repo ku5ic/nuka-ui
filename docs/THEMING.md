@@ -154,8 +154,8 @@ These semantic tokens have no contrast obligation but are part of the themeable 
 | `--nuka-input-bg`           | `var(--color-neutral-0)`   | `var(--color-neutral-dark-input)`          |
 | `--nuka-input-bg-disabled`  | `var(--color-neutral-100)` | `var(--color-neutral-800)`                 |
 | `--nuka-input-bg-readonly`  | `var(--color-neutral-50)`  | `var(--color-neutral-dark-input-readonly)` |
-| `--nuka-input-border`       | `var(--color-neutral-300)` | `var(--color-neutral-700)`                 |
-| `--nuka-input-border-hover` | `var(--color-neutral-400)` | `var(--color-neutral-500)`                 |
+| `--nuka-input-border`       | `var(--color-neutral-500)` | `var(--color-neutral-500)`                 |
+| `--nuka-input-border-hover` | `var(--color-neutral-600)` | `var(--color-neutral-400)`                 |
 
 ### Scrollbar
 

@@ -36,7 +36,7 @@ Use this skill when adding any new component to `src/components/`.
 6. Create `index.ts`:
    - Export component, variants instance, Props type, VariantProps type
 
-7. Add exports to `src/index.ts`
+7. Add exports to the component's family barrel in `src/families/` (`src/index.ts` re-exports the barrels)
 
 8. Create `<ComponentName>.test.tsx`:
    - Read `src/components/Button/Button.test.tsx` as reference

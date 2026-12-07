@@ -1,7 +1,6 @@
 "use client";
-// Exceeds 200 lines: single forwardRef component with input handling, blur/keydown/click
-// callbacks, form field integration, and calendar toggle. Cannot split without violating
-// single-component-per-file.
+// Exceeds 200 lines: the click, keydown, blur and toggle handlers all parse and
+// commit the same typed text, which is synced back from the selected date.
 import * as React from "react";
 import { useFormFieldProps } from "@nuka/hooks/useFormFieldProps";
 import { cn } from "@nuka/utils/cn";

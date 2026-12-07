@@ -3,6 +3,10 @@ export { useEscapeKey } from "@nuka/hooks/useEscapeKey";
 export { useFocusFirstInteractive } from "@nuka/hooks/useFocusFirstInteractive";
 export { useFocusTrap } from "@nuka/hooks/useFocusTrap";
 export {
+  useFloatingPopover,
+  type UseFloatingPopoverOptions,
+} from "@nuka/hooks/useFloatingPopover";
+export {
   useFormFieldProps,
   type UseFormFieldPropsInput,
   type UseFormFieldPropsOptions,

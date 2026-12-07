@@ -67,6 +67,7 @@ Name/
   Name.types.ts        # Props interfaces and supporting types (see threshold below)
   Name.utils.ts        # Helper functions (see threshold below)
   Name.context.tsx     # Context definition, provider, and consumer hook (if component needs context)
+  Name.hooks.ts        # Component-local hooks, when they push Name.tsx past the size limits
   Name.test.tsx        # Vitest + Testing Library
   Name.stories.tsx     # Storybook stories
   index.ts             # Re-exports only, no implementation code
@@ -98,7 +99,7 @@ Single-expression inline helpers are not subject to this rule.
 - Hard limit: 300 lines. No exceptions. Files over 300 lines must be split regardless of any comment.
 - Scope: source files in `src/`. Tests, stories and the generated `tailwindSafelist.ts` are exempt. The `nuka/file-size` ESLint rule enforces both limits.
 
-Add exports to `src/index.ts` when adding a new component.
+Add exports to the component's family barrel in `src/families/` when adding a new component. `src/index.ts` only re-exports the barrels.
 
 ## Component reuse rules
 
@@ -145,6 +146,7 @@ from `@nuka/utils/Portal`.
 
 - `src/utils/` - helper functions, plus the shared React primitives components build on (`Portal`, `Slot`, `DismissButton`, `createModalPrimitive`); never a hook or a context
 - `src/hooks/` - standalone custom hooks; no provider components; hooks that read a shared context live here only if that context is defined in `src/context/`
+- `src/families/` - re-export barrels that make up the public API, one per family; `src/index.ts` re-exports them
 - `src/context/` - shared infrastructure contexts consumed across unrelated components; each context owns its provider and consumer hook in the same file
 - `src/components/<n>/Name.context.tsx` - component-local context; always co-located with the component that owns it
 

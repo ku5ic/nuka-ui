@@ -1,6 +1,4 @@
 "use client";
-// Exceeds 200 lines: one component whose step buttons, text editing and
-// clamping all read the same controlled value.
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { Icon } from "@nuka/components/Icon";

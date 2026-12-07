@@ -15,7 +15,7 @@
 - [ ] Only `--nuka-*` semantic tokens referenced, no raw Tailwind colors
 - [ ] All variant x intent compound variants defined
 - [ ] `index.ts` exports component, variants, Props, VariantProps
-- [ ] `src/index.ts` updated with new exports
+- [ ] The family barrel in `src/families/` updated with new exports
 
 ## Tests
 

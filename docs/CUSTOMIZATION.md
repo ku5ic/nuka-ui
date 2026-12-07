@@ -122,7 +122,9 @@ This is different from accent token overrides, which are set on `[data-theme]` s
   --radius-lg: 0.375rem;
   --radius-full: 9999px;
 
+  --space-0-5: 0.125rem;
   --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
