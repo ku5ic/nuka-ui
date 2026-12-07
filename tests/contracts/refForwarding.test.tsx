@@ -529,7 +529,7 @@ const displayRows: RefRow[] = [
       />
     ),
     ctor: HTMLDivElement,
-    selector: '[role="status"]',
+    selector: '[data-slot="toast"]',
   },
   {
     name: "Toaster",
@@ -538,7 +538,7 @@ const displayRows: RefRow[] = [
       return <Toaster ref={ref} />;
     },
     ctor: HTMLDivElement,
-    selector: '[aria-label="Notifications"]',
+    selector: '[data-slot="toaster"]',
   },
   {
     name: "Slot",

@@ -25,14 +25,9 @@ function Toast({ ref, toast: toastItem, onDismiss }: ToastProps) {
     else toastStore.resume(toastItem.id);
   };
 
-  const isDanger = toastItem.intent === "danger";
-
   return (
     <div
       ref={ref}
-      role={isDanger ? "alert" : "status"}
-      aria-live={isDanger ? undefined : "polite"}
-      aria-atomic="true"
       onPointerEnter={() => {
         hoveredRef.current = true;
         syncTimer();
@@ -52,7 +47,10 @@ function Toast({ ref, toast: toastItem, onDismiss }: ToastProps) {
       }}
       data-slot="toast"
       data-state={toastItem.dismissing ? "closed" : "open"}
-      className={cn(toastVariants({ intent: toastItem.intent }))}
+      className={cn(
+        toastVariants({ intent: toastItem.intent }),
+        "pointer-events-auto",
+      )}
     >
       <Text
         as="div"

@@ -1133,7 +1133,9 @@ describe("data-slot contract (ADR 5)", () => {
         action: { label: "Undo", onClick: () => undefined },
       });
       render(<Toaster />);
-      const toaster = screen.getByLabelText("Notifications");
+      const toaster = screen.getByRole("status", {
+        name: "Notifications",
+      }).parentElement!;
       expect(toaster.getAttribute("data-slot")).toBe("toaster");
       assertSlot(toaster, "toast");
       assertSlot(toaster, "message");
