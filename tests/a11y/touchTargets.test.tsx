@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import * as React from "react";
+import type * as React from "react";
 
 import { Button } from "@nuka/components/Button";
 import { Input } from "@nuka/components/Input";
@@ -153,11 +153,11 @@ function computeTargetHeight(className: string): number {
 type Size = "sm" | "md" | "lg";
 const SIZES: readonly Size[] = ["sm", "md", "lg"] as const;
 
-type Case = {
+interface Case {
   name: string;
   render: () => React.ReactElement;
   target: () => HTMLElement | null;
-};
+}
 
 const BASIC_CASES: Case[] = [
   ...SIZES.map((size): Case => ({
@@ -228,7 +228,7 @@ describe("touch-target sizes (WCAG 2.5.8 AA)", () => {
       const height = computeTargetHeight(el.className);
       expect(
         height,
-        `${c.name} classes "${el.className}" compute to ${height}px`,
+        `${c.name} classes "${el.className}" compute to ${String(height)}px`,
       ).toBeGreaterThanOrEqual(24);
       unmount();
     });

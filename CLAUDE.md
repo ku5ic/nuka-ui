@@ -96,6 +96,7 @@ Single-expression inline helpers are not subject to this rule.
 
 - Soft limit: 200 lines. Files exceeding this require a comment at the top explaining why they cannot be split. Absence of the comment is a violation.
 - Hard limit: 300 lines. No exceptions. Files over 300 lines must be split regardless of any comment.
+- Scope: source files in `src/`. Tests, stories and the generated `tailwindSafelist.ts` are exempt. The `nuka/file-size` ESLint rule enforces both limits.
 
 Add exports to `src/index.ts` when adding a new component.
 

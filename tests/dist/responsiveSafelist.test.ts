@@ -27,7 +27,7 @@ function toEscapedSelector(cls: string): string {
   let rest = cls;
   const first = cls.charCodeAt(0);
   if (first >= 0x30 && first <= 0x39) {
-    head = "\\3" + cls[0] + " ";
+    head = `\\3${cls.charAt(0)} `;
     rest = cls.slice(1);
   }
   return (
@@ -112,7 +112,7 @@ describe("responsive safelist vs dist/styles.css", () => {
       const selector = toEscapedSelector(cls);
       if (!cssText.includes(selector)) missing.push(cls);
     }
-    expect(missing, `${missing.length} classes missing from dist/styles.css`).toEqual(
+    expect(missing, `${String(missing.length)} classes missing from dist/styles.css`).toEqual(
       [],
     );
   });
