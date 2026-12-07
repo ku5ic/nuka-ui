@@ -145,7 +145,7 @@ function DatePickerCalendar({
         data-slot="calendar"
         {...floatingProps}
         className={cn(
-          "z-(--nuka-z-dropdown) rounded-(--radius-md) border border-(--nuka-border-base)",
+          "z-(--nuka-z-popover) rounded-(--radius-md) border border-(--nuka-border-base)",
           "bg-(--nuka-bg-base) shadow-(--nuka-shadow-overlay) p-(--space-3)",
           "focus-visible:outline-none",
           className,

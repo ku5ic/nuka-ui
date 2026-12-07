@@ -86,6 +86,7 @@
   /* Z-index */
   --nuka-z-header: ; /* REPLACE: sticky header z-index */
   --nuka-z-dropdown: ; /* REPLACE: dropdown z-index */
+  --nuka-z-popover: ; /* REPLACE: portaled overlay z-index, above modal */
   --nuka-z-modal: ; /* REPLACE: modal z-index */
   --nuka-z-toast: ; /* REPLACE: toast z-index */
 
@@ -170,6 +171,7 @@
   /* Z-index */
   --nuka-z-header: ; /* REPLACE: dark sticky header z-index */
   --nuka-z-dropdown: ; /* REPLACE: dark dropdown z-index */
+  --nuka-z-popover: ; /* REPLACE: dark portaled overlay z-index, above modal */
   --nuka-z-modal: ; /* REPLACE: dark modal z-index */
   --nuka-z-toast: ; /* REPLACE: dark toast z-index */
 

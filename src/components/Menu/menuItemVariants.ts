@@ -75,7 +75,7 @@ const menuLabelVariants = cva([
 ]);
 
 const menuContentVariants = cva([
-  "z-(--nuka-z-dropdown) min-w-48 overflow-hidden",
+  "z-(--nuka-z-popover) min-w-48 overflow-hidden",
   "rounded-(--radius-md) border border-(--nuka-border-base)",
   "bg-(--nuka-bg-base) shadow-(--nuka-shadow-overlay)",
   "p-(--space-1)",

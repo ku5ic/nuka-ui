@@ -1,6 +1,13 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, screen, waitFor } from "storybook/test";
+import { expect, screen, waitFor, within } from "storybook/test";
+import { Button } from "@nuka/components/Button";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@nuka/components/Dialog";
 import { Select } from "@nuka/components/Select/Select";
 import { SelectTrigger } from "@nuka/components/Select/SelectTrigger";
 import { SelectContent } from "@nuka/components/Select/SelectContent";
@@ -606,6 +613,76 @@ function Example() {
     },
   },
   render: () => <FilterFormExample />,
+};
+
+export const InDialog: Story = {
+  name: "Pattern: In a Dialog",
+  parameters: {
+    docs: {
+      source: {
+        code: `
+<Dialog>
+  <DialogTrigger asChild>
+    <Button>Edit shipping</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogTitle>Edit shipping</DialogTitle>
+    <FormField>
+      <Label>Country</Label>
+      <Select>
+        <SelectTrigger placeholder="Choose a country" />
+        <SelectContent>
+          <SelectItem value="us">United States</SelectItem>
+          <SelectItem value="gb">United Kingdom</SelectItem>
+          <SelectItem value="de">Germany</SelectItem>
+        </SelectContent>
+      </Select>
+    </FormField>
+  </DialogContent>
+</Dialog>
+        `.trim(),
+      },
+    },
+  },
+  render: () => (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Edit shipping</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogTitle>Edit shipping</DialogTitle>
+        <FormField>
+          <Label>Country</Label>
+          <Select>
+            <SelectTrigger placeholder="Choose a country" />
+            <SelectContent>
+              <SelectItem value="us">United States</SelectItem>
+              <SelectItem value="gb">United Kingdom</SelectItem>
+              <SelectItem value="de">Germany</SelectItem>
+            </SelectContent>
+          </Select>
+        </FormField>
+      </DialogContent>
+    </Dialog>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Edit shipping" }),
+    );
+    const dialog = await screen.findByRole("dialog", { name: "Edit shipping" });
+    await userEvent.click(
+      within(dialog).getByRole("combobox", { name: /Country/ }),
+    );
+
+    // The option must be the topmost element where it is drawn, not the dialog.
+    const option = await screen.findByRole("option", { name: "Germany" });
+    const box = option.getBoundingClientRect();
+    const topmost = document.elementFromPoint(
+      box.left + box.width / 2,
+      box.top + box.height / 2,
+    );
+    await expect(option.contains(topmost)).toBe(true);
+  },
 };
 
 export const SelectOption: Story = {

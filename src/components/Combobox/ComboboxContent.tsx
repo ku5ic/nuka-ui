@@ -30,7 +30,7 @@ function ComboboxContent({ ref, className, children }: ComboboxContentProps) {
         data-slot="content"
         {...ctx.getFloatingProps()}
         className={cn(
-          "z-(--nuka-z-dropdown)",
+          "z-(--nuka-z-popover)",
           "bg-(--nuka-bg-base)",
           "border border-(--nuka-border-base)",
           "rounded-(--radius-md)",

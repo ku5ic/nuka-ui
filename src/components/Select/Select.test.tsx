@@ -545,6 +545,13 @@ describe("Select content portal", () => {
     expect(screen.getByTestId("clip")).not.toContainElement(listbox);
   });
 
+  it("stacks the listbox on the popover layer, above modals", async () => {
+    const user = userEvent.setup();
+    renderSelect();
+    await user.click(screen.getByRole("combobox"));
+    expect(screen.getByRole("listbox")).toHaveClass("z-(--nuka-z-popover)");
+  });
+
   it("closes when the user presses outside the select", async () => {
     const user = userEvent.setup();
     render(

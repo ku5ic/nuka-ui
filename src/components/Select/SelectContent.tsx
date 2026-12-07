@@ -27,7 +27,7 @@ function SelectContent({ ref, className, children }: SelectContentProps) {
         hidden={!ctx.open}
         style={ctx.floatingStyles}
         className={cn(
-          "z-(--nuka-z-dropdown)",
+          "z-(--nuka-z-popover)",
           "bg-(--nuka-bg-base)",
           "border border-(--nuka-border-base)",
           "rounded-(--radius-md)",

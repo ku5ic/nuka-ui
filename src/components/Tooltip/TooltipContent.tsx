@@ -27,7 +27,7 @@ function TooltipContent({ ref, className, ...props }: TooltipContentProps) {
         // values are standard DOM attributes and event handlers.
         {...floatingProps}
         className={cn(
-          "z-(--nuka-z-dropdown) max-w-xs rounded-(--radius-md) px-(--space-2) py-(--space-1)",
+          "z-(--nuka-z-popover) max-w-xs rounded-(--radius-md) px-(--space-2) py-(--space-1)",
           "text-xs bg-(--nuka-bg-emphasis) text-(--nuka-text-inverse)",
           "shadow-(--nuka-shadow-overlay)",
           className,

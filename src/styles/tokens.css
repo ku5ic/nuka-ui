@@ -116,6 +116,7 @@
   --z-header: 10;
   --z-dropdown: 50;
   --z-modal: 100;
+  --z-popover: 120;
   --z-toast: 150;
 
   /* Radius primitives */
@@ -214,6 +215,7 @@
   --nuka-z-header: var(--z-header);
   --nuka-z-dropdown: var(--z-dropdown);
   --nuka-z-modal: var(--z-modal);
+  --nuka-z-popover: var(--z-popover);
   --nuka-z-toast: var(--z-toast);
 
   /* Font family */

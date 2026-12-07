@@ -58,7 +58,7 @@ function PopoverContent({
         // values are standard DOM attributes and event handlers.
         {...floatingProps}
         className={cn(
-          "z-(--nuka-z-dropdown) rounded-(--radius-md) border border-(--nuka-border-base)",
+          "z-(--nuka-z-popover) rounded-(--radius-md) border border-(--nuka-border-base)",
           "bg-(--nuka-bg-base) shadow-(--nuka-shadow-overlay) p-(--space-4)",
           "focus-visible:outline-none",
           className,

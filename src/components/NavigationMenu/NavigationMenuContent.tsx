@@ -50,7 +50,7 @@ function NavigationMenuContent({
         // values are standard DOM attributes and event handlers.
         {...floatingProps}
         className={cn(
-          "z-(--nuka-z-dropdown) min-w-48",
+          "z-(--nuka-z-popover) min-w-48",
           "rounded-(--radius-md) border border-(--nuka-border-base)",
           "bg-(--nuka-bg-base) shadow-(--nuka-shadow-overlay)",
           "p-(--space-4)",

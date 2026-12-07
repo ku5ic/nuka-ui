@@ -139,12 +139,13 @@ These semantic tokens have no contrast obligation but are part of the themeable 
 
 ### Z-index
 
-| Token               | Default             | Purpose             |
-| ------------------- | ------------------- | ------------------- |
-| `--nuka-z-header`   | `var(--z-header)`   | Sticky headers      |
-| `--nuka-z-dropdown` | `var(--z-dropdown)` | Menus, popovers     |
-| `--nuka-z-modal`    | `var(--z-modal)`    | Dialogs, sheets     |
-| `--nuka-z-toast`    | `var(--z-toast)`    | Toast notifications |
+| Token               | Default             | Purpose                                           |
+| ------------------- | ------------------- | ------------------------------------------------- |
+| `--nuka-z-header`   | `var(--z-header)`   | Sticky headers                                    |
+| `--nuka-z-dropdown` | `var(--z-dropdown)` | In-flow dropdowns (Nav submenu)                   |
+| `--nuka-z-modal`    | `var(--z-modal)`    | Dialogs, sheets                                   |
+| `--nuka-z-popover`  | `var(--z-popover)`  | Portaled overlays, above a dialog that opens them |
+| `--nuka-z-toast`    | `var(--z-toast)`    | Toast notifications                               |
 
 ### Input surfaces and borders
 
