@@ -77,15 +77,20 @@ export default defineConfig({
           "utf-8",
         );
 
+        const theme = readFileSync(
+          resolve(__dirname, "src/styles/theme.css"),
+          "utf-8",
+        );
+
         // sources.css resolves from src/styles/ but ships at dist/, which mirrors src/.
-        const tailwind = readFileSync(
+        const sources = readFileSync(
           resolve(__dirname, "src/styles/sources.css"),
           "utf-8",
         ).replaceAll('"../', '"./');
 
         writeFileSync(
           resolve(__dirname, "dist/tailwind.css"),
-          tailwind,
+          [theme, sources].join("\n"),
           "utf-8",
         );
       },
