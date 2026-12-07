@@ -2,7 +2,7 @@
 import * as React from "react";
 import { cn } from "@nuka/utils/cn";
 import { composeRefs } from "@nuka/utils/Slot";
-import { useHorizontalOverflow } from "@nuka/hooks/useHorizontalOverflow";
+import { useOverflow } from "@nuka/hooks/useOverflow";
 import { TableContext } from "@nuka/components/Table/Table.context";
 import type { TableContextValue } from "@nuka/components/Table/Table.context";
 import {
@@ -34,7 +34,7 @@ function Table({
   );
   const captionId = React.useId();
   const wrapperRef = React.useRef<HTMLDivElement>(null);
-  const scrolls = useHorizontalOverflow(wrapperRef);
+  const scrolls = useOverflow(wrapperRef, "x");
 
   return (
     <TableContext value={contextValue}>

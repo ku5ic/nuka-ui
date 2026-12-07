@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import {
   AppShell,
@@ -161,8 +161,24 @@ describe("full composition", () => {
 });
 
 describe("AppShellMain scrolling (axe scrollable-region-focusable)", () => {
-  it("can take keyboard focus so its content scrolls without a pointer", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  function stubHeights(scroll: number, client: number) {
+    vi.spyOn(Element.prototype, "scrollHeight", "get").mockReturnValue(scroll);
+    vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(client);
+  }
+
+  it("takes keyboard focus while its content scrolls", () => {
+    stubHeights(1200, 600);
     render(<AppShellMain>Content</AppShellMain>);
     expect(screen.getByRole("main")).toHaveAttribute("tabindex", "0");
+  });
+
+  it("is no tab stop when its content fits", () => {
+    stubHeights(600, 600);
+    render(<AppShellMain>Content</AppShellMain>);
+    expect(screen.getByRole("main")).not.toHaveAttribute("tabindex");
   });
 });

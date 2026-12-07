@@ -12,8 +12,8 @@ export {
   type UseFormFieldPropsOptions,
   type UseFormFieldPropsResult,
 } from "@nuka/hooks/useFormFieldProps";
-export { useHorizontalOverflow } from "@nuka/hooks/useHorizontalOverflow";
 export { useMediaQuery } from "@nuka/hooks/useMediaQuery";
+export { useOverflow } from "@nuka/hooks/useOverflow";
 export {
   useMenuNavigation,
   type UseMenuNavigationOptions,

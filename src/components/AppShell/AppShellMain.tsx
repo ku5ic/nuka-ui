@@ -1,7 +1,9 @@
 "use client";
 
-import type * as React from "react";
+import * as React from "react";
 import { cn } from "@nuka/utils/cn";
+import { composeRefs } from "@nuka/utils/Slot";
+import { useOverflow } from "@nuka/hooks/useOverflow";
 
 export interface AppShellMainProps extends React.HTMLAttributes<HTMLElement> {
   ref?: React.Ref<HTMLElement> | undefined;
@@ -14,11 +16,14 @@ function AppShellMain({
   className,
   ...props
 }: AppShellMainProps) {
+  const mainRef = React.useRef<HTMLElement>(null);
+  const scrolls = useOverflow(mainRef, "y");
+
   return (
     <main
-      ref={ref}
-      // Scrolls on its own, so it takes focus for keyboard scrolling (WCAG 2.1.1).
-      tabIndex={0}
+      ref={composeRefs(ref, mainRef)}
+      // Takes focus only while it scrolls, for keyboard scrolling (WCAG 2.1.1).
+      {...(scrolls ? { tabIndex: 0 } : {})}
       className={cn(
         "flex-1 overflow-y-auto",
         "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--nuka-border-focus)",

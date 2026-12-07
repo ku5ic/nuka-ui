@@ -592,6 +592,34 @@ describe("Select content portal", () => {
     },
   );
 
+  it("closes only the listbox, not the Dialog around it, on Escape", async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>Edit</DialogTitle>
+          <Select>
+            <SelectTrigger placeholder="Choose" />
+            <SelectContent>
+              <SelectItem value="a">Option A</SelectItem>
+            </SelectContent>
+          </Select>
+        </DialogContent>
+      </Dialog>,
+    );
+    await user.click(screen.getByRole("combobox"));
+    expect(screen.getByRole("combobox")).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    await user.keyboard("{Escape}");
+    expect(screen.getByRole("combobox")).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
   it("stacks the listbox on the popover layer, above modals", async () => {
     const user = userEvent.setup();
     renderSelect();
