@@ -43,10 +43,13 @@ export type DialogCloseProps = ModalCloseProps;
 
 export interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement> {
   ref?: React.Ref<HTMLDivElement> | undefined;
+  /** Accessible name of the built-in close button. */
+  dismissLabel?: string;
 }
 
 function DialogContent({
   ref,
+  dismissLabel = "Close dialog",
   className,
   children,
   ...props
@@ -103,7 +106,7 @@ function DialogContent({
       >
         <DismissButton
           onClick={() => ctx.onOpenChange(false)}
-          label="Close dialog"
+          label={dismissLabel}
           className="absolute top-(--space-4) right-(--space-4) text-(--nuka-text-muted)"
         />
         <PortalContainerContext value={panel}>

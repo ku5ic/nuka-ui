@@ -177,6 +177,15 @@ describe("Dialog", () => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
 
+    it("names the DismissButton with dismissLabel", async () => {
+      const user = userEvent.setup();
+      renderDialog({}, { dismissLabel: "Zatvori" });
+
+      await user.click(screen.getByRole("button", { name: "Open" }));
+      await user.click(screen.getByRole("button", { name: "Zatvori" }));
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
     it("closes on DialogClose asChild click", async () => {
       const user = userEvent.setup();
       renderDialog();
