@@ -1,6 +1,6 @@
 {
   "name": "@nuka-ui/core",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "A React component library built on Tailwind v4, composable and customizable via CSS variables and props.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

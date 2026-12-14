@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+
+### Minor Changes
+
+- 77daae4: `SheetContent` and `DialogContent` take `dismissLabel`, the accessible name of their built-in close button. The defaults stay "Close sheet" and "Close dialog", so a site in another language no longer has to hide the button and render its own.
+
 ## 2.0.0
 
 ### Major Changes
