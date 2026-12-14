@@ -189,6 +189,17 @@ describe("Sheet", () => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
 
+    it("names the DismissButton with dismissLabel", async () => {
+      const user = userEvent.setup();
+      renderSheet({}, { dismissLabel: "Zatvori izbornik" });
+
+      await user.click(screen.getByRole("button", { name: "Open" }));
+      await user.click(
+        screen.getByRole("button", { name: "Zatvori izbornik" }),
+      );
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
     it("closes on SheetClose asChild click", async () => {
       const user = userEvent.setup();
       renderSheet();

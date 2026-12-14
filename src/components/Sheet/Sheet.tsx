@@ -55,11 +55,14 @@ const sideClasses: Record<SheetSide, string> = {
 export interface SheetContentProps extends React.HTMLAttributes<HTMLDivElement> {
   ref?: React.Ref<HTMLDivElement> | undefined;
   side?: SheetSide;
+  /** Accessible name of the built-in close button. */
+  dismissLabel?: string;
 }
 
 function SheetContent({
   ref,
   side = "right",
+  dismissLabel = "Close sheet",
   className,
   children,
   ...props
@@ -114,7 +117,7 @@ function SheetContent({
       >
         <DismissButton
           onClick={() => ctx.onOpenChange(false)}
-          label="Close sheet"
+          label={dismissLabel}
           className="absolute top-(--space-4) right-(--space-4) text-(--nuka-text-muted)"
         />
         <PortalContainerContext value={panel}>
